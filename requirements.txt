@@ -27,6 +27,7 @@ narwhals==2.26.0
 nest-asyncio2==1.7.2
 networkx==3.6.1
 numpy==2.5.2
+onnx==1.22.0
 packaging==26.3
 parso==0.8.7
 pillow==12.3.0
@@ -46,6 +47,7 @@ stack-data==0.6.3
 sympy==1.13.1
 threadpoolctl==3.6.0
 torch==2.6.0+cu124
+torchinfo==1.8.0
 torchvision==0.21.0+cu124
 tornado==6.5.8
 traitlets==5.16.1
