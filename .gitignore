@@ -1,0 +1,17 @@
+# Dados (não versionar nenhum arquivo dentro de data/)
+data/**
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Modelos/artefatos de treino
+*.pt
+*.pth
