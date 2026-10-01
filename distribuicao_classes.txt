@@ -1,5 +1,5 @@
 DISTRIBUIÇÃO DAS CLASSES
-Gerado em: 01/10/2026 10:31:06
+Gerado em: 01/10/2026 13:34:29
 Modo: execução normal
 
 ARQUIVOS MOVIDOS NESTA EXECUÇÃO
@@ -7,29 +7,28 @@ ARQUIVOS MOVIDOS NESTA EXECUÇÃO
   [2. remover pacientes duplicados do teste] 0
   [3a. remover do treino cópias antigas dos pacientes movidos] 0
   [3b. mover pacientes do teste para o treino] 0
+  [3c. devolver normal+outros desses pacientes ao teste] 0
   [4. remover cópias aug_ do treino] 0
-  [5. remover do treino slices que estão no teste] 0
-  [6. remover slices com rótulo conflitante] 0
+  [5. remover do treino slices que estão no teste] 333
+  [6. remover slices com rótulo conflitante] 20
 
 TREINO (data/train/)
-  expiracao/normal+outros       122
-  expiracao/vias aéreas         225
+  expiracao/normal+outros       906
+  expiracao/vias aéreas         215
   parenquima/fibrose           1091
-  parenquima/normal+outros      542
+  parenquima/normal+outros      871
   parenquima/reabsorção         970
-  Origem: 1961 do treino original (sem ID de paciente)
-          + 989 dos pacientes 2182995 (363), 2183017 (282), 2187605 (344)
 
-TESTE (data/test/<paciente>/<modalidade>/<classe>/) - 14 pacientes
-  expiracao/normal+outros       584
+TESTE (data/test/<paciente>/<modalidade>/<classe>/) - 17 pacientes
+  expiracao/normal+outros       706
   expiracao/vias aéreas          33
   parenquima/fibrose            513
-  parenquima/normal+outros     3029
+  parenquima/normal+outros     3571
   parenquima/reabsorção         291
 
 EXCLUÍDOS (data/excluded/)
   pines                        1060
   aug_offline                   781
-  vazamento_teste               426
+  vazamento_teste               759
   teste_duplicado               391
-  rotulo_conflitante             12
+  rotulo_conflitante             32

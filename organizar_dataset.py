@@ -2,9 +2,13 @@
 
 Etapas (todas idempotentes; nada é apagado, o que sai vai para data/excluded/<motivo>/):
   1. Reorganiza o treino em data/train/<modalidade>/<classe>/ e move `pines` para excluded.
+     Pastas baixadas do Drive e jogadas em data/train/ no formato
+     "<classe>-<data>-..._<modalidade>_<treino|teste>/<classe>/" (ex.: o normal+outros
+     extra) também entram no treino, as duas metades juntas.
   2. Remove pacientes duplicados do teste (DUPLICATE_TEST_PATIENTS).
-  3. Move pacientes inteiros do teste para o treino (TEST_PATIENTS_TO_TRAIN), incluindo
-     `normal+outros`. Os arquivos ganham o prefixo "<paciente>_" no nome.
+  3. Move os slices de doença dos pacientes TEST_PATIENTS_TO_TRAIN do teste para o treino.
+     Os arquivos ganham o prefixo "<paciente>_" no nome. O `normal+outros` deles fica no
+     teste (e volta para lá se uma execução antiga o tiver movido).
   4. Tira do treino as cópias aumentadas offline (aug_N_<uid>.png).
   5. Tira do treino qualquer slice cujo UID também esteja no teste (vazamento).
   6. Tira do treino slices que aparecem em mais de uma classe da mesma modalidade.
@@ -33,14 +37,18 @@ CLASS_TO_MODALITY = {
     "vias aéreas": "expiracao",
 }
 IGNORED_CLASSES = ("pines",)
+NORMAL_CLASS = "normal+outros"
 
 # 2171028 está inteiro dentro de 2171029 (391 slices idênticos, mesmos rótulos).
 DUPLICATE_TEST_PATIENTS = ("2171028",)
-# Pacientes cujos slices de doença já estavam no treino. Vão inteiros para o treino.
+# Pacientes cujos slices de doença já estavam no treino. As doenças vão para o treino;
+# o normal+outros fica no teste (o normal+outros do treino é inserido à parte).
 # 2207187 também vazava, mas fica no teste para preservar casos de vias aéreas;
 # as cópias dele no treino são removidas na etapa 5.
 TEST_PATIENTS_TO_TRAIN = ("2182995", "2183017", "2187605")
 
+# Ex.: "normal+outros-20261001T143108Z-1-001_expiracao_treino"
+DOWNLOAD_FOLDER = re.compile(r"^.+-\d{8}T\d{6}Z.*_(?P<modality>[^_]+)_(?:treino|teste)$")
 AUG_PREFIX = re.compile(r"^aug_\d+_")
 PATIENT_PREFIX = re.compile(r"^\d+_(?=\d+\.)")
 
@@ -82,7 +90,22 @@ def build_plan(train_dir: Path, excluded_dir: Path):
             for source in image_files(source_dir)
         )
 
+    modalities = set(CLASS_TO_MODALITY.values())
+    for folder in download_folders(train_dir):
+        modality = DOWNLOAD_FOLDER.match(folder.name)["modality"]
+        if modality not in modalities:
+            raise ValueError(f"Modalidade desconhecida na pasta {folder}")
+        for class_dir in (p for p in folder.iterdir() if p.is_dir()):
+            plan.extend(
+                (source, train_dir / modality / class_dir.name / source.name)
+                for source in image_files(class_dir)
+            )
+
     return plan
+
+
+def download_folders(train_dir: Path):
+    return [p for p in train_dir.iterdir() if p.is_dir() and DOWNLOAD_FOLDER.match(p.name)]
 
 
 def exclusion_moves(files, data_dir: Path, excluded_dir: Path, reason: str):
@@ -232,6 +255,8 @@ def main():
     if not args.dry_run:
         for source_name in ("train", "test", *CLASS_TO_MODALITY, *IGNORED_CLASSES):
             remove_empty_directories(train_dir / source_name)
+        for folder in download_folders(train_dir):
+            remove_empty_directories(folder)
 
     # 2. Pacientes duplicados no teste
     moves = []
@@ -244,6 +269,7 @@ def main():
         path: patient
         for patient in TEST_PATIENTS_TO_TRAIN
         for path in image_files(test_dir / patient)
+        if path.parent.name != NORMAL_CLASS
     }
     moving_uids = {path.name for path in moving}
     old_copies = [path for path in train_images(train_dir) if slice_uid(path.name) in moving_uids
@@ -255,6 +281,14 @@ def main():
         modality, class_name = path.relative_to(test_dir / patient).parts[:2]
         moves.append((path, train_dir / modality / class_name / f"{patient}_{path.name}"))
     steps.append(apply_moves(moves, args.dry_run, "3b. mover pacientes do teste para o treino"))
+    moves = []
+    for patient in TEST_PATIENTS_TO_TRAIN:
+        for modality in set(CLASS_TO_MODALITY.values()):
+            for path in image_files(train_dir / modality / NORMAL_CLASS):
+                if path.name.startswith(f"{patient}_"):
+                    original_name = path.name[len(patient) + 1:]
+                    moves.append((path, test_dir / patient / modality / NORMAL_CLASS / original_name))
+    steps.append(apply_moves(moves, args.dry_run, "3c. devolver normal+outros desses pacientes ao teste"))
 
     # 4. Cópias aumentadas offline
     aug_files = [path for path in train_images(train_dir) if AUG_PREFIX.match(path.name)]
@@ -284,6 +318,8 @@ def main():
     if not args.dry_run:
         for patient in (*DUPLICATE_TEST_PATIENTS, *TEST_PATIENTS_TO_TRAIN):
             remove_empty_directories(test_dir / patient)
+        for modality in set(CLASS_TO_MODALITY.values()):
+            remove_empty_directories(train_dir / modality / NORMAL_CLASS)
 
     summary_lines = build_summary(train_dir, test_dir, excluded_dir)
     print("\n" + "\n".join(summary_lines))
