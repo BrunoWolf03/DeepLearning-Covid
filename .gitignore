@@ -1,5 +1,5 @@
-# Dados (não versionar nenhum arquivo dentro de data/)
-data/**
+# Configuração local do Claude Code (não compartilhar permissões entre máquinas)
+.claude/settings.local.json
 
 # Ambiente virtual
 .venv/
