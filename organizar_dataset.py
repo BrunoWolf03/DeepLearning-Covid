@@ -6,9 +6,10 @@ Etapas (todas idempotentes; nada é apagado, o que sai vai para data/excluded/<m
      "<classe>-<data>-..._<modalidade>_<treino|teste>/<classe>/" (ex.: o normal+outros
      extra) também entram no treino, as duas metades juntas.
   2. Remove pacientes duplicados do teste (DUPLICATE_TEST_PATIENTS).
-  3. Move os slices de doença dos pacientes TEST_PATIENTS_TO_TRAIN do teste para o treino.
-     Os arquivos ganham o prefixo "<paciente>_" no nome. O `normal+outros` deles fica no
-     teste (e volta para lá se uma execução antiga o tiver movido).
+  3. Move os slices de doença dos pacientes TEST_PATIENTS_TO_TRAIN (se houver algum) do
+     teste para o treino. Os arquivos ganham o prefixo "<paciente>_" no nome. O
+     `normal+outros` deles fica no teste (e volta para lá se uma execução antiga o tiver
+     movido). Por padrão essa lista está vazia: nenhum paciente do teste vai para o treino.
   4. Tira do treino as cópias aumentadas offline (aug_N_<uid>.png).
   5. Tira do treino qualquer slice cujo UID também esteja no teste (vazamento).
   6. Tira do treino slices que aparecem em mais de uma classe da mesma modalidade.
@@ -41,11 +42,11 @@ NORMAL_CLASS = "normal+outros"
 
 # 2171028 está inteiro dentro de 2171029 (391 slices idênticos, mesmos rótulos).
 DUPLICATE_TEST_PATIENTS = ("2171028",)
-# Pacientes cujos slices de doença já estavam no treino. As doenças vão para o treino;
-# o normal+outros fica no teste (o normal+outros do treino é inserido à parte).
-# 2207187 também vazava, mas fica no teste para preservar casos de vias aéreas;
-# as cópias dele no treino são removidas na etapa 5.
-TEST_PATIENTS_TO_TRAIN = ("2182995", "2183017", "2187605")
+# Pacientes do teste cujos slices de doença já estavam (duplicados) no treino.
+# Decidimos manter esses pacientes inteiros no teste em vez de movê-los; as cópias
+# antigas e duplicadas que sobram no treino são removidas na etapa 5 (vazamento),
+# já que o paciente completo permanece no teste.
+TEST_PATIENTS_TO_TRAIN = ()
 
 # Ex.: "normal+outros-20261001T143108Z-1-001_expiracao_treino"
 DOWNLOAD_FOLDER = re.compile(r"^.+-\d{8}T\d{6}Z.*_(?P<modality>[^_]+)_(?:treino|teste)$")
