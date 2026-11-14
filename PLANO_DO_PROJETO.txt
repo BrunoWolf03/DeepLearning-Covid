@@ -93,9 +93,26 @@ ETAPA 2 - PENDÊNCIAS COM ORIENTAÇÃO E RADIOLOGISTAS
     ou nenhum pulmão, enquanto as classes de doença são sempre cortes no meio
     do tórax. Risco de atalho ("tem pulmão = doença"). Ver etapa 3.
 [?] Confirmar a ausência de PINE no teste e se PINE fica fora do projeto
+[?] IMPORTANTE - pasta 2171029 parece misturar dois exames (visto em 14/11/2026).
+    Pelo contador do UID ela tem dois blocos na parênquima:
+      bloco 1: 355 normal+outros (+ 36 normal+outros na expiração) = EXATAMENTE
+               o exame 2171028, que excluímos como "duplicado";
+      bloco 2: 119 fibrose, 292 posições depois (salto do tamanho de um
+               exame inteiro; as imagens dos dois lados são bem diferentes).
+    Hipótese: 2171028 = paciente sem padrão; 2171029 = 119 slices de fibrose
+    de outro exame, sem os slices normais dele. Confirmar com os radiologistas
+    antes da avaliação por paciente. Se confirmado, separar em dois pacientes.
+[?] Slices faltando em alguns exames do teste (saltos no contador):
+    2183008 (~54 faltando), 2173228 (~20), 2171029 expiração (~18),
+    2173240 (1). Não estão no treino nem em excluded: vieram assim da origem.
+    Afeta pouco a classificação, mas afeta a extensão (etapa 7).
 [?] Checar o exame 2192067 (sem fase de expiração)
 [?] Checar o exame 2180738 (só 33 slices de parênquima: exame incompleto?)
 [?] Pedir mais exames com vias aéreas e PINE para reforçar classes raras
+    14/11/2026: os 2 zips de "vias aéreas" do Drive (1.000 + 60 arquivos) NÃO
+    trazem dado novo: são 225 slices distintos (207 já em data/train, 16 no
+    teste, 2 com rótulo conflitante) + 835 cópias aug_ já em excluded.
+    Zips apagados. Para reforçar a classe, só exames NOVOS ajudam.
 [?] Definir se haverá teste externo em outro centro
 [?] Confirmar com a orientação o protocolo de avaliação adotado
     (treino em data/train, teste nos 17 pacientes; ver decisão D1)
@@ -142,8 +159,23 @@ ETAPA 3 - PRÉ-PROCESSAMENTO E CARREGAMENTO DOS DADOS
 [x] Dataset/DataLoader por fase (SliceDataset, criar_loaders).
     CPU: ~110 img/s com 0 workers, ~280 img/s com 4 workers.
 [x] Split treino/validação agrupado e estratificado (ver decisão D6):
-      parênquima  treino 2.230 (70 grupos) · validação 393 (5 grupos)
+      parênquima  treino 2.197 (33 grupos) · validação 426 (6 grupos)
       expiração   treino 956 (17 grupos)   · validação 157 (4 grupos)
+    (14/11/2026: corrigido bug que dividia o exame Philips em 37 grupos;
+     agora uma sessão Philips = 1 grupo. As 80 Philips seguem no treino.)
+[x] Verificação geral (14/11/2026): índice = arquivos em disco, UIDs únicos,
+    classes válidas, nenhum grupo em treino e validação ao mesmo tempo, todas as
+    classes na validação, ordem_z coerente, rótulos numéricos corretos,
+    tensores 3x224x224, índice reprodutível (mesmo hash ao gerar de novo),
+    organizar_dataset sem nada a mover, sem duplicados por UID.
+[ ] Intensidade: o teste é mais escuro que o treino, mesmo só Siemens
+    (mediana ~8 contra ~46, slices de reabsorção). Provável: mais fundo preto
+    em volta do corpo no teste. Medir em todo o dataset; se confirmado,
+    considerar recorte do corpo e/ou normalização por imagem.
+[ ] Resolução de entrada: hoje 224x224 (512 -> 224, ~5x menos pixels).
+    Pode perder detalhe fino (reticulado da fibrose). Linha de base em 224
+    (igual ao trabalho anterior); testar 384/512 e recorte do pulmão como
+    ablação na etapa 5, medindo o custo em CPU.
     A validação continua servindo só para early stopping e escolha de época.
 [x] Grade de imagens por classe (python -m scripts.visualizar_amostras ->
     results/amostras_<fase>.png). Os transforms estão ok.
@@ -155,20 +187,38 @@ ETAPA 3 - PRÉ-PROCESSAMENTO E CARREGAMENTO DOS DADOS
 ======================================================================
 ETAPA 4 - LINHA DE BASE: MOBILENETV2 POR FASE (NÍVEL SLICE)
 ======================================================================
-[~] Notebook mobilenetv2.ipynb (seção 1 - imports e configuração feita)
-[ ] Modelo parênquima: MobileNetV2 pré-treinada ImageNet, cabeça com 3 saídas
-[ ] Modelo expiração: MobileNetV2 pré-treinada ImageNet, cabeça com 2 saídas
-[ ] Transfer learning em duas fases: (a) só a cabeça; (b) fine-tuning total
-    com learning rate menor
-[ ] Loss cross-entropy, otimizador Adam/AdamW, early stopping pela validação
-[ ] Salvar checkpoint do melhor modelo + config + curvas de loss/acurácia
-[ ] Predizer todos os slices do teste e salvar results/<exp>/predicoes.csv
-    (paciente, fase, classe real, probabilidades, classe predita)
-[ ] Métricas por slice no teste: acurácia, F1 macro, sensibilidade e
-    especificidade por classe, matriz de confusão
-[ ] Métricas por paciente (% de slices corretos por paciente, como na
-    dissertação: 76% a 100%) para comparar com Cobo Chantong
-[ ] Repetir com 3 seeds e reportar média ± desvio
+Código (14/11/2026): src/modelos.py, src/treino.py, src/avaliacao.py,
+scripts/treinar_linha_base.py. Uso:
+    python -m scripts.treinar_linha_base --fase expiracao [--seed N]
+Saída: results/linha_base/<fase>_seed<N>/ (log, config, histórico, predições,
+métricas, matriz de confusão; modelo.pt fica fora do git).
+Teste rápido do pipeline: --limite 32 --epocas-cabeca 1 --epocas 1 --nome teste_fumaca
+CPU: a 1ª época custa ~70 s a mais (os workers sobem no Windows).
+
+[ ] Notebook mobilenetv2.ipynb (só a seção 1). O código oficial agora está
+    em src/ + scripts/; o notebook pode virar a versão didática que importa de src/.
+[x] Modelo parênquima: MobileNetV2 pré-treinada ImageNet, cabeça com 3 saídas
+[x] Modelo expiração: MobileNetV2 pré-treinada ImageNet, cabeça com 2 saídas
+[x] Transfer learning em duas etapas: (a) só a cabeça, 3 épocas, lr 1e-3,
+    backbone e BatchNorm congelados; (b) fine-tuning total, lr 1e-4, até 30 épocas
+[x] Loss cross-entropy (sem pesos: balanceamento é a etapa 5), AdamW
+    (weight decay 1e-4). Melhor época = maior AUC macro da validação entre
+    TODAS as épocas; early stopping na etapa 2 (paciência 6). Ver decisão D8.
+[x] Salvar o melhor modelo + config + curvas de loss/métricas
+[x] Predições por slice da validação e do teste em CSV
+    (paciente, grupo, fase, ordem_z, uid, classe real, predita, probabilidades)
+[x] Métricas por slice: acurácia, F1 macro, sensibilidade, especificidade,
+    precisão e F1 por classe, matriz de confusão
+[x] Métricas por paciente: % de slices corretos e nº real x predito de slices
+    de cada padrão (comparar com Cobo Chantong: 76% a 100%)
+[x] Rodar expiração (seed 42) - ver REGISTRO DE RESULTADOS
+[x] Rodar parênquima (seed 42) - ver REGISTRO DE RESULTADOS
+[ ] Receita de fine-tuning: nas duas fases a melhor época foi a 2 (só a
+    cabeça) e o fine-tuning da rede toda (lr 1e-4) gera overfitting já na 1ª
+    época. Testar antes de repetir seeds: lr 1e-5, descongelar só os últimos
+    blocos, mais augmentation/dropout. Escolher pela AUC da VALIDAÇÃO.
+[ ] Repetir a configuração escolhida com 3 seeds e reportar média ± desvio
+    (script de resumo)
 
 ======================================================================
 ETAPA 5 - TRATAMENTO DO DESBALANCEAMENTO
@@ -264,9 +314,37 @@ D6 (14/11/2026) Validação agrupada por BLOCOS de exame inferidos do UID:
    1 sessão com 31% dos dados.
 D7 (14/11/2026) Manter as 80 imagens Philips 768x768 no treino (resize para
    224 iguala o tamanho). Ablação opcional na etapa 5.
+D8 (14/11/2026) Seleção da melhor época pela AUC macro da validação, entre
+   todas as épocas. A 1ª versão usava o F1 com limiar 0,5 e só no fine-tuning:
+   na expiração o F1 ficou travado em 0,443 (tudo "normal") e não distinguia
+   as épocas, e a melhor época (só cabeça, F1 0,586) foi ignorada.
 
 ======================================================================
 REGISTRO DE RESULTADOS
 ======================================================================
 (data · experimento · métrica principal · onde estão os arquivos)
+
+14/11/2026 · linha_base expiração seed 42 · 1ª versão (seleção por F1, D8)
+   Colapsou para "normal": sensibilidade de vias aéreas 0 na validação e no teste.
+   Teste: acurácia 0,935 (= fração de normais), F1 macro 0,483, AUC 0,725
+   (validação 0,708). p(vias aéreas) máxima no teste 0,48. Fine-tuning:
+   acc treino -> 99%, loss val 0,47 -> 1,9 (overfitting rápido). 8,7 min em CPU.
+   Resultados sobrescritos pela versão com seleção por AUC.
+
+14/11/2026 · linha_base expiração seed 42 (seleção por AUC) · results/linha_base/expiracao_seed42
+   Melhor época: 2 (só cabeça). Fine-tuning piora a AUC de val (0,78 -> 0,55-0,70).
+   Teste: AUC 0,816 · F1 macro 0,536 · vias aéreas sens 0,12 (6/49), prec 0,14
+   (38 falsos positivos). Por paciente: 60%-100% corretos, mediana 100%.
+   Ex.: 2207187 0/16 detectados; 2183017 (sem vias aéreas) 16 falsos positivos. 7,5 min.
+
+14/11/2026 · linha_base parênquima seed 42 (seleção por AUC) · results/linha_base/parenquima_seed42
+   Melhor época: 2 (só cabeça). Fine-tuning: acc treino 98%, val AUC 0,89 -> 0,69-0,81.
+   Validação: AUC 0,886 · F1 macro 0,709.
+   Teste: acurácia 0,666 · F1 macro 0,501 · AUC macro 0,818
+     normal     sens 0,71 · espec 0,82 (827 normais preditos como fibrose)
+     fibrose    sens 0,70 · prec 0,30 · AUC 0,815
+     reabsorção sens 0,27 · prec 0,30 · AUC 0,785 (229 preditos como fibrose)
+   Por paciente: 40%-100% corretos, mediana 68% (Cobo Chantong: 76%-100%).
+   Ex.: 2187605 reabsorção 132 -> 0 (172 preditos fibrose); 2180686 reabsorção 92 -> 13.
+   Grande queda validação -> teste (F1 0,71 -> 0,50). 17,4 min em CPU.
 

@@ -125,10 +125,17 @@ def _novo_slice(path: Path, origem, paciente, fase, classe):
 
 
 def _agrupar_blocos(registros, limiar: int = LIMIAR_BLOCO):
-    """Define grupo = "<sessão>_b<n>" quebrando a sessão onde o contador salta > limiar."""
+    """Define grupo = "<sessão>_b<n>" quebrando a sessão onde o contador salta > limiar.
+
+    Só vale para Siemens. Na Philips o "contador" inclui o timestamp de cada slice,
+    então os saltos não indicam troca de exame: a sessão inteira vira um grupo só.
+    """
     por_sessao = defaultdict(list)
     for r in registros:
-        por_sessao[(r.sessao, r.fase)].append(r)
+        if r.fabricante == "philips":
+            r.grupo = r.sessao
+        else:
+            por_sessao[(r.sessao, r.fase)].append(r)
     for (sessao, _), lista in por_sessao.items():
         lista.sort(key=lambda r: r.contador)
         bloco = 0

@@ -1,5 +1,5 @@
 ESTATÍSTICAS DO DATASET
-Gerado em 14/11/2026 12:43 por scripts/estatisticas_dataset.py a partir de results/indice_slices.csv
+Gerado em 14/11/2026 12:55 por scripts/estatisticas_dataset.py a partir de results/indice_slices.csv
 Split treino/validação: seed 42, ~15% para validação, agrupado por blocos de exame (ver src/dados.py)
 
 1. BALANCEAMENTO DAS CLASSES (slices)
@@ -7,10 +7,10 @@ Split treino/validação: seed 42, ~15% para validação, agrupado por blocos de
 
 Parênquima (inspiração)
   classe                      treino         validacao             teste  data/train total
-  normal+outros         731 ( 32.8%)      140 ( 35.6%)     3571 ( 76.2%)      871 ( 33.2%)
-  fibrose               837 ( 37.5%)      132 ( 33.6%)      635 ( 13.6%)      969 ( 36.9%)
-  reabsorção            662 ( 29.7%)      121 ( 30.8%)      478 ( 10.2%)      783 ( 29.9%)
-  total                         2230               393              4684              2623
+  normal+outros         737 ( 33.5%)      134 ( 31.5%)     3571 ( 76.2%)      871 ( 33.2%)
+  fibrose               798 ( 36.3%)      171 ( 40.1%)      635 ( 13.6%)      969 ( 36.9%)
+  reabsorção            662 ( 30.1%)      121 ( 28.4%)      478 ( 10.2%)      783 ( 29.9%)
+  total                         2197               426              4684              2623
   razão normal+outros : reabsorção em data/train total: 1.1 : 1
   razão normal+outros : reabsorção em teste: 7.5 : 1
 
@@ -26,11 +26,11 @@ Expiração
 ------------------------------------------------
   siemens = 1.3.12.2.1107.5... · philips = 1.2.840.113704...
 
-  treino: philips 80 (2.5%) · siemens 3106 (97.5%)
-    parenquima/normal+outros: philips 17, siemens 714
+  treino: philips 80 (2.5%) · siemens 3073 (97.5%)
+    parenquima/normal+outros: philips 17, siemens 720
     parenquima/reabsorção: philips 63, siemens 599
 
-  validacao: siemens 550 (100.0%)
+  validacao: siemens 583 (100.0%)
 
   teste: siemens 5439 (100.0%)
 
@@ -38,15 +38,15 @@ Expiração
 
 3. TAMANHO DAS IMAGENS (todas PNG em escala de cinza)
 -----------------------------------------------------
-  treino     siemens  512x512    3106
+  treino     siemens  512x512    3073
   treino     philips  768x768      80
-  validacao  siemens  512x512     550
+  validacao  siemens  512x512     583
   teste      siemens  512x512    5439
   Todas são redimensionadas para 224x224 nos transforms (src/dados.py).
 
 4. GRUPOS (pacientes no teste; blocos de exame inferidos do UID no treino)
 --------------------------------------------------------------------------
-  parenquima  treino 70 · validacao 5 · teste 17
+  parenquima  treino 33 · validacao 6 · teste 17
   expiracao   treino 17 · validacao 4 · teste 16
 
 5. TESTE POR PACIENTE (slices; '-' = fase ausente)

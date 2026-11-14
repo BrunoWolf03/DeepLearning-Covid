@@ -17,7 +17,11 @@ data/
 src/
   config.py      caminhos, classes por fase, seed, hiperparâmetros
   dados.py       índice de slices, split treino/validação, transforms, Dataset
+  modelos.py     MobileNetV2 pré-treinada com cabeça nova
+  treino.py      transfer learning em 2 etapas + early stopping
+  avaliacao.py   predição, métricas por slice e por paciente, gráficos
 scripts/
+  treinar_linha_base.py    etapa 4: treina e avalia uma fase
   gerar_indice.py          gera results/indice_slices.csv
   visualizar_amostras.py   grade de imagens por classe após os transforms
   estatisticas_dataset.py  balanceamento, fabricantes e tamanhos (txt + gráficos)
@@ -43,6 +47,7 @@ pip install -r requirements.txt
 python -m scripts.gerar_indice          # índice + split treino/validação/teste
 python -m scripts.visualizar_amostras   # results/amostras_<fase>.png
 python -m scripts.estatisticas_dataset  # results/estatisticas_dataset.txt + balanceamento_*.png
+python -m scripts.treinar_linha_base --fase expiracao   # results/linha_base/expiracao_seed42/
 ```
 
 No código:
