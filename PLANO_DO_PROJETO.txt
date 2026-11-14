@@ -1,0 +1,249 @@
+PLANO DO PROJETO
+Leitura de padrões pulmonares pós-COVID-19 em TC com IA
+Bruno Wolf Povoa · PUC-Rio · Orientação: Karla Figueiredo
+Continuação de Cobo Chantong (2023), FCM-UERJ
+Criado em: 14/11/2026
+
+======================================================================
+COMO USAR ESTE DOCUMENTO
+======================================================================
+- Cada etapa tem tarefas marcadas assim:
+    [x] feito      [ ] a fazer      [~] em andamento      [?] depende da orientação/radiologistas
+- Ao terminar uma tarefa, marcar [x] e, se houver resultado, anotar em
+  "REGISTRO DE RESULTADOS" no fim do arquivo.
+- Decisões que mudam o plano vão para "REGISTRO DE DECISÕES".
+- Regra de ouro: toda avaliação final é POR PACIENTE, no conjunto data/test,
+  e nenhum slice de um paciente de teste pode aparecer no treino.
+- Usar sempre o ambiente .venv (o Python do sistema não tem as bibliotecas).
+
+======================================================================
+VISÃO GERAL
+======================================================================
+Objetivo geral: um modelo que, a partir de um exame completo de TC, diga
+quais padrões pós-COVID o exame tem (fibrose, reabsorção, vias aéreas) e
+estime a extensão de cada padrão pela fração de slices acometidos.
+
+Dados (estado atual, ver distribuicao_classes.txt):
+  data/train/<fase>/<classe>/          3.736 slices, SEM ID de paciente
+      parenquima: fibrose 969 · reabsorção 783 · normal+outros 871
+      expiracao:  vias aéreas 207 · normal+outros 906
+  data/test/<paciente>/<fase>/<classe>/   17 pacientes (exames completos)
+      parenquima: fibrose 635 · reabsorção 478 · normal+outros 3.571
+      expiracao:  vias aéreas 49 · normal+outros 706
+  data/excluded/  pines, aug_offline, vazamento_teste, teste_duplicado,
+                  rotulo_conflitante (nada foi apagado)
+
+Rótulo por exame (presença do padrão em ao menos 1 slice):
+  fibrose (8):     2171023 2171029 2173219 2182977 2182995 2183017 2189808 2192067
+  reabsorção (6):  2173240 2180686 2180692 2182995 2187605 2207187
+  vias aéreas (4): 2171020 2182977 2187605 2207187
+  sem padrão (2):  2173228 2183008   (2180738 também, mas está em checagem)
+  Observações: 2192067 não tem fase de expiração; 2180738 tem só 33 slices
+  de parênquima; 2180692 tem só 5 slices de reabsorção.
+
+Arquitetura geral (dois níveis):
+  Nível 1 (slice): um classificador por fase, MobileNetV2 (linha de base)
+      - parênquima: fibrose / reabsorção / normal+outros
+      - expiração:  vias aéreas / normal+outros
+  Nível 2 (exame): agregação das probabilidades/features dos slices de cada
+      paciente -> presença de cada padrão + fração de slices acometidos.
+
+Estrutura de código prevista:
+  src/config.py        caminhos, classes, seeds, hiperparâmetros
+  src/dados.py         índice de slices, Dataset, transforms, splits
+  src/modelos.py       MobileNetV2 (e outras redes, se houver)
+  src/treino.py        loop de treino/validação, early stopping, checkpoints
+  src/avaliacao.py     métricas por slice e por paciente, gráficos
+  src/agregacao.py     regras de agregação e MIL por atenção
+  scripts/*.py         pontos de entrada (treinar, avaliar, agregar)
+  notebooks/           exploração e explicações passo a passo
+  results/<experimento>/   config usada, métricas, predições, figuras
+  (checkpoints .pt ficam fora do git, já previsto no .gitignore)
+
+======================================================================
+ETAPA 0 - AMBIENTE
+======================================================================
+[x] Ambiente .venv com PyTorch 2.6 + CUDA 12.4 (requirements.txt)
+[x] .gitignore para .venv, checkpoints e caches
+[x] Preencher README.md (objetivo, estrutura de pastas, como rodar)
+[x] Criar src/config.py com SEED fixa e função set_seed() (torch, numpy, random)
+[x] Conferir se a GPU é detectada -> NÃO É (verificado em 14/11/2026).
+    A máquina tem AMD Radeon RX 6600; CUDA só funciona com placa NVIDIA.
+    O torch 2.6.0+cu124 instalado roda só em CPU.
+[x] Decidir onde treinar: CPU local por enquanto (decisão D5).
+
+======================================================================
+ETAPA 1 - ORGANIZAÇÃO E LIMPEZA DOS DADOS
+======================================================================
+[x] Reorganizar treino em data/train/<fase>/<classe>/   (organizar_dataset.py)
+[x] Separar PINE em data/excluded/pines (não existe PINE no teste)
+[x] Remover paciente duplicado do teste (2171028 ⊂ 2171029)
+[x] Remover cópias aumentadas offline (aug_*) do treino
+[x] Remover do treino slices que também estão no teste (vazamento)
+[x] Remover slices com rótulo conflitante
+[x] Verificar duplicados por UID e por pixels (verificar_duplicados.py): nenhum
+[x] Versionar os dados no git (commits de data/train, data/test, data/excluded)
+
+======================================================================
+ETAPA 2 - PENDÊNCIAS COM ORIENTAÇÃO E RADIOLOGISTAS
+======================================================================
+(não bloqueiam as etapas 3-5, mas podem mudar as etapas 6-8)
+[?] Confirmar o que entra em "normal+outros" (só normal? outros achados?)
+    Visto em 14/11/2026: inclui muitos cortes de abdome e pescoço, com pouco
+    ou nenhum pulmão, enquanto as classes de doença são sempre cortes no meio
+    do tórax. Risco de atalho ("tem pulmão = doença"). Ver etapa 3.
+[?] Confirmar a ausência de PINE no teste e se PINE fica fora do projeto
+[?] Checar o exame 2192067 (sem fase de expiração)
+[?] Checar o exame 2180738 (só 33 slices de parênquima: exame incompleto?)
+[?] Pedir mais exames com vias aéreas e PINE para reforçar classes raras
+[?] Definir se haverá teste externo em outro centro
+[?] Confirmar com a orientação o protocolo de avaliação adotado
+    (treino em data/train, teste nos 17 pacientes; ver decisão D1)
+
+======================================================================
+ETAPA 3 - PRÉ-PROCESSAMENTO E CARREGAMENTO DOS DADOS
+======================================================================
+[x] Inspecionar as imagens (14/11/2026): todas PNG em escala de cinza (L).
+    Teste: 5.439 com 512x512. Treino: 3.656 com 512x512 e 80 com 768x768
+    (o resize resolve). Intensidade parecida entre treino e teste
+    (média ~39-40, dp ~42-44, faixa 0-255, amostra de 200 por split).
+[ ] (Opcional) Histogramas de intensidade por classe e por split
+[ ] Revisar exploração.ipynb: é anterior à reorganização dos dados (não tem
+    a classe normal+outros, usa os caminhos antigos e escolhe o melhor
+    modelo pela acurácia no TESTE). Serve como referência, não como resultado.
+[x] Gerar um índice CSV de todos os slices (results/indice_slices.csv)
+    -> python -m scripts.gerar_indice  (9.175 slices, ~30 s)
+    colunas: caminho, origem, conjunto, paciente, grupo, fase, classe, uid,
+    fabricante, sessao, contador, ordem_z, largura, altura
+[x] UID DICOM e eixo z (14/11/2026). Siemens: últimos 29 dígitos =
+    "30000" + sessão do tomógrafo (data/hora) + contador global. CONFIRMADO:
+    ordenar pelo contador dá a ordem anatômica (slices vizinhos 4-10x mais
+    parecidos que em ordem aleatória). No teste o contador é contínuo
+    por série. Coluna ordem_z no índice.
+[x] Fabricantes: teste 100% Siemens; treino 3.656 Siemens + 80 Philips
+    (as 80 de 768x768: 17 normal+outros e 63 reabsorção do parênquima).
+[x] Checagem extra de vazamento pelo contador: nenhum slice do treino fica
+    dentro ou a < 60 posições de uma série de teste.
+[x] Pré-processamento: escala de cinza -> 3 canais, resize 224x224,
+    normalização ImageNet (src/dados.py: transform_avaliacao)
+[x] Augmentation online só no treino: RandomResizedCrop (80-100%),
+    rotação ±10°, translação ±5% (src/dados.py: transform_treino)
+[x] Dataset/DataLoader por fase (SliceDataset, criar_loaders).
+    CPU: ~110 img/s com 0 workers, ~280 img/s com 4 workers.
+[x] Split treino/validação agrupado e estratificado (ver decisão D6):
+      parênquima  treino 2.230 (70 grupos) · validação 393 (5 grupos)
+      expiração   treino 956 (17 grupos)   · validação 157 (4 grupos)
+    A validação continua servindo só para early stopping e escolha de época.
+[x] Grade de imagens por classe (python -m scripts.visualizar_amostras ->
+    results/amostras_<fase>.png). Os transforms estão ok.
+[ ] Atalho de anatomia: normal+outros tem muitos cortes sem pulmão (abdome,
+    pescoço). Opções a avaliar depois da linha de base: (a) medir o erro
+    só em cortes com pulmão; (b) filtrar cortes sem pulmão com uma máscara
+    simples por limiar; (c) aceitar e discutir. Decidir com a orientação.
+
+======================================================================
+ETAPA 4 - LINHA DE BASE: MOBILENETV2 POR FASE (NÍVEL SLICE)
+======================================================================
+[~] Notebook mobilenetv2.ipynb (seção 1 - imports e configuração feita)
+[ ] Modelo parênquima: MobileNetV2 pré-treinada ImageNet, cabeça com 3 saídas
+[ ] Modelo expiração: MobileNetV2 pré-treinada ImageNet, cabeça com 2 saídas
+[ ] Transfer learning em duas fases: (a) só a cabeça; (b) fine-tuning total
+    com learning rate menor
+[ ] Loss cross-entropy, otimizador Adam/AdamW, early stopping pela validação
+[ ] Salvar checkpoint do melhor modelo + config + curvas de loss/acurácia
+[ ] Predizer todos os slices do teste e salvar results/<exp>/predicoes.csv
+    (paciente, fase, classe real, probabilidades, classe predita)
+[ ] Métricas por slice no teste: acurácia, F1 macro, sensibilidade e
+    especificidade por classe, matriz de confusão
+[ ] Métricas por paciente (% de slices corretos por paciente, como na
+    dissertação: 76% a 100%) para comparar com Cobo Chantong
+[ ] Repetir com 3 seeds e reportar média ± desvio
+
+======================================================================
+ETAPA 5 - TRATAMENTO DO DESBALANCEAMENTO
+======================================================================
+(foco em vias aéreas: 49 slices no teste, ~1 para 15 normais na expiração;
+ no treino 207 x 906)
+[ ] Pesos de classe na loss (inverso da frequência)
+[ ] WeightedRandomSampler (amostragem balanceada)
+[ ] Focal loss
+[ ] Ajuste de limiar de decisão por classe (em vez de argmax)
+[ ] Comparar as opções contra a linha de base em F1 macro e sensibilidade
+    de vias aéreas; escolher uma e registrar a decisão
+[ ] (Opcional) Testar outras redes: EfficientNet-B0, ResNet-18, VGG-11
+
+======================================================================
+ETAPA 6 - DIAGNÓSTICO POR EXAME (NÍVEL PACIENTE)
+======================================================================
+Rótulos por exame: presença (0/1) de fibrose, reabsorção e vias aéreas.
+6a. Agregação por regras (sem treino extra, usa o modelo da etapa 4/5)
+[ ] Fração de slices preditos com o padrão > limiar
+[ ] Máximo da probabilidade / média dos top-k slices
+[ ] Escolha do limiar por validação cruzada agrupada por paciente nos 17
+    exames (ex.: 4 folds, cada fold com ao menos 1 paciente de vias aéreas)
+6b. MIL por atenção
+[ ] Extrair features dos slices com o backbone treinado (congelado)
+[ ] Modelo de atenção (Ilse et al., 2018): bolsa = slices de um exame por
+    fase; saída multilabel (fibrose, reabsorção) e (vias aéreas)
+[ ] Treinar/avaliar com K-fold agrupado por paciente nos 17 exames
+    (amostra muito pequena: cuidado com overfitting, comparar com 6a)
+[ ] Mapas de atenção: quais slices o modelo usou em cada exame
+[ ] Tratar exames sem uma das fases (ex.: 2192067 sem expiração)
+
+======================================================================
+ETAPA 7 - EXTENSÃO DE CADA PADRÃO
+======================================================================
+[ ] Extensão real = nº de slices com o padrão / nº de slices da fase
+[ ] Extensão estimada = fração de slices preditos com o padrão
+[ ] Comparar: erro absoluto médio, correlação, gráfico real x estimado
+[ ] (Opcional) Discutir limitação: fração de slices não é % de volume
+    pulmonar (Zou et al., 2021 usam segmentação)
+
+======================================================================
+ETAPA 8 - AVALIAÇÃO FINAL E ANÁLISES
+======================================================================
+[ ] Tabela final: linha de base x melhor configuração x agregação
+[ ] Por paciente: F1 macro, sensibilidade por classe, AUC (ROC) por padrão
+[ ] Intervalos de confiança por bootstrap de pacientes
+[ ] Matrizes de confusão (slice e exame)
+[ ] Grad-CAM em exemplos certos e errados de cada classe
+[ ] Análise de erros: quais pacientes/slices erram e por quê
+[ ] Verificar se o modelo aprende a fase em vez do padrão
+    (as fases têm modelos separados, mas checar no caso de modelo único)
+
+======================================================================
+ETAPA 9 - ESCRITA E ENTREGA
+======================================================================
+[ ] README.md completo com instruções de reprodução
+[ ] Figuras e tabelas finais em results/final/
+[ ] Texto: metodologia, resultados, discussão, limitações
+[ ] Apresentação de resultados para a orientação
+
+======================================================================
+REGISTRO DE DECISÕES
+======================================================================
+D1 (01/10/2026) Treino em data/train (base all-patterns limpa + normal+outros
+   extra), teste nos 17 pacientes de data/test. Pacientes do teste não vão
+   para o treino. Isso difere da proposta (K-fold só na august-test), que
+   continua sendo usado no nível de exame (etapa 6).
+D2 (01/10/2026) 2171028 removido do teste por estar contido em 2171029;
+   o teste ficou com 17 pacientes (a proposta fala em 18).
+D3 (01/10/2026) PINE fora do projeto por enquanto (não há PINE no teste).
+D4 (01/10/2026) Um modelo por fase (parênquima e expiração), para evitar
+   que o modelo aprenda a fase em vez do padrão.
+D5 (14/11/2026) Treino em CPU por enquanto (a GPU local é AMD, sem CUDA).
+   Se houver máquina externa com GPU NVIDIA, o código já usa cuda sozinho
+   (config.DEVICE).
+D6 (14/11/2026) Validação agrupada por BLOCOS de exame inferidos do UID:
+   sessão do tomógrafo quebrada onde o contador salta > 150. No treino, as
+   distâncias dentro de um exame são quase todas <= 20, e no teste a menor
+   distância entre pacientes é 61. StratifiedGroupKFold (6 folds, seed 42),
+   escolhendo o fold com a fração de cada classe mais perto de 15%.
+   Agrupar só por sessão foi descartado: a validação do parênquima virava
+   1 sessão com 31% dos dados.
+
+======================================================================
+REGISTRO DE RESULTADOS
+======================================================================
+(data · experimento · métrica principal · onde estão os arquivos)
+

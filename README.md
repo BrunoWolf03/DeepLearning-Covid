@@ -1,46 +1,60 @@
-# DeepLearning-Covid
+# Padrões pulmonares pós-COVID-19 em TC com IA
 
-Classificação de imagens de tomografia de tórax (fibrose, reabsorção, vias aéreas) com PyTorch.
+Mestrado PUC-Rio · Bruno Wolf Povoa · Orientação: Karla Figueiredo
+Continuação de Cobo Chantong (2023), FCM-UERJ.
 
-## Ambiente
+Classificação de padrões pós-COVID (fibrose, reabsorção, vias aéreas) em
+tomografias de tórax, com avaliação por paciente em exames completos.
+O roteiro e o andamento estão em [PLANO_DO_PROJETO.txt](PLANO_DO_PROJETO.txt).
 
-Python 3.12. Na raiz do projeto:
+## Estrutura
+
+```
+data/
+  train/<fase>/<classe>/*.png              base de treino (sem ID de paciente)
+  test/<paciente>/<fase>/<classe>/*.png    17 exames completos (teste)
+  excluded/<motivo>/...                    o que saiu na limpeza (nada é apagado)
+src/
+  config.py      caminhos, classes por fase, seed, hiperparâmetros
+  dados.py       índice de slices, split treino/validação, transforms, Dataset
+scripts/
+  gerar_indice.py          gera results/indice_slices.csv
+  visualizar_amostras.py   grade de imagens por classe após os transforms
+organizar_dataset.py       limpeza/organização de data/ (já executada)
+verificar_duplicados.py    procura repetições por UID e por pixels
+results/                   saídas (índice, figuras, métricas)
+```
+
+Fases e classes (um modelo por fase):
+
+| fase       | classes                                  |
+|------------|------------------------------------------|
+| parenquima | normal+outros, fibrose, reabsorção       |
+| expiracao  | normal+outros, vias aéreas               |
+
+## Como rodar
+
+Use sempre o ambiente `.venv` e rode os scripts a partir da raiz do projeto:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -m scripts.gerar_indice          # índice + split treino/validação/teste
+python -m scripts.visualizar_amostras   # results/amostras_<fase>.png
 ```
 
-- No Ubuntu/Mint o `venv` precisa do pacote do sistema: `sudo apt install python3.12-venv`.
-- O `torch` vem com CUDA 12.4 (~3 GB). Para usar a GPU é preciso ter o driver NVIDIA
-  instalado no sistema; sem ele roda na CPU.
-- Se der `No space left on device` durante a instalação, o `/tmp` é pequeno (tmpfs):
-  rode com `TMPDIR=~/.cache/pip-tmp` (crie a pasta antes).
+No código:
 
-Nos notebooks, escolha o kernel `.venv`.
-
-## Dados
-
-```
-data/train/<modalidade>/<classe>/<uid>.png
-data/test/<paciente>/<modalidade>/<classe>/<uid>.png
-data/excluded/<motivo>/...      # o que foi tirado de train/test (nada é apagado)
+```python
+from src.dados import criar_loaders
+datasets, loaders = criar_loaders("parenquima")   # treino, validacao, teste
 ```
 
-Modalidades e classes: `parenquima` (`fibrose`, `reabsorção`, `normal+outros`) e
-`expiracao` (`vias aéreas`, `normal+outros`).
+## Observações
 
-## Scripts
-
-```bash
-# Reorganiza train/test e tira duplicados, aug_ offline, vazamento e rótulos conflitantes.
-# Idempotente; gera distribuicao_classes.txt.
-.venv/bin/python scripts/organizar_dataset.py --dry-run   # só mostra o que faria
-.venv/bin/python scripts/organizar_dataset.py
-
-# Procura repetições por UID e por pixels (só relata); gera duplicados.txt.
-.venv/bin/python scripts/verificar_duplicados.py
-```
-
-O que é compartilhado entre os dois (classes, modalidades, UID do slice) está em
-`scripts/dataset.py`.
+- Os nomes dos arquivos são UIDs DICOM. O contador no fim do UID ordena os
+  slices no eixo z, e o prefixo identifica a sessão do tomógrafo. Detalhes em
+  `src/dados.py`.
+- A validação sai de `data/train`, agrupada por blocos de exame inferidos do
+  UID. Ela serve para early stopping. O resultado final é sempre no teste, por paciente.
+- O treino roda em CPU por enquanto (a GPU local é AMD, sem CUDA).
