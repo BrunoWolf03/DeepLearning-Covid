@@ -20,6 +20,7 @@ src/
 scripts/
   gerar_indice.py          gera results/indice_slices.csv
   visualizar_amostras.py   grade de imagens por classe após os transforms
+  estatisticas_dataset.py  balanceamento, fabricantes e tamanhos (txt + gráficos)
 organizar_dataset.py       limpeza/organização de data/ (já executada)
 verificar_duplicados.py    procura repetições por UID e por pixels
 results/                   saídas (índice, figuras, métricas)
@@ -41,6 +42,7 @@ Use sempre o ambiente `.venv` e rode os scripts a partir da raiz do projeto:
 pip install -r requirements.txt
 python -m scripts.gerar_indice          # índice + split treino/validação/teste
 python -m scripts.visualizar_amostras   # results/amostras_<fase>.png
+python -m scripts.estatisticas_dataset  # results/estatisticas_dataset.txt + balanceamento_*.png
 ```
 
 No código:

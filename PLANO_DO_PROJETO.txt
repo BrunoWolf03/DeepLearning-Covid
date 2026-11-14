@@ -122,6 +122,17 @@ ETAPA 3 - PRÉ-PROCESSAMENTO E CARREGAMENTO DOS DADOS
     por série. Coluna ordem_z no índice.
 [x] Fabricantes: teste 100% Siemens; treino 3.656 Siemens + 80 Philips
     (as 80 de 768x768: 17 normal+outros e 63 reabsorção do parênquima).
+    As 80 Philips são de um único exame (sessão 22/07/2020) e caíram no treino.
+[x] Imagens de tamanhos diferentes (decisão D7): manter as 80 de 768x768.
+    O resize para 224 já as iguala, e o enquadramento do corpo é parecido.
+    São 2,5% do treino, e o teste é 100% Siemens 512, então o modelo não tem
+    como usar "cara de Philips" como atalho no teste.
+[ ] (Opcional, etapa 5) Ablação: treinar sem as 80 Philips e comparar.
+[x] Estatísticas do dataset (python -m scripts.estatisticas_dataset):
+      results/estatisticas_dataset.txt  balanceamento, fabricantes,
+                                        tamanhos, grupos, teste por paciente
+      results/balanceamento_treino.png e results/balanceamento_teste.png
+    Rodar de novo sempre que os dados ou o split mudarem.
 [x] Checagem extra de vazamento pelo contador: nenhum slice do treino fica
     dentro ou a < 60 posições de uma série de teste.
 [x] Pré-processamento: escala de cinza -> 3 canais, resize 224x224,
@@ -164,6 +175,16 @@ ETAPA 5 - TRATAMENTO DO DESBALANCEAMENTO
 ======================================================================
 (foco em vias aéreas: 49 slices no teste, ~1 para 15 normais na expiração;
  no treino 207 x 906)
+MUDANÇA DE PROPORÇÃO ENTRE TREINO E TESTE (ver results/estatisticas_dataset.txt):
+  parênquima  treino: normal 33% · fibrose 37% · reabsorção 30%
+              teste:  normal 76% · fibrose 14% · reabsorção 10%
+  expiração   treino: normal 81% · vias aéreas 19%
+              teste:  normal 94% · vias aéreas 6%
+  O treino é quase balanceado, mas o teste (exame completo) é dominado por
+  normal+outros. Um modelo treinado assim tende a gerar falsos positivos de
+  doença no teste. Ações: avaliar com F1 macro e sensibilidade/especificidade
+  (não acurácia); testar o ajuste de limiar/prior para a proporção do exame
+  completo; isso também afeta a extensão estimada (etapa 7).
 [ ] Pesos de classe na loss (inverso da frequência)
 [ ] WeightedRandomSampler (amostragem balanceada)
 [ ] Focal loss
@@ -241,6 +262,8 @@ D6 (14/11/2026) Validação agrupada por BLOCOS de exame inferidos do UID:
    escolhendo o fold com a fração de cada classe mais perto de 15%.
    Agrupar só por sessão foi descartado: a validação do parênquima virava
    1 sessão com 31% dos dados.
+D7 (14/11/2026) Manter as 80 imagens Philips 768x768 no treino (resize para
+   224 iguala o tamanho). Ablação opcional na etapa 5.
 
 ======================================================================
 REGISTRO DE RESULTADOS
