@@ -35,8 +35,9 @@ scripts/
   agregar_exames.py        etapas 6a e 7: diagnóstico por exame (regras) e extensão
   mil_atencao.py           etapa 6b: MIL por atenção, leave-one-out nos exames
   avaliacao_final.py       etapa 8: tabela final com IC bootstrap, Grad-CAM, análise de erros
-organizar_dataset.py       limpeza/organização de data/ (já executada)
-verificar_duplicados.py    procura repetições por UID e por pixels
+  organizar_dataset.py     limpeza/organização de data/ (já executada; --dry-run só mostra)
+  verificar_duplicados.py  procura repetições por UID e por pixels (só relata)
+  dataset.py               classes, modalidades e UID do slice usados pelos dois acima
 results/                   saídas (índice, figuras, métricas)
 ```
 
@@ -49,10 +50,13 @@ Fases e classes (um modelo por fase):
 
 ## Como rodar
 
-Use sempre o ambiente `.venv` e rode os scripts a partir da raiz do projeto:
+Use sempre o ambiente `.venv` (Python 3.12) e rode os scripts a partir da raiz do projeto.
+No Linux, ative com `source .venv/bin/activate`. No Ubuntu/Mint, o `venv` precisa de
+`sudo apt install python3.12-venv`. Se der `No space left on device` no `pip install`,
+use `TMPDIR=~/.cache/pip-tmp` (crie a pasta antes).
 
 ```bash
-.venv\Scripts\activate
+.venv\Scripts\activate                  # Windows
 pip install -r requirements.txt
 python -m scripts.gerar_indice          # índice + split treino/validação/teste
 python -m scripts.visualizar_amostras   # results/amostras_<fase>.png
