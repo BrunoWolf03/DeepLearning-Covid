@@ -20,11 +20,21 @@ src/
   modelos.py     MobileNetV2 pré-treinada com cabeça nova
   treino.py      transfer learning em 2 etapas + early stopping
   avaliacao.py   predição, métricas por slice e por paciente, gráficos
+  agregacao.py   leitura das predições, ensemble de seeds, ajuste de prior/limiar, slice -> exame
+  gan.py         GAN condicional 128 px (experimento de vias aéreas sintéticas)
 scripts/
-  treinar_linha_base.py    etapa 4: treina e avalia uma fase
   gerar_indice.py          gera results/indice_slices.csv
   visualizar_amostras.py   grade de imagens por classe após os transforms
   estatisticas_dataset.py  balanceamento, fabricantes e tamanhos (txt + gráficos)
+  intensidade.py           etapa 3: intensidade, fundo e fração de pulmão por slice
+  treinar_linha_base.py    etapas 4-5: treina e avalia uma fase (receitas, perdas, sampler, reforço)
+  rodar_etapas_4_5.py      roda a busca da receita (etapa 4) e o desbalanceamento (etapa 5)
+  treinar_gan.py, gerar_sinteticos.py, comparar_reforco.py, rodar_experimento_gan.py
+                           experimento da GAN (etapa 5, decisão D9)
+  ajustar_limiar.py        etapa 5: limiar da validação e ajuste de prior (EM) sem retreinar
+  agregar_exames.py        etapas 6a e 7: diagnóstico por exame (regras) e extensão
+  mil_atencao.py           etapa 6b: MIL por atenção, leave-one-out nos exames
+  avaliacao_final.py       etapa 8: tabela final com IC bootstrap, Grad-CAM, análise de erros
 organizar_dataset.py       limpeza/organização de data/ (já executada)
 verificar_duplicados.py    procura repetições por UID e por pixels
 results/                   saídas (índice, figuras, métricas)
@@ -49,6 +59,23 @@ python -m scripts.visualizar_amostras   # results/amostras_<fase>.png
 python -m scripts.estatisticas_dataset  # results/estatisticas_dataset.txt + balanceamento_*.png
 python -m scripts.treinar_linha_base --fase expiracao   # results/linha_base/expiracao_seed42/
 ```
+
+Pipeline completo (CPU: algumas horas; cada passo pula o que já existe):
+
+```bash
+python -m scripts.intensidade                                  # etapa 3
+python -m scripts.rodar_etapas_4_5 --fila expiracao            # etapas 4 e 5 (pode rodar em paralelo
+python -m scripts.rodar_etapas_4_5 --fila parenquima           #   com a outra fila)
+python -m scripts.rodar_experimento_gan                        # etapa 5: GAN (opcional, ~4 h)
+python -m scripts.ajustar_limiar --fase expiracao --nomes <modelos...>
+python -m scripts.agregar_exames --parenquima <modelo> --expiracao <modelo>   # etapas 6a e 7
+python -m scripts.mil_atencao   --parenquima <modelo> --expiracao <modelo>    # etapa 6b
+python -m scripts.avaliacao_final --parenquima <modelo> --expiracao <modelo>  # etapa 8
+```
+
+`<modelo>` é o nome da pasta em `results/` (por exemplo `linha_base` ou
+`etapa4/cabeca10`). Os modelos finais escolhidos e o resumo dos resultados estão
+em `results/final/`.
 
 No código:
 

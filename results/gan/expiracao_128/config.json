@@ -1,0 +1,20 @@
+{
+  "nome": "expiracao_128",
+  "tamanho": 128,
+  "base": 16,
+  "iters": 5000,
+  "batch": 32,
+  "lr": 0.0002,
+  "seed": 42,
+  "a_cada": 500,
+  "continuar": false,
+  "classes": [
+    "normal+outros",
+    "vias aéreas"
+  ],
+  "fase": "expiracao",
+  "n_treino": {
+    "normal+outros": 781,
+    "vias aéreas": 175
+  }
+}

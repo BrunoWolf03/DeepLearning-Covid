@@ -1,0 +1,27 @@
+COMPARAÇÃO DO REFORÇO DE VIAS AÉREAS (fase expiracao) · média ± dp entre seeds
+
+prevalência de vias aéreas no teste: 49/755 = 0,065 (AUPRC de um modelo aleatório)
+
+métrica                                   linha_base           replicar600                gan600
+------------------------------------------------------------------------------------------------
+AUC validação                    0.786 ± 0.057 (n=3)   0.796 ± 0.021 (n=3)   0.777 ± 0.016 (n=3)
+AUC teste                        0.823 ± 0.024 (n=3)   0.787 ± 0.017 (n=3)   0.812 ± 0.002 (n=3)
+AUPRC teste                      0.194 ± 0.072 (n=3)   0.138 ± 0.012 (n=3)   0.154 ± 0.003 (n=3)
+sens. vias aéreas                0.088 ± 0.077 (n=3)   0.190 ± 0.247 (n=3)   0.136 ± 0.183 (n=3)
+prec. vias aéreas                0.147 ± 0.152 (n=3)   0.080 ± 0.084 (n=3)   0.097 ± 0.060 (n=3)
+F1 vias aéreas                   0.108 ± 0.099 (n=3)   0.110 ± 0.125 (n=3)   0.102 ± 0.105 (n=3)
+F1 macro teste                   0.531 ± 0.049 (n=3)   0.518 ± 0.046 (n=3)   0.520 ± 0.041 (n=3)
+sens. @ espec. 90%               0.286 ± 0.082 (n=3)   0.177 ± 0.059 (n=3)   0.265 ± 0.041 (n=3)
+mediana % corretos/paciente      0.996 ± 0.006 (n=3)   0.925 ± 0.087 (n=3)   0.976 ± 0.042 (n=3)
+melhor época                     3.000 ± 1.732 (n=3)   3.000 ± 2.646 (n=3)   2.667 ± 0.577 (n=3)
+
+por seed:
+  linha_base     seed   1  auc_val 0.734 · auc 0.804 · auprc 0.146 · sens 0.000 · prec 0.000 · f1 0.000
+  linha_base     seed   2  auc_val 0.847 · auc 0.851 · auprc 0.276 · sens 0.143 · prec 0.304 · f1 0.194
+  linha_base     seed  42  auc_val 0.779 · auc 0.816 · auprc 0.158 · sens 0.122 · prec 0.136 · f1 0.129
+  replicar600    seed   1  auc_val 0.794 · auc 0.774 · auprc 0.127 · sens 0.102 · prec 0.074 · f1 0.085
+  replicar600    seed   2  auc_val 0.818 · auc 0.782 · auprc 0.138 · sens 0.000 · prec 0.000 · f1 0.000
+  replicar600    seed  42  auc_val 0.776 · auc 0.806 · auprc 0.150 · sens 0.469 · prec 0.167 · f1 0.246
+  gan600         seed   1  auc_val 0.792 · auc 0.810 · auprc 0.150 · sens 0.020 · prec 0.045 · f1 0.028
+  gan600         seed   2  auc_val 0.779 · auc 0.815 · auprc 0.155 · sens 0.347 · prec 0.163 · f1 0.222
+  gan600         seed  42  auc_val 0.760 · auc 0.812 · auprc 0.156 · sens 0.041 · prec 0.083 · f1 0.055

@@ -1,0 +1,14 @@
+AUC DE SLICES NO TESTE · ensemble das seeds · [IC 95% bootstrap de pacientes]
+todos = todos os slices · lim = só frac_pulmao>=1% · máscara = só slices com máscara de pulmão
+
+parenquima fibrose      linha_base      todos 0.825 [0.72-0.90] · lim 0.766 [0.59-0.87] · máscara 0.769 [0.59-0.87]
+parenquima reabsorção   linha_base      todos 0.780 [0.66-0.92] · lim 0.700 [0.55-0.90] · máscara 0.704 [0.55-0.90]
+parenquima fibrose      pulmao_recorte  todos 0.788 [0.62-0.88] · lim 0.728 [0.53-0.84] · máscara 0.728 [0.55-0.85]
+parenquima reabsorção   pulmao_recorte  todos 0.700 [0.55-0.81] · lim 0.611 [0.44-0.75] · máscara 0.611 [0.45-0.74]
+parenquima fibrose      pulmao_mascara  todos 0.775 [0.61-0.88] · lim 0.762 [0.60-0.86] · máscara 0.766 [0.59-0.88]
+parenquima reabsorção   pulmao_mascara  todos 0.670 [0.46-0.83] · lim 0.652 [0.44-0.80] · máscara 0.657 [0.46-0.80]
+
+expiracao  vias aéreas  linha_base      todos 0.839 [0.76-0.94] · lim 0.782 [0.67-0.90] · máscara 0.797 [0.68-0.93]
+expiracao  vias aéreas  pulmao_recorte  todos 0.887 [0.83-0.94] · lim 0.840 [0.75-0.91] · máscara 0.859 [0.75-0.97]
+expiracao  vias aéreas  pulmao_mascara  todos 0.811 [0.72-0.92] · lim 0.731 [0.60-0.89] · máscara 0.749 [0.60-0.87]
+

@@ -1,0 +1,8 @@
+AJUSTE DE LIMIAR / PRIOR · fase parenquima · teste · média ± dp entre seeds (ens = média das probabilidades das seeds)
+
+== linha_base (3 seeds) · prior treino [0.335, 0.363, 0.301] · prior teste real [0.762, 0.136, 0.102] · EM estimou [0.876, 0.124, 0.0]
+  regra                      f1_macro            sens_fibrose            prec_fibrose              f1_fibrose       frac_pred_fibrose         sens_reabsorção         prec_reabsorção           f1_reabsorção    frac_pred_reabsorção
+  argmax        0.496±0.006 ens 0.504   0.754±0.084 ens 0.767   0.295±0.018 ens 0.290   0.422±0.011 ens 0.421   0.349±0.060 ens 0.359   0.278±0.109 ens 0.276   0.352±0.166 ens 0.324   0.276±0.012 ens 0.298   0.102±0.074 ens 0.087
+  em            0.345±0.048 ens 0.338   0.107±0.092 ens 0.085   0.497±0.152 ens 0.562   0.169±0.140 ens 0.148   0.025±0.019 ens 0.020   0.000±0.000 ens 0.000   0.000±0.000 ens 0.000   0.000±0.000 ens 0.000   0.000±0.000 ens 0.000
+  oraculo       0.375±0.036 ens 0.371   0.166±0.085 ens 0.156   0.588±0.053 ens 0.582   0.254±0.103 ens 0.246   0.038±0.017 ens 0.036   0.000±0.000 ens 0.000   0.000±0.000 ens 0.000   0.000±0.000 ens 0.000   0.000±0.000 ens 0.000
+

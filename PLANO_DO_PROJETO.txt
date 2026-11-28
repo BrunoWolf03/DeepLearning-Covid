@@ -9,6 +9,7 @@ COMO USAR ESTE DOCUMENTO
 ======================================================================
 - Cada etapa tem tarefas marcadas assim:
     [x] feito      [ ] a fazer      [~] em andamento      [?] depende da orientação/radiologistas
+    [-] descartado (com o motivo)
 - Ao terminar uma tarefa, marcar [x] e, se houver resultado, anotar em
   "REGISTRO DE RESULTADOS" no fim do arquivo.
 - Decisões que mudam o plano vão para "REGISTRO DE DECISÕES".
@@ -124,7 +125,8 @@ ETAPA 3 - PRÉ-PROCESSAMENTO E CARREGAMENTO DOS DADOS
     Teste: 5.439 com 512x512. Treino: 3.656 com 512x512 e 80 com 768x768
     (o resize resolve). Intensidade parecida entre treino e teste
     (média ~39-40, dp ~42-44, faixa 0-255, amostra de 200 por split).
-[ ] (Opcional) Histogramas de intensidade por classe e por split
+[x] (Opcional) Histogramas de intensidade por classe e por split
+    (python -m scripts.intensidade -> results/intensidade/, 28/11/2026)
 [ ] Revisar exploração.ipynb: é anterior à reorganização dos dados (não tem
     a classe normal+outros, usa os caminhos antigos e escolhe o melhor
     modelo pela acurácia no TESTE). Serve como referência, não como resultado.
@@ -168,10 +170,12 @@ ETAPA 3 - PRÉ-PROCESSAMENTO E CARREGAMENTO DOS DADOS
     classes na validação, ordem_z coerente, rótulos numéricos corretos,
     tensores 3x224x224, índice reprodutível (mesmo hash ao gerar de novo),
     organizar_dataset sem nada a mover, sem duplicados por UID.
-[ ] Intensidade: o teste é mais escuro que o treino, mesmo só Siemens
-    (mediana ~8 contra ~46, slices de reabsorção). Provável: mais fundo preto
-    em volta do corpo no teste. Medir em todo o dataset; se confirmado,
-    considerar recorte do corpo e/ou normalização por imagem.
+[x] Intensidade (28/11/2026, todo o dataset, results/intensidade/resumo.txt):
+    NÃO confirmado. A MÉDIA é igual entre treino e teste (~36-41 em todas as
+    classes); a mediana muda só pela fração de fundo preto. Sem normalização extra.
+    Achado: vias aéreas do TREINO têm mais corpo no quadro (fração 0,54 contra
+    0,44 no teste e 0,48 em normal do treino): imagens mais ampliadas. Possível
+    atalho de enquadramento; o RandomResizedCrop atenua.
 [ ] Resolução de entrada: hoje 224x224 (512 -> 224, ~5x menos pixels).
     Pode perder detalhe fino (reticulado da fibrose). Linha de base em 224
     (igual ao trabalho anterior); testar 384/512 e recorte do pulmão como
@@ -179,8 +183,11 @@ ETAPA 3 - PRÉ-PROCESSAMENTO E CARREGAMENTO DOS DADOS
     A validação continua servindo só para early stopping e escolha de época.
 [x] Grade de imagens por classe (python -m scripts.visualizar_amostras ->
     results/amostras_<fase>.png). Os transforms estão ok.
-[ ] Atalho de anatomia: normal+outros tem muitos cortes sem pulmão (abdome,
-    pescoço). Opções a avaliar depois da linha de base: (a) medir o erro
+[x] Atalho de anatomia (medido 28/11/2026; opção (a), ver etapa 8): ~32% dos
+    normal+outros (treino e teste) não têm pulmão; o modelo quase nunca erra
+    nesses e erra muito nos normais COM pulmão. Ainda a discutir com a
+    orientação se filtra os cortes sem pulmão. Texto original: normal+outros tem
+    muitos cortes sem pulmão (abdome, pescoço). Opções a avaliar depois da linha de base: (a) medir o erro
     só em cortes com pulmão; (b) filtrar cortes sem pulmão com uma máscara
     simples por limiar; (c) aceitar e discutir. Decidir com a orientação.
 
@@ -195,7 +202,8 @@ métricas, matriz de confusão; modelo.pt fica fora do git).
 Teste rápido do pipeline: --limite 32 --epocas-cabeca 1 --epocas 1 --nome teste_fumaca
 CPU: a 1ª época custa ~70 s a mais (os workers sobem no Windows).
 
-[ ] Notebook mobilenetv2.ipynb (só a seção 1). O código oficial agora está
+[-] Notebook mobilenetv2.ipynb (só a seção 1). Adiado: o código oficial está
+    em src/ + scripts/; fica para a versão didática, se a orientação pedir. O código oficial agora está
     em src/ + scripts/; o notebook pode virar a versão didática que importa de src/.
 [x] Modelo parênquima: MobileNetV2 pré-treinada ImageNet, cabeça com 3 saídas
 [x] Modelo expiração: MobileNetV2 pré-treinada ImageNet, cabeça com 2 saídas
@@ -213,12 +221,16 @@ CPU: a 1ª época custa ~70 s a mais (os workers sobem no Windows).
     de cada padrão (comparar com Cobo Chantong: 76% a 100%)
 [x] Rodar expiração (seed 42) - ver REGISTRO DE RESULTADOS
 [x] Rodar parênquima (seed 42) - ver REGISTRO DE RESULTADOS
-[ ] Receita de fine-tuning: nas duas fases a melhor época foi a 2 (só a
-    cabeça) e o fine-tuning da rede toda (lr 1e-4) gera overfitting já na 1ª
-    época. Testar antes de repetir seeds: lr 1e-5, descongelar só os últimos
-    blocos, mais augmentation/dropout. Escolher pela AUC da VALIDAÇÃO.
-[ ] Repetir a configuração escolhida com 3 seeds e reportar média ± desvio
-    (script de resumo)
+[x] Receita de fine-tuning (28/11/2026, scripts/rodar_etapas_4_5.py, decisão D10):
+    linha_base (cabeça 3 ép. + FT lr 1e-4) · cabeca10 (só a cabeça) · lr1e-5 ·
+    ult3 (FT só dos 3 últimos blocos) · lr1e-5_bn (lr 1e-5 + BatchNorm congelado).
+    Parênquima: NENHUMA receita de FT superou a época 2 (só a cabeça); todas
+    empatam em AUC val 0,886 -> fica linha_base (= modelo da época 2).
+    Expiração (3 seeds): escolhida lr1e-5 (AUC val 0,794), mas é a PIOR no
+    teste (0,772). A validação da expiração não ordena as receitas.
+    Ver results/etapa4/comparacao.txt e escolha_<fase>.json.
+[x] Repetir a configuração escolhida com 3 seeds e reportar média ± desvio
+    (scripts/comparar_reforco.py --saida <pasta>; scripts/avaliacao_final.py)
 
 ======================================================================
 ETAPA 5 - TRATAMENTO DO DESBALANCEAMENTO
@@ -235,59 +247,78 @@ MUDANÇA DE PROPORÇÃO ENTRE TREINO E TESTE (ver results/estatisticas_dataset.t
   doença no teste. Ações: avaliar com F1 macro e sensibilidade/especificidade
   (não acurácia); testar o ajuste de limiar/prior para a proporção do exame
   completo; isso também afeta a extensão estimada (etapa 7).
-[ ] Pesos de classe na loss (inverso da frequência)
-[ ] WeightedRandomSampler (amostragem balanceada)
-[ ] Focal loss
-[ ] Ajuste de limiar de decisão por classe (em vez de argmax)
-[ ] Comparar as opções contra a linha de base em F1 macro e sensibilidade
-    de vias aéreas; escolher uma e registrar a decisão
-[ ] (Opcional) Testar outras redes: EfficientNet-B0, ResNet-18, VGG-11
+[x] Pesos de classe na loss (inverso da frequência)  -> etapa5/pesos
+[x] WeightedRandomSampler (amostragem balanceada)   -> etapa5/sampler
+[x] Focal loss (gamma 2)                             -> etapa5/focal
+    (as 3 na expiração, 3 seeds, receita lr1e-5; o parênquima já tem treino
+     quase balanceado. Ver results/etapa5/comparacao.txt)
+[x] GAN para gerar vias aéreas sintéticas (ideia do Bruno, 27/11/2026; ver D9)
+    src/gan.py, scripts/treinar_gan.py, scripts/gerar_sinteticos.py,
+    scripts/comparar_reforco.py, scripts/rodar_experimento_gan.py (roda tudo).
+    GAN condicional 128px, só com o TREINO da expiração (956 slices).
+    Braços, 3 seeds (42, 1, 2): linha_base · replicar600 (controle: +600
+    cópias das vias aéreas reais) · gan600 (+600 sintéticas).
+    Saídas: results/gan/expiracao_128/ (amostras, avaliacao.txt, vizinhos.png),
+    results/gan/comparacao.txt/.png, results/gan/pipeline_log.txt.
+    [x] 1ª versão do discriminador falhou (sinal sumia; ver D9) -> trocado
+    [x] treino da GAN (5.000 iterações, 2,4 h em CPU, 27/11 22:15 -> 28/11 00:38)
+    [x] avaliação da GAN (KID, memorização, classificador nos sintéticos)
+    [x] 8 treinos de classificador + comparação (ver REGISTRO DE RESULTADOS)
+    [-] Se ajudar: outras quantidades e GAN 256px -> NÃO ajudou, não feito
+[x] Ajuste de limiar de decisão (scripts/ajustar_limiar.py, results/etapa5/limiar_<fase>.txt):
+    limiar da validação (F1 máx.) para vias aéreas: sens 0,09 -> 0,66-0,91,
+    F1 vias aéreas ~0,10 -> ~0,22-0,26 em todos os modelos. Ajuste de prior
+    por EM (Saerens) e até o prior verdadeiro PIORAM (zeram os positivos).
+[x] Comparar as opções contra a linha de base; escolher e registrar (D11):
+    pela AUC de validação, etapa5/pesos (0,804) + limiar da validação.
+    No teste, nenhuma opção se distingue da linha de base (todas dentro do dp).
+[ ] (Opcional) Testar outras redes: EfficientNet-B0, ResNet-18, VGG-11 (não feito)
 
 ======================================================================
 ETAPA 6 - DIAGNÓSTICO POR EXAME (NÍVEL PACIENTE)
 ======================================================================
 Rótulos por exame: presença (0/1) de fibrose, reabsorção e vias aéreas.
 6a. Agregação por regras (sem treino extra, usa o modelo da etapa 4/5)
-[ ] Fração de slices preditos com o padrão > limiar
-[ ] Máximo da probabilidade / média dos top-k slices
-[ ] Escolha do limiar por validação cruzada agrupada por paciente nos 17
-    exames (ex.: 4 folds, cada fold com ao menos 1 paciente de vias aéreas)
+[x] Fração de slices preditos com o padrão > limiar (scripts/agregar_exames.py)
+[x] Máximo da probabilidade / média dos top-k slices
+[x] Escolha do limiar por leave-one-out nos exames (com 4 positivos de vias
+    aéreas, LOO aproveita mais que 4 folds). Resultado em results/etapa6/exames.txt
 6b. MIL por atenção
-[ ] Extrair features dos slices com o backbone treinado (congelado)
-[ ] Modelo de atenção (Ilse et al., 2018): bolsa = slices de um exame por
-    fase; saída multilabel (fibrose, reabsorção) e (vias aéreas)
-[ ] Treinar/avaliar com K-fold agrupado por paciente nos 17 exames
-    (amostra muito pequena: cuidado com overfitting, comparar com 6a)
-[ ] Mapas de atenção: quais slices o modelo usou em cada exame
-[ ] Tratar exames sem uma das fases (ex.: 2192067 sem expiração)
+[x] Extrair features dos slices com o backbone treinado (congelado)
+[x] Modelo de atenção (Ilse et al., 2018, gated): bolsa = slices de um exame por
+    fase; saída multilabel (fibrose, reabsorção) e (vias aéreas)  (scripts/mil_atencao.py)
+[x] Treinar/avaliar com leave-one-out nos exames, 5 repetições. NÃO generaliza:
+    AUC 0,75 fibrose, 0,33 reabsorção, 0,29 vias aéreas (regras: 0,64/0,76/0,75).
+[x] Mapas de atenção (results/etapa6/mil/atencao_<fase>.png): não focam no padrão
+[x] Tratar exames sem uma das fases: 2192067 fica fora só da expiração (16 exames)
 
 ======================================================================
 ETAPA 7 - EXTENSÃO DE CADA PADRÃO
 ======================================================================
-[ ] Extensão real = nº de slices com o padrão / nº de slices da fase
-[ ] Extensão estimada = fração de slices preditos com o padrão
-[ ] Comparar: erro absoluto médio, correlação, gráfico real x estimado
-[ ] (Opcional) Discutir limitação: fração de slices não é % de volume
+[x] Extensão real = nº de slices com o padrão / nº de slices da fase
+[x] Extensão estimada = fração de slices preditos (argmax, limiar val.) e prob. média
+[x] Comparar: erro absoluto médio, correlação, gráfico (results/final/extensao.png)
+[x] (Opcional) Discutir limitação (RELATORIO.md): fração de slices não é % de volume
     pulmonar (Zou et al., 2021 usam segmentação)
 
 ======================================================================
 ETAPA 8 - AVALIAÇÃO FINAL E ANÁLISES
 ======================================================================
-[ ] Tabela final: linha de base x melhor configuração x agregação
-[ ] Por paciente: F1 macro, sensibilidade por classe, AUC (ROC) por padrão
-[ ] Intervalos de confiança por bootstrap de pacientes
-[ ] Matrizes de confusão (slice e exame)
-[ ] Grad-CAM em exemplos certos e errados de cada classe
-[ ] Análise de erros: quais pacientes/slices erram e por quê
-[ ] Verificar se o modelo aprende a fase em vez do padrão
-    (as fases têm modelos separados, mas checar no caso de modelo único)
+[x] Tabela final: linha de base x configurações x agregação (results/final/)
+[x] Por paciente: % corretos, sensibilidade por classe, AUC por padrão
+[x] Intervalos de confiança por bootstrap de pacientes
+[x] Matrizes de confusão (slice: results/final; exame: decisões LOO em etapa6/exames.txt)
+[x] Grad-CAM em exemplos certos e errados de cada classe (results/final/gradcam_*.png)
+[x] Análise de erros: por paciente, por posição z, com/sem pulmão (avaliacao_final.txt)
+[-] Verificar se o modelo aprende a fase em vez do padrão: não se aplica,
+    as fases têm modelos separados (D4).
 
 ======================================================================
 ETAPA 9 - ESCRITA E ENTREGA
 ======================================================================
-[ ] README.md completo com instruções de reprodução
-[ ] Figuras e tabelas finais em results/final/
-[ ] Texto: metodologia, resultados, discussão, limitações
+[x] README.md completo com instruções de reprodução
+[x] Figuras e tabelas finais em results/final/
+[~] Texto: rascunho em results/final/RELATORIO.md (revisar com a orientação)
 [ ] Apresentação de resultados para a orientação
 
 ======================================================================
@@ -319,6 +350,44 @@ D8 (14/11/2026) Seleção da melhor época pela AUC macro da validação, entre
    na expiração o F1 ficou travado em 0,443 (tudo "normal") e não distinguia
    as épocas, e a melhor época (só cabeça, F1 0,586) foi ignorada.
 
+D9 (27/11/2026) Experimento da GAN para vias aéreas (etapa 5):
+   - GAN CONDICIONAL (normal x vias aéreas) treinada só com conjunto=treino
+     da expiração: a anatomia é aprendida com as 956 imagens, a classe vem da
+     projeção no discriminador. Validação e teste nunca entram na GAN.
+   - 128x128 por custo de CPU (base 16: ~1,9 s/iteração). Passar as reais por
+     128 px baixa a AUC de validação da linha de base de 0,779 para 0,747:
+     perde pouco, mas os sintéticos são mais borrados que as reais (risco de
+     atalho "borrado = vias aéreas"; avaliado em gerar_sinteticos.py).
+   - Hinge loss, DiffAugment (sem flip horizontal), EMA do gerador, batches
+     balanceados entre as classes.
+   - 1ª versão do discriminador (residual, avg-pool, 16 canais) colapsou: saída
+     ~0,01 para qualquer entrada (até ruído), D(real) = D(falso) desde a
+     iteração ~150. Trocado por CNN strided + spectral norm (SNGAN "standard
+     CNN"), Adam betas (0,5, 0,999). Com 300 iterações já gera tórax.
+   - Controle obrigatório: replicar600 tem o MESMO nº de vias aéreas extras e a
+     mesma proporção de classes, só que com cópias das reais. A GAN só "funciona"
+     se ganhar do controle, não só da linha de base.
+   - Métricas principais: AUC e AUPRC no teste (não dependem do limiar).
+
+D10 (28/11/2026) Receita da etapa 4 escolhida pela AUC média de VALIDAÇÃO
+   (scripts/rodar_etapas_4_5.py): parênquima = linha_base (nenhum FT supera a
+   época 2, só cabeça); expiração = lr1e-5. Registro honesto: no teste a lr1e-5
+   é a pior receita; a validação da expiração (32 vias aéreas, 4 grupos) não
+   serve para ordenar receitas. Não trocamos pelo teste (seria vazamento).
+D11 (28/11/2026) Modelos finais: parênquima linha_base (ensemble 3 seeds, argmax);
+   expiração etapa5/pesos (maior AUC de validação, 0,804) com limiar da
+   validação (p >= 0,057). Por exame: agregação por regras (top5/média), não a MIL.
+D12 (28/11/2026) Recorte/máscara do pulmão (scripts/preparar_pulmao.py, rodar_pulmao.py;
+   receita da linha de base, 3 seeds). Parênquima: os dois pioram; a máscara quase
+   elimina o atalho (AUC todos -> só com pulmão cai 0,01 em vez de 0,06) mas não
+   melhora a AUC dentro do pulmão (fibrose 0,762 x 0,766; reabsorção 0,652 x 0,700).
+   Fica a linha_base. Expiração: o RECORTE melhora no teste (AUC 0,887 x 0,839;
+   AUPRC 0,35 x 0,20; só com pulmão 0,840 x 0,782) e o Grad-CAM sai do coração para
+   o pulmão posterior. Ressalva: a validação NÃO mostra o ganho (0,789 x 0,786) e,
+   pela validação, a escolhida seria a máscara (0,901), que é pior no teste (0,811).
+   D11 fica valendo como modelo final por regra; o recorte vai como achado a
+   confirmar com mais exames, não como nova escolha.
+
 ======================================================================
 REGISTRO DE RESULTADOS
 ======================================================================
@@ -348,3 +417,37 @@ REGISTRO DE RESULTADOS
    Ex.: 2187605 reabsorção 132 -> 0 (172 preditos fibrose); 2180686 reabsorção 92 -> 13.
    Grande queda validação -> teste (F1 0,71 -> 0,50). 17,4 min em CPU.
 
+28/11/2026 · experimento GAN (etapa 5, D9) · results/gan/comparacao.txt, results/gan/expiracao_128/avaliacao.txt
+   Expiração, 3 seeds (42, 1, 2), teste, média ± dp:
+                         linha_base       replicar600      gan600
+     AUC teste           0,823 ± 0,024    0,787 ± 0,017    0,812 ± 0,002
+     AUPRC teste         0,194 ± 0,072    0,138 ± 0,012    0,154 ± 0,003
+     sens @ espec 90%    0,286 ± 0,082    0,177 ± 0,059    0,265 ± 0,041
+     F1 vias aéreas      0,108 ± 0,099    0,110 ± 0,125    0,102 ± 0,105
+   A GAN ganha do controle (replicar600) e é mais estável entre seeds, mas NÃO
+   ganha da linha de base sem reforço. Com 3 seeds e dp da linha de base de 0,07
+   na AUPRC, as diferenças não são significativas. Conclusão: a GAN não ajuda.
+   Qualidade: KID x1000 GAN x treino 289 (real val x treino: 118); sem
+   memorização (0% dos sintéticos mais perto do treino que 95% da validação);
+   o classificador separa GAN vias aéreas x GAN normal com AUC 0,79.
+   Treino da GAN 2,4 h + 8 classificadores ~1,5 h em CPU.
+
+28/11/2026 · etapas 4-8 (ver results/final/RELATORIO.md)
+   Parênquima linha_base 3 seeds, teste: AUC fibrose 0,823 ± 0,007, reabsorção
+   0,778 ± 0,010, F1 macro 0,496 ± 0,006; melhor época 1-2 (só cabeça) em todas.
+   Por paciente (ensemble): 40%-100% corretos, mediana 67%.
+   Expiração, teste (3 seeds): linha_base AUC 0,823 · lr1e-5 0,772 · pesos 0,769 ·
+   sampler 0,798 · focal 0,743 · gan600 0,812. Nada supera a linha de base.
+   Limiar da validação: F1 vias aéreas ~0,22-0,26 (argmax ~0,03-0,18).
+   Exame (AUC, IC 95%): fibrose 0,64 [0,31-0,96] · reabsorção 0,76 [0,47-0,98] ·
+   vias aéreas 0,75 [0,42-1,00] (com linha_base na expiração: 0,85-0,90).
+   MIL LOO não generaliza (0,75 / 0,33 / 0,29).
+   Atalho anatômico: FP em normais sem pulmão 0,3% (parênq.) x 46% com pulmão;
+   AUC só em slices com pulmão cai 0,06-0,08. Grad-CAM de vias aéreas no coração.
+   Extensão: Pearson 0,2-0,4, MAE 0,09-0,25.
+
+28/11/2026 · recorte/máscara do pulmão (results/pulmao/, D12)
+   Expiração AUC teste (3 seeds): linha_base 0,823 · recorte 0,883 · máscara 0,805.
+   Parênquima AUC fibrose/reabsorção (ensemble): linha_base 0,825/0,780 ·
+   recorte 0,788/0,700 · máscara 0,775/0,670. Só slices com pulmão:
+   results/pulmao/auc_com_pulmao.txt. Avaliação completa: results/pulmao/avaliacao/.

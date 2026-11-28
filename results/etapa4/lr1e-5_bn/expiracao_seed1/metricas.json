@@ -1,0 +1,215 @@
+{
+  "melhor_epoca": 9,
+  "validacao": {
+    "acuracia": 0.7898089171974523,
+    "f1_macro": 0.4412811387900356,
+    "por_classe": {
+      "normal+outros": {
+        "n": 125,
+        "sensibilidade": 0.992,
+        "especificidade": 0.0,
+        "precisao": 0.7948717948717948,
+        "f1": 0.8825622775800712,
+        "auc": 0.7625
+      },
+      "vias aéreas": {
+        "n": 32,
+        "sensibilidade": 0.0,
+        "especificidade": 0.992,
+        "precisao": 0.0,
+        "f1": 0.0,
+        "auc": 0.7625
+      }
+    },
+    "matriz_confusao": [
+      [
+        124,
+        1
+      ],
+      [
+        32,
+        0
+      ]
+    ],
+    "auc_macro": 0.7625
+  },
+  "teste": {
+    "acuracia": 0.8821192052980132,
+    "f1_macro": 0.5363335886448479,
+    "por_classe": {
+      "normal+outros": {
+        "n": 706,
+        "sensibilidade": 0.93342776203966,
+        "especificidade": 0.14285714285714285,
+        "precisao": 0.9400855920114123,
+        "f1": 0.9367448471926084,
+        "auc": 0.8112389431693356
+      },
+      "vias aéreas": {
+        "n": 49,
+        "sensibilidade": 0.14285714285714285,
+        "especificidade": 0.93342776203966,
+        "precisao": 0.12962962962962962,
+        "f1": 0.13592233009708737,
+        "auc": 0.8112389431693358
+      }
+    },
+    "matriz_confusao": [
+      [
+        659,
+        47
+      ],
+      [
+        42,
+        7
+      ]
+    ],
+    "auc_macro": 0.8112389431693356
+  },
+  "teste_por_paciente": [
+    {
+      "paciente": "2171020",
+      "n": 44,
+      "pct_corretos": 0.7954545454545454,
+      "real_normal+outros": 38,
+      "pred_normal+outros": 33,
+      "real_vias aéreas": 6,
+      "pred_vias aéreas": 11
+    },
+    {
+      "paciente": "2171023",
+      "n": 40,
+      "pct_corretos": 1.0,
+      "real_normal+outros": 40,
+      "pred_normal+outros": 40,
+      "real_vias aéreas": 0,
+      "pred_vias aéreas": 0
+    },
+    {
+      "paciente": "2171029",
+      "n": 36,
+      "pct_corretos": 1.0,
+      "real_normal+outros": 36,
+      "pred_normal+outros": 36,
+      "real_vias aéreas": 0,
+      "pred_vias aéreas": 0
+    },
+    {
+      "paciente": "2173219",
+      "n": 50,
+      "pct_corretos": 1.0,
+      "real_normal+outros": 50,
+      "pred_normal+outros": 50,
+      "real_vias aéreas": 0,
+      "pred_vias aéreas": 0
+    },
+    {
+      "paciente": "2173228",
+      "n": 71,
+      "pct_corretos": 1.0,
+      "real_normal+outros": 71,
+      "pred_normal+outros": 71,
+      "real_vias aéreas": 0,
+      "pred_vias aéreas": 0
+    },
+    {
+      "paciente": "2173240",
+      "n": 42,
+      "pct_corretos": 1.0,
+      "real_normal+outros": 42,
+      "pred_normal+outros": 42,
+      "real_vias aéreas": 0,
+      "pred_vias aéreas": 0
+    },
+    {
+      "paciente": "2180686",
+      "n": 46,
+      "pct_corretos": 1.0,
+      "real_normal+outros": 46,
+      "pred_normal+outros": 46,
+      "real_vias aéreas": 0,
+      "pred_vias aéreas": 0
+    },
+    {
+      "paciente": "2180692",
+      "n": 44,
+      "pct_corretos": 0.8181818181818182,
+      "real_normal+outros": 44,
+      "pred_normal+outros": 36,
+      "real_vias aéreas": 0,
+      "pred_vias aéreas": 8
+    },
+    {
+      "paciente": "2180738",
+      "n": 48,
+      "pct_corretos": 1.0,
+      "real_normal+outros": 48,
+      "pred_normal+outros": 48,
+      "real_vias aéreas": 0,
+      "pred_vias aéreas": 0
+    },
+    {
+      "paciente": "2182977",
+      "n": 48,
+      "pct_corretos": 0.6041666666666666,
+      "real_normal+outros": 37,
+      "pred_normal+outros": 40,
+      "real_vias aéreas": 11,
+      "pred_vias aéreas": 8
+    },
+    {
+      "paciente": "2182995",
+      "n": 48,
+      "pct_corretos": 0.8333333333333334,
+      "real_normal+outros": 48,
+      "pred_normal+outros": 40,
+      "real_vias aéreas": 0,
+      "pred_vias aéreas": 8
+    },
+    {
+      "paciente": "2183008",
+      "n": 52,
+      "pct_corretos": 1.0,
+      "real_normal+outros": 52,
+      "pred_normal+outros": 52,
+      "real_vias aéreas": 0,
+      "pred_vias aéreas": 0
+    },
+    {
+      "paciente": "2183017",
+      "n": 40,
+      "pct_corretos": 0.65,
+      "real_normal+outros": 40,
+      "pred_normal+outros": 26,
+      "real_vias aéreas": 0,
+      "pred_vias aéreas": 14
+    },
+    {
+      "paciente": "2187605",
+      "n": 50,
+      "pct_corretos": 0.68,
+      "real_normal+outros": 34,
+      "pred_normal+outros": 50,
+      "real_vias aéreas": 16,
+      "pred_vias aéreas": 0
+    },
+    {
+      "paciente": "2189808",
+      "n": 48,
+      "pct_corretos": 0.9583333333333334,
+      "real_normal+outros": 48,
+      "pred_normal+outros": 46,
+      "real_vias aéreas": 0,
+      "pred_vias aéreas": 2
+    },
+    {
+      "paciente": "2207187",
+      "n": 48,
+      "pct_corretos": 0.7291666666666666,
+      "real_normal+outros": 32,
+      "pred_normal+outros": 45,
+      "real_vias aéreas": 16,
+      "pred_vias aéreas": 3
+    }
+  ]
+}

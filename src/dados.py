@@ -31,7 +31,7 @@ import numpy as np
 import torch
 from PIL import Image
 from sklearn.model_selection import StratifiedGroupKFold
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from torchvision import transforms
 
 from src import config
@@ -196,6 +196,30 @@ def carregar_indice(caminho: Path = config.INDICE_CSV):
         ]
 
 
+def slices_sinteticos(pasta: Path, fase: str, classe: str, n: int):
+    """Os n primeiros PNG (ordem do nome) de uma pasta de imagens geradas, como Slice de treino.
+
+    Só entram no conjunto "treino": nunca na validação nem no teste.
+    """
+    arquivos = sorted(Path(pasta).glob("*.png"))
+    if len(arquivos) < n:
+        raise ValueError(f"{pasta} tem {len(arquivos)} imagens, pedido {n}")
+    saida = []
+    for i, path in enumerate(arquivos[:n]):
+        with Image.open(path) as im:
+            largura, altura = im.size
+        saida.append(Slice(caminho=path.resolve().relative_to(config.ROOT).as_posix(), origem="sintetico",
+                           conjunto="treino", paciente="", grupo="sintetico", fase=fase, classe=classe,
+                           uid=path.stem, fabricante="gan", sessao="", contador=i, ordem_z=i,
+                           largura=largura, altura=altura))
+    return saida
+
+
+def replicar(registros, n: int):
+    """n cópias extras dos registros, em ciclo (controle de oversampling: mesmo nº que os sintéticos)."""
+    return [registros[i % len(registros)] for i in range(n)]
+
+
 def filtrar(registros, fase=None, conjunto=None, paciente=None):
     return [
         r for r in registros
@@ -264,8 +288,14 @@ class SliceDataset(Dataset):
 
 
 def criar_loaders(fase: str, registros=None, batch_size: int = config.BATCH_SIZE,
-                  num_workers: int = config.NUM_WORKERS, seed: int = config.SEED):
-    """DataLoaders de treino, validação e teste de uma fase."""
+                  num_workers: int = config.NUM_WORKERS, seed: int = config.SEED,
+                  sampler_balanceado: bool = False):
+    """DataLoaders de treino, validação e teste de uma fase.
+
+    sampler_balanceado: o treino é sorteado com reposição (WeightedRandomSampler),
+    com peso 1/frequência da classe, então cada batch tem as classes ~iguais.
+    A época continua com o mesmo nº de amostras do treino.
+    """
     registros = registros if registros is not None else carregar_indice()
     datasets = {
         "treino": SliceDataset(filtrar(registros, conjunto="treino"), fase, transform_treino()),
@@ -273,12 +303,19 @@ def criar_loaders(fase: str, registros=None, batch_size: int = config.BATCH_SIZE
         "teste": SliceDataset(filtrar(registros, conjunto="teste"), fase, transform_avaliacao()),
     }
     gerador = torch.Generator().manual_seed(seed)
+    sampler = None
+    if sampler_balanceado:
+        rot = datasets["treino"].rotulos()
+        freq = Counter(rot)
+        sampler = WeightedRandomSampler([1.0 / freq[r] for r in rot], num_samples=len(rot),
+                                        replacement=True, generator=gerador)
     loaders = {
         nome: DataLoader(
             ds,
             batch_size=batch_size,
-            shuffle=(nome == "treino"),
-            generator=gerador if nome == "treino" else None,
+            shuffle=(nome == "treino" and sampler is None),
+            sampler=sampler if nome == "treino" else None,
+            generator=gerador if nome == "treino" and sampler is None else None,
             num_workers=num_workers,
             persistent_workers=num_workers > 0,
         )

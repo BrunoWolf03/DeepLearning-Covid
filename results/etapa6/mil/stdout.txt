@@ -1,0 +1,28 @@
+parenquima repetição 1
+parenquima repetição 2
+parenquima repetição 3
+parenquima repetição 4
+parenquima repetição 5
+expiracao repetição 1
+expiracao repetição 2
+expiracao repetição 3
+expiracao repetição 4
+expiracao repetição 5
+MIL POR ATENÇÃO (6b) · features do classificador seed 42 · LOO nos exames · 5 repetições
+modelos: parênquima linha_base · expiração etapa5/pesos
+
+== fibrose: 8 de 17 exames
+  MIL atenção   AUC 0.750 [0.46-1.00] · limiar 0,5: sens 0.38 espec 0.78 bal. 0.58
+  regras top5   AUC 0.639 [0.30-0.94]
+  exames positivos: atenção nos slices do padrão 0.33 (fração de slices com o padrão 0.27; >1x = a atenção acha o padrão)
+
+== reabsorção: 6 de 17 exames
+  MIL atenção   AUC 0.333 [0.07-0.64] · limiar 0,5: sens 0.17 espec 0.55 bal. 0.36
+  regras top5   AUC 0.758 [0.47-0.98]
+  exames positivos: atenção nos slices do padrão 0.21 (fração de slices com o padrão 0.27; >1x = a atenção acha o padrão)
+
+== vias aéreas: 4 de 16 exames
+  MIL atenção   AUC 0.292 [0.00-0.64] · limiar 0,5: sens 0.00 espec 0.67 bal. 0.33
+  regras top5   AUC 0.708 [0.38-0.95]
+  exames positivos: atenção nos slices do padrão 0.08 (fração de slices com o padrão 0.25; >1x = a atenção acha o padrão)
+

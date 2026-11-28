@@ -1,0 +1,14 @@
+28/11 14:16:23 === início ===
+28/11 14:16:23 rodando: scripts.treinar_linha_base --fase expiracao --seed 42 --nome pulmao_recorte --preproc recorte
+28/11 14:29:36   -> código 0 · 13.2 min
+28/11 14:29:36 rodando: scripts.treinar_linha_base --fase expiracao --seed 42 --nome pulmao_mascara --preproc mascara
+28/11 14:43:03   -> código 0 · 13.4 min
+28/11 14:43:03 rodando: scripts.treinar_linha_base --fase expiracao --seed 1 --nome pulmao_recorte --preproc recorte
+28/11 14:56:10   -> código 0 · 13.1 min
+28/11 14:56:10 rodando: scripts.treinar_linha_base --fase expiracao --seed 1 --nome pulmao_mascara --preproc mascara
+28/11 15:09:11   -> código 0 · 13.0 min
+28/11 15:09:11 rodando: scripts.treinar_linha_base --fase expiracao --seed 2 --nome pulmao_recorte --preproc recorte
+28/11 15:22:47   -> código 0 · 13.6 min
+28/11 15:22:47 rodando: scripts.treinar_linha_base --fase expiracao --seed 2 --nome pulmao_mascara --preproc mascara
+28/11 15:35:07   -> código 0 · 12.3 min
+28/11 15:35:07 === fila concluída ===

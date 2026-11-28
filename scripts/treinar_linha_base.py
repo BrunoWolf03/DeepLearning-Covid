@@ -4,6 +4,9 @@ Uso (na raiz do projeto):
     python -m scripts.treinar_linha_base --fase expiracao
     python -m scripts.treinar_linha_base --fase parenquima --seed 1
     python -m scripts.treinar_linha_base --fase expiracao --limite 64 --epocas 1 --nome teste_fumaca
+    # reforço de vias aéreas no treino (etapa 5, experimento da GAN):
+    python -m scripts.treinar_linha_base --fase expiracao --nome gan600 --extra gan --n-extra 600
+    python -m scripts.treinar_linha_base --fase expiracao --nome replicar600 --extra replicar --n-extra 600
 
 Saída em results/<nome>/<fase>_seed<seed>/:
     config.json, log.txt, historico.csv/.png, modelo.pt (fora do git),
@@ -12,18 +15,20 @@ Saída em results/<nome>/<fase>_seed<seed>/:
 """
 
 import argparse
+import dataclasses
 import json
 import random
 import time
 
 import torch
+from torch import nn
 
 from src import config
 from src.avaliacao import (metricas_por_paciente, metricas_slice, plot_historico, plot_matriz_confusao,
                            prever, salvar_csv, salvar_predicoes, texto_metricas)
-from src.dados import carregar_indice, criar_loaders
+from src.dados import carregar_indice, criar_loaders, replicar, slices_sinteticos
 from src.modelos import criar_mobilenetv2
-from src.treino import treinar
+from src.treino import FocalLoss, pesos_inverso_frequencia, treinar
 
 
 def limitar(registros, n, seed):
@@ -50,6 +55,20 @@ def main():
     p.add_argument("--batch", type=int, default=config.BATCH_SIZE)
     p.add_argument("--workers", type=int, default=config.NUM_WORKERS)
     p.add_argument("--limite", type=int, default=0, help="usar só N slices por conjunto (teste rápido)")
+    p.add_argument("--extra", choices=["nenhum", "gan", "replicar"], default="nenhum",
+                   help="reforço da classe rara no TREINO: imagens da GAN ou cópias das reais (controle)")
+    p.add_argument("--n-extra", type=int, default=0, help="quantas imagens extras da classe rara")
+    p.add_argument("--descongelar", type=int, default=0,
+                   help="fine-tuning só dos N últimos blocos da MobileNetV2 (0 = rede toda)")
+    p.add_argument("--bn-congelado", action="store_true",
+                   help="BatchNorm em modo eval no fine-tuning (mantém as médias do ImageNet)")
+    p.add_argument("--dropout", type=float, default=0.2, help="dropout antes da última camada")
+    p.add_argument("--perda", choices=["ce", "pesos", "focal", "focal_pesos"], default="ce",
+                   help="ce; ce com pesos 1/frequência; focal loss (gamma 2); focal com pesos")
+    p.add_argument("--sampler", action="store_true", help="WeightedRandomSampler (batches balanceados)")
+    p.add_argument("--preproc", choices=["nenhum", "recorte", "mascara"], default="nenhum",
+                   help="usar as imagens de data/preproc/<variante>/ (scripts/preparar_pulmao.py)")
+    p.add_argument("--pasta-sinteticos", default="data/sintetico/expiracao_128/vias aéreas")
     args = p.parse_args()
 
     saida = config.RESULTS_DIR / args.nome / f"{args.fase}_seed{args.seed}"
@@ -65,8 +84,19 @@ def main():
     registros = carregar_indice()
     if args.limite:
         registros = limitar(registros, args.limite, args.seed)
+    if args.preproc != "nenhum":
+        registros = [dataclasses.replace(r, caminho=f"data/preproc/{args.preproc}/{r.uid}.png") for r in registros]
+    if args.extra != "nenhum" and args.n_extra > 0:
+        rara = config.CLASSES_POR_FASE[args.fase][-1]
+        if args.extra == "gan":
+            extras = slices_sinteticos(config.ROOT / args.pasta_sinteticos, args.fase, rara, args.n_extra)
+        else:
+            reais = [r for r in registros if r.fase == args.fase and r.conjunto == "treino" and r.classe == rara]
+            extras = replicar(reais, args.n_extra)
+        registros = registros + extras
     datasets, loaders = criar_loaders(args.fase, registros, batch_size=args.batch,
-                                      num_workers=args.workers, seed=args.seed)
+                                      num_workers=args.workers, seed=args.seed,
+                                      sampler_balanceado=args.sampler)
     classes = datasets["treino"].classes
     (saida / "config.json").write_text(json.dumps({
         **vars(args), "classes": classes, "img_size": config.IMG_SIZE, "device": str(config.DEVICE),
@@ -78,10 +108,16 @@ def main():
         log(f"  {k:<10} {len(d):>5} slices {dict(d.contagem())}")
 
     inicio = time.time()
-    modelo = criar_mobilenetv2(len(classes))
+    modelo = criar_mobilenetv2(len(classes), dropout=args.dropout)
+    pesos = pesos_inverso_frequencia(datasets["treino"].rotulos(), len(classes))
+    criterio = {"ce": nn.CrossEntropyLoss(), "pesos": nn.CrossEntropyLoss(weight=pesos),
+                "focal": FocalLoss(2.0), "focal_pesos": FocalLoss(2.0, pesos)}[args.perda]
+    if args.perda != "ce":
+        log(f"perda {args.perda} · pesos de classe {[round(float(w), 3) for w in pesos]}")
     modelo, historico, melhor_epoca = treinar(
         modelo, loaders, classes, epocas_cabeca=args.epocas_cabeca, epocas_ft=args.epocas,
-        lr_cabeca=args.lr_cabeca, lr_ft=args.lr, paciencia=args.paciencia, log=log)
+        lr_cabeca=args.lr_cabeca, lr_ft=args.lr, paciencia=args.paciencia, criterio=criterio,
+        n_livres=args.descongelar, bn_congelado=args.bn_congelado, log=log)
     log(f"tempo de treino: {(time.time() - inicio) / 60:.1f} min")
     torch.save(modelo.state_dict(), saida / "modelo.pt")
     salvar_csv(saida / "historico.csv", historico)

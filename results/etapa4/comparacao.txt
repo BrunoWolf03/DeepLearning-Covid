@@ -1,0 +1,33 @@
+COMPARAÇÃO · RECEITAS DE FINE-TUNING (fase expiracao) · média ± dp entre seeds
+
+prevalência de vias aéreas no teste: 49/755 = 0,065 (AUPRC de um modelo aleatório)
+
+métrica                                   linha_base              cabeca10                lr1e-5                  ult3             lr1e-5_bn
+--------------------------------------------------------------------------------------------------------------------------------------------
+AUC validação                    0.786 ± 0.057 (n=3)   0.761 ± 0.021 (n=3)   0.794 ± 0.020 (n=3)   0.772 ± 0.050 (n=3)   0.772 ± 0.008 (n=3)
+AUC teste                        0.823 ± 0.024 (n=3)   0.782 ± 0.030 (n=3)   0.772 ± 0.010 (n=3)   0.793 ± 0.033 (n=3)   0.816 ± 0.005 (n=3)
+AUPRC teste                      0.194 ± 0.072 (n=3)   0.138 ± 0.017 (n=3)   0.153 ± 0.015 (n=3)   0.162 ± 0.017 (n=3)   0.165 ± 0.006 (n=3)
+sens. vias aéreas                0.088 ± 0.077 (n=3)   0.129 ± 0.051 (n=3)   0.020 ± 0.020 (n=3)   0.000 ± 0.000 (n=3)   0.102 ± 0.054 (n=3)
+prec. vias aéreas                0.147 ± 0.152 (n=3)   0.115 ± 0.019 (n=3)   0.109 ± 0.128 (n=3)       nan ± nan (n=3)   0.107 ± 0.045 (n=3)
+F1 vias aéreas                   0.108 ± 0.099 (n=3)   0.118 ± 0.025 (n=3)   0.030 ± 0.027 (n=3)   0.000 ± 0.000 (n=3)   0.104 ± 0.049 (n=3)
+F1 macro teste                   0.531 ± 0.049 (n=3)   0.526 ± 0.010 (n=3)   0.495 ± 0.011 (n=3)   0.481 ± 0.002 (n=3)   0.522 ± 0.024 (n=3)
+sens. @ espec. 90%               0.286 ± 0.082 (n=3)   0.211 ± 0.066 (n=3)   0.320 ± 0.062 (n=3)   0.245 ± 0.054 (n=3)   0.347 ± 0.074 (n=3)
+mediana % corretos/paciente      0.996 ± 0.006 (n=3)   0.971 ± 0.041 (n=3)   1.000 ± 0.000 (n=3)   1.000 ± 0.000 (n=3)   0.989 ± 0.010 (n=3)
+melhor época                     3.000 ± 1.732 (n=3)   5.667 ± 4.041 (n=3)   5.333 ± 0.577 (n=3)   3.000 ± 1.000 (n=3)   5.000 ± 3.606 (n=3)
+
+por seed:
+  linha_base     seed   1  auc_val 0.734 · auc 0.804 · auprc 0.146 · sens 0.000 · prec 0.000 · f1 0.000
+  linha_base     seed   2  auc_val 0.847 · auc 0.851 · auprc 0.276 · sens 0.143 · prec 0.304 · f1 0.194
+  linha_base     seed  42  auc_val 0.779 · auc 0.816 · auprc 0.158 · sens 0.122 · prec 0.136 · f1 0.129
+  cabeca10       seed   1  auc_val 0.738 · auc 0.772 · auprc 0.130 · sens 0.082 · prec 0.100 · f1 0.090
+  cabeca10       seed   2  auc_val 0.767 · auc 0.758 · auprc 0.126 · sens 0.184 · prec 0.107 · f1 0.135
+  cabeca10       seed  42  auc_val 0.779 · auc 0.816 · auprc 0.158 · sens 0.122 · prec 0.136 · f1 0.129
+  lr1e-5         seed   1  auc_val 0.772 · auc 0.770 · auprc 0.170 · sens 0.020 · prec 0.250 · f1 0.038
+  lr1e-5         seed   2  auc_val 0.808 · auc 0.783 · auprc 0.146 · sens 0.041 · prec 0.077 · f1 0.053
+  lr1e-5         seed  42  auc_val 0.804 · auc 0.762 · auprc 0.142 · sens 0.000 · prec 0.000 · f1 0.000
+  ult3           seed   1  auc_val 0.734 · auc 0.804 · auprc 0.146 · sens 0.000 · prec 0.000 · f1 0.000
+  ult3           seed   2  auc_val 0.755 · auc 0.819 · auprc 0.161 · sens 0.000 · prec 0.000 · f1 0.000
+  ult3           seed  42  auc_val 0.829 · auc 0.755 · auprc 0.180 · sens 0.000 · prec nan · f1 0.000
+  lr1e-5_bn      seed   1  auc_val 0.762 · auc 0.811 · auprc 0.170 · sens 0.143 · prec 0.130 · f1 0.136
+  lr1e-5_bn      seed   2  auc_val 0.774 · auc 0.821 · auprc 0.167 · sens 0.041 · prec 0.056 · f1 0.047
+  lr1e-5_bn      seed  42  auc_val 0.779 · auc 0.816 · auprc 0.158 · sens 0.122 · prec 0.136 · f1 0.129

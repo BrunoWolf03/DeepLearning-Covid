@@ -1,0 +1,59 @@
+fase parenquima · seed 2 · device cpu · threads 3
+  treino      2197 slices {'fibrose': 798, 'normal+outros': 737, 'reabsorção': 662}
+  validacao    426 slices {'fibrose': 171, 'normal+outros': 134, 'reabsorção': 121}
+  teste       4684 slices {'normal+outros': 3571, 'fibrose': 635, 'reabsorção': 478}
+época   1 [cabeça] loss 0.8826/1.0894 · acc treino 0.600 · val acc 0.547 F1 0.527 AUC 0.705 · 93s *
+época   2 [cabeça] loss 0.7419/1.1523 · acc treino 0.686 · val acc 0.561 F1 0.539 AUC 0.701 · 38s
+época   3 [cabeça] loss 0.6772/1.1546 · acc treino 0.731 · val acc 0.563 F1 0.556 AUC 0.686 · 39s
+época   4 [fine-tuning] loss 0.7156/1.1663 · acc treino 0.746 · val acc 0.667 F1 0.664 AUC 0.786 · 115s *
+época   5 [fine-tuning] loss 0.3375/1.4198 · acc treino 0.887 · val acc 0.573 F1 0.561 AUC 0.760 · 114s
+época   6 [fine-tuning] loss 0.2433/1.8529 · acc treino 0.915 · val acc 0.624 F1 0.614 AUC 0.772 · 115s
+época   7 [fine-tuning] loss 0.2044/1.8048 · acc treino 0.933 · val acc 0.580 F1 0.554 AUC 0.762 · 114s
+época   8 [fine-tuning] loss 0.1725/2.0179 · acc treino 0.944 · val acc 0.599 F1 0.590 AUC 0.762 · 113s
+época   9 [fine-tuning] loss 0.1919/2.4805 · acc treino 0.934 · val acc 0.624 F1 0.611 AUC 0.769 · 114s
+época  10 [fine-tuning] loss 0.1618/1.9140 · acc treino 0.950 · val acc 0.582 F1 0.578 AUC 0.739 · 115s
+early stopping: 6 épocas sem melhora na AUC da validação
+melhor época: 4 (AUC macro validação 0.786)
+tempo de treino: 16.2 min
+
+VALIDAÇÃO: acurácia 0.667 · F1 macro 0.664 · AUC macro 0.786
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros      134   0.866   0.832   0.703   0.776   0.924
+  fibrose            171   0.503   0.867   0.717   0.591   0.624
+  reabsorção         121   0.678   0.807   0.582   0.626   0.810
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros       116      6     12
+    fibrose              38     86     47
+    reabsorção           11     28     82
+
+TESTE (17 pacientes, slices): acurácia 0.680 · F1 macro 0.493 · AUC macro 0.728
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros     3571   0.759   0.690   0.887   0.818   0.782
+  fibrose            635   0.553   0.856   0.376   0.447   0.757
+  reabsorção         478   0.262   0.864   0.180   0.213   0.644
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros      2709    418    444
+    fibrose             157    351    127
+    reabsorção          188    165    125
+
+TESTE POR PACIENTE (% de slices corretos)
+  2171020   84.9%  (n=291)  real->predito  fibrose: 0->39 reabsorção: 0->5
+  2171023   65.6%  (n=262)  real->predito  fibrose: 109->59 reabsorção: 0->72
+  2171029   79.5%  (n=474)  real->predito  fibrose: 119->187 reabsorção: 0->19
+  2173219   59.7%  (n=273)  real->predito  fibrose: 81->101 reabsorção: 0->25
+  2173228   53.2%  (n=216)  real->predito  fibrose: 0->15 reabsorção: 0->86
+  2173240   71.0%  (n=279)  real->predito  fibrose: 0->32 reabsorção: 100->36
+  2180686   55.1%  (n=276)  real->predito  fibrose: 0->76 reabsorção: 92->41
+  2180692   82.6%  (n=293)  real->predito  fibrose: 0->11 reabsorção: 5->39
+  2180738  100.0%  (n= 33)  real->predito  fibrose: 0->0 reabsorção: 0->0
+  2182977   83.4%  (n=325)  real->predito  fibrose: 38->16 reabsorção: 0->0
+  2182995   57.5%  (n=315)  real->predito  fibrose: 50->66 reabsorção: 55->25
+  2183008   87.3%  (n=283)  real->predito  fibrose: 0->15 reabsorção: 0->21
+  2183017   47.5%  (n=242)  real->predito  fibrose: 72->5 reabsorção: 0->99
+  2187605   63.3%  (n=294)  real->predito  fibrose: 0->82 reabsorção: 132->95
+  2189808   69.8%  (n=278)  real->predito  fibrose: 127->161 reabsorção: 0->0
+  2192067   45.7%  (n=243)  real->predito  fibrose: 39->10 reabsorção: 0->128
+  2207187   59.0%  (n=307)  real->predito  fibrose: 0->59 reabsorção: 94->5
+  faixa: 45.7% a 100.0% · mediana 65.6%
+
+resultados em results\pulmao_mascara\parenquima_seed2

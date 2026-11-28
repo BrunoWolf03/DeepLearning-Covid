@@ -1,0 +1,29 @@
+AVALIAÇÃO DA GAN expiracao_128 · 128px · iteração 5000 · 1000 sintéticos por classe
+
+1) KID x 1000 (features MobileNetV2 ImageNet; menor = mais parecido) · média ± dp
+   GAN vias aéreas  x  treino vias aéreas       289.20 ± 9.35
+   GAN vias aéreas  x  validação vias aéreas    358.07 ± 21.04
+   GAN normal+outros  x  treino normal+outros   243.30 ± 12.36
+   [ref] validação vias aéreas  x  treino vias aéreas   117.74 ± 9.47
+   [ref] treino normal+outros  x  treino vias aéreas    67.85 ± 9.57
+   [ref] GAN vias aéreas  x  GAN normal+outros    89.13 ± 12.97
+
+2) Memorização: distância cosseno ao vizinho mais próximo no TREINO (vias aéreas)
+   (se os sintéticos ficarem bem mais perto que a validação, a GAN está copiando)
+   sintéticos                       mediana 0.1577 · p5 0.1247 · mín 0.1025
+   validação (real, nunca vista)    mediana 0.1020 · p5 0.0866 · mín 0.0802
+   sintéticos mais perto do treino que 95% da validação: 0.0%
+   imagens de treino distintas que são vizinhas de algum sintético: 50 de 175
+
+3) p(vias aéreas) do classificador da linha de base (média · mediana · % > 0,5)
+   GAN vias aéreas                    0.390 · 0.387 ·  24.7%
+   GAN normal+outros                  0.250 · 0.242 ·   1.8%
+   treino real vias aéreas (128px)    0.390 · 0.381 ·  34.9%
+   treino real normal+outros (128px)  0.127 · 0.101 ·   0.4%
+   validação real vias aéreas (128px) 0.225 · 0.202 ·   0.0%
+   validação real normal+outros (128px) 0.126 · 0.103 ·   0.0%
+   validação real vias aéreas (original) 0.289 · 0.258 ·  15.6%
+   validação real normal+outros (original) 0.140 · 0.128 ·   0.0%
+   AUC do classificador separando GAN vias aéreas x GAN normal+outros: 0.788
+
+4) Efeito só da resolução (validação real): AUC original 0.779 · AUC passando por 128px 0.747

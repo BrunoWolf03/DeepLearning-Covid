@@ -1,0 +1,61 @@
+{
+  "parenquima": {
+    "final": "pulmao_recorte",
+    "metricas": {
+      "linha_base": {
+        "auc_fibrose": 0.8247283765992575,
+        "auprc_fibrose": 0.4258582017982413,
+        "auc_reabsorção": 0.7801718306384384,
+        "auprc_reabsorção": 0.28677358335125847,
+        "f1_macro": 0.5044874178317399
+      },
+      "pulmao_mascara": {
+        "auc_fibrose": 0.7752375914729601,
+        "auprc_fibrose": 0.44807561052708955,
+        "auc_reabsorção": 0.6697500283516078,
+        "auprc_reabsorção": 0.1780278011939259,
+        "f1_macro": 0.5120830083972321
+      },
+      "pulmao_recorte": {
+        "auc_fibrose": 0.7877049451308089,
+        "auprc_fibrose": 0.4033933933717647,
+        "auc_reabsorção": 0.7000389958954831,
+        "auprc_reabsorção": 0.15292442444075482,
+        "f1_macro": 0.49356696168466446
+      }
+    }
+  },
+  "expiracao": {
+    "final": "pulmao_recorte",
+    "metricas": {
+      "linha_base": {
+        "auc_vias aéreas": 0.8389316066369891,
+        "auprc_vias aéreas": 0.1988842449668297,
+        "f1_macro": 0.5140229885057471,
+        "f1_macro_lim": 0.5167859428637924,
+        "f1_rara_lim": 0.24925816023738873
+      },
+      "etapa5/pesos": {
+        "auc_vias aéreas": 0.7744984679424177,
+        "auprc_vias aéreas": 0.1507154676842164,
+        "f1_macro": 0.5033889095432837,
+        "f1_macro_lim": 0.5317645414603042,
+        "f1_rara_lim": 0.23655913978494625
+      },
+      "pulmao_mascara": {
+        "auc_vias aéreas": 0.8107186217263109,
+        "auprc_vias aéreas": 0.17864678754257898,
+        "f1_macro": 0.5703098322216404,
+        "f1_macro_lim": 0.450302365819814,
+        "f1_rara_lim": 0.21658986175115208
+      },
+      "pulmao_recorte": {
+        "auc_vias aéreas": 0.88713360698387,
+        "auprc_vias aéreas": 0.34712321095953136,
+        "f1_macro": 0.5533137730768767,
+        "f1_macro_lim": 0.5200921677293765,
+        "f1_rara_lim": 0.26011560693641617
+      }
+    }
+  }
+}

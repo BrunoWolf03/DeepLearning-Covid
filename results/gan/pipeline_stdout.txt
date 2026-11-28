@@ -1,0 +1,28 @@
+27/11 22:25:40 === início do pipeline ===
+28/11 00:38:41 GAN terminada
+28/11 00:38:41 rodando: scripts.gerar_sinteticos --nome expiracao_128 --n 1000
+28/11 00:41:01   -> código 0 (saída em results\gan\stdout_sinteticos.txt)
+28/11 00:41:01 já existe: linha_base seed 42
+28/11 00:41:01 rodando: scripts.treinar_linha_base --fase expiracao --seed 42 --nome replicar600 --extra replicar --n-extra 600
+28/11 00:52:16   -> código 0 (saída em results\gan\stdout_replicar600_seed42.txt)
+28/11 00:52:16 rodando: scripts.treinar_linha_base --fase expiracao --seed 42 --nome gan600 --extra gan --n-extra 600
+28/11 01:03:26   -> código 0 (saída em results\gan\stdout_gan600_seed42.txt)
+28/11 01:03:26 rodando: scripts.comparar_reforco
+28/11 01:03:33   -> código 0 (saída em results\gan\stdout_comparacao.txt)
+28/11 01:03:33 rodando: scripts.treinar_linha_base --fase expiracao --seed 1 --nome linha_base
+28/11 01:11:23   -> código 0 (saída em results\gan\stdout_linha_base_seed1.txt)
+28/11 01:11:23 rodando: scripts.treinar_linha_base --fase expiracao --seed 1 --nome replicar600 --extra replicar --n-extra 600
+28/11 01:22:28   -> código 0 (saída em results\gan\stdout_replicar600_seed1.txt)
+28/11 01:22:28 rodando: scripts.treinar_linha_base --fase expiracao --seed 1 --nome gan600 --extra gan --n-extra 600
+28/11 01:33:31   -> código 0 (saída em results\gan\stdout_gan600_seed1.txt)
+28/11 01:33:31 rodando: scripts.comparar_reforco
+28/11 01:33:39   -> código 0 (saída em results\gan\stdout_comparacao.txt)
+28/11 01:33:39 rodando: scripts.treinar_linha_base --fase expiracao --seed 2 --nome linha_base
+28/11 01:43:00   -> código 0 (saída em results\gan\stdout_linha_base_seed2.txt)
+28/11 01:43:00 rodando: scripts.treinar_linha_base --fase expiracao --seed 2 --nome replicar600 --extra replicar --n-extra 600
+28/11 01:57:59   -> código 0 (saída em results\gan\stdout_replicar600_seed2.txt)
+28/11 01:57:59 rodando: scripts.treinar_linha_base --fase expiracao --seed 2 --nome gan600 --extra gan --n-extra 600
+28/11 02:08:59   -> código 0 (saída em results\gan\stdout_gan600_seed2.txt)
+28/11 02:08:59 rodando: scripts.comparar_reforco
+28/11 02:09:08   -> código 0 (saída em results\gan\stdout_comparacao.txt)
+28/11 02:09:08 === pipeline concluído ===

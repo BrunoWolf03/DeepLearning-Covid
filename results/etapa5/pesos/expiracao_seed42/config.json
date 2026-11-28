@@ -1,0 +1,46 @@
+{
+  "fase": "expiracao",
+  "seed": 42,
+  "nome": "etapa5/pesos",
+  "epocas_cabeca": 3,
+  "epocas": 20,
+  "paciencia": 6,
+  "lr_cabeca": 0.001,
+  "lr": 1e-05,
+  "batch": 32,
+  "workers": 4,
+  "limite": 0,
+  "extra": "nenhum",
+  "n_extra": 0,
+  "descongelar": 0,
+  "bn_congelado": false,
+  "dropout": 0.2,
+  "perda": "pesos",
+  "sampler": false,
+  "pasta_sinteticos": "data/sintetico/expiracao_128/vias aéreas",
+  "classes": [
+    "normal+outros",
+    "vias aéreas"
+  ],
+  "img_size": 224,
+  "device": "cpu",
+  "n": {
+    "treino": 956,
+    "validacao": 157,
+    "teste": 755
+  },
+  "contagem": {
+    "treino": {
+      "normal+outros": 781,
+      "vias aéreas": 175
+    },
+    "validacao": {
+      "normal+outros": 125,
+      "vias aéreas": 32
+    },
+    "teste": {
+      "normal+outros": 706,
+      "vias aéreas": 49
+    }
+  }
+}

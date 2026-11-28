@@ -1,0 +1,53 @@
+fase expiracao · seed 2 · device cpu · threads 3
+  treino       956 slices {'normal+outros': 781, 'vias aéreas': 175}
+  validacao    157 slices {'normal+outros': 125, 'vias aéreas': 32}
+  teste        755 slices {'normal+outros': 706, 'vias aéreas': 49}
+época   1 [cabeça] loss 0.4646/0.4216 · acc treino 0.815 · val acc 0.803 F1 0.475 AUC 0.785 · 131s *
+época   2 [cabeça] loss 0.3687/0.4202 · acc treino 0.831 · val acc 0.777 F1 0.528 AUC 0.793 · 28s *
+época   3 [cabeça] loss 0.3292/0.4159 · acc treino 0.858 · val acc 0.790 F1 0.572 AUC 0.801 · 27s *
+época   4 [fine-tuning] loss 0.3528/1.4254 · acc treino 0.849 · val acc 0.796 F1 0.443 AUC 0.615 · 87s
+época   5 [fine-tuning] loss 0.1747/1.1837 · acc treino 0.928 · val acc 0.796 F1 0.443 AUC 0.693 · 89s
+época   6 [fine-tuning] loss 0.1042/0.8848 · acc treino 0.970 · val acc 0.822 F1 0.561 AUC 0.766 · 86s
+época   7 [fine-tuning] loss 0.0710/0.9281 · acc treino 0.975 · val acc 0.828 F1 0.586 AUC 0.692 · 92s
+época   8 [fine-tuning] loss 0.0710/1.1826 · acc treino 0.974 · val acc 0.803 F1 0.475 AUC 0.700 · 86s
+época   9 [fine-tuning] loss 0.0363/1.2071 · acc treino 0.991 · val acc 0.822 F1 0.561 AUC 0.626 · 86s
+early stopping: 6 épocas sem melhora na AUC da validação
+melhor época: 3 (AUC macro validação 0.801)
+tempo de treino: 11.9 min
+
+VALIDAÇÃO: acurácia 0.790 · F1 macro 0.572 · AUC macro 0.801
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros      125   0.944   0.188   0.819   0.877   0.801
+  vias aéreas         32   0.188   0.944   0.462   0.267   0.801
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros       118      7
+    vias aéreas          26      6
+
+TESTE (17 pacientes, slices): acurácia 0.921 · F1 macro 0.613 · AUC macro 0.866
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros      706   0.969   0.224   0.947   0.958   0.866
+  vias aéreas         49   0.224   0.969   0.333   0.268   0.866
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros       684     22
+    vias aéreas          38     11
+
+TESTE POR PACIENTE (% de slices corretos)
+  2171020   84.1%  (n= 44)  real->predito  vias aéreas: 6->3
+  2171023  100.0%  (n= 40)  real->predito  vias aéreas: 0->0
+  2171029   91.7%  (n= 36)  real->predito  vias aéreas: 0->3
+  2173219   96.0%  (n= 50)  real->predito  vias aéreas: 0->2
+  2173228  100.0%  (n= 71)  real->predito  vias aéreas: 0->0
+  2173240   92.9%  (n= 42)  real->predito  vias aéreas: 0->3
+  2180686  100.0%  (n= 46)  real->predito  vias aéreas: 0->0
+  2180692   97.7%  (n= 44)  real->predito  vias aéreas: 0->1
+  2180738  100.0%  (n= 48)  real->predito  vias aéreas: 0->0
+  2182977   77.1%  (n= 48)  real->predito  vias aéreas: 11->0
+  2182995   85.4%  (n= 48)  real->predito  vias aéreas: 0->7
+  2183008  100.0%  (n= 52)  real->predito  vias aéreas: 0->0
+  2183017   95.0%  (n= 40)  real->predito  vias aéreas: 0->2
+  2187605   66.0%  (n= 50)  real->predito  vias aéreas: 16->1
+  2189808  100.0%  (n= 48)  real->predito  vias aéreas: 0->0
+  2207187   85.4%  (n= 48)  real->predito  vias aéreas: 16->11
+  faixa: 66.0% a 100.0% · mediana 96.0%
+
+resultados em results\pulmao_recorte\expiracao_seed2

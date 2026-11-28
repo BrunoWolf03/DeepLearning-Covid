@@ -1,0 +1,39 @@
+VALIDAÇÃO: acurácia 0.657 · F1 macro 0.654 · AUC macro 0.787
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros      134   0.858   0.849   0.723   0.785   0.904
+  fibrose            171   0.532   0.847   0.700   0.605   0.671
+  reabsorção         121   0.612   0.793   0.540   0.574   0.787
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros       115     10      9
+    fibrose              26     91     54
+    reabsorção           18     29     74
+
+TESTE (17 pacientes, slices): acurácia 0.699 · F1 macro 0.513 · AUC macro 0.722
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros     3571   0.773   0.665   0.881   0.824   0.749
+  fibrose            635   0.631   0.863   0.419   0.504   0.796
+  reabsorção         478   0.236   0.886   0.191   0.211   0.620
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros      2762    427    382
+    fibrose             137    401     97
+    reabsorção          236    129    113
+
+TESTE POR PACIENTE (% de slices corretos)
+  2171020   86.9%  (n=291)  real->predito  fibrose: 0->17 reabsorção: 0->21
+  2171023   71.0%  (n=262)  real->predito  fibrose: 109->68 reabsorção: 0->56
+  2171029   89.0%  (n=474)  real->predito  fibrose: 119->168 reabsorção: 0->3
+  2173219   62.3%  (n=273)  real->predito  fibrose: 81->147 reabsorção: 0->13
+  2173228   69.4%  (n=216)  real->predito  fibrose: 0->9 reabsorção: 0->57
+  2173240   68.1%  (n=279)  real->predito  fibrose: 0->19 reabsorção: 100->65
+  2180686   57.2%  (n=276)  real->predito  fibrose: 0->70 reabsorção: 92->26
+  2180692   67.9%  (n=293)  real->predito  fibrose: 0->26 reabsorção: 5->67
+  2180738  100.0%  (n= 33)  real->predito  fibrose: 0->0 reabsorção: 0->0
+  2182977   85.8%  (n=325)  real->predito  fibrose: 38->8 reabsorção: 0->0
+  2182995   56.5%  (n=315)  real->predito  fibrose: 50->32 reabsorção: 55->10
+  2183008   99.3%  (n=283)  real->predito  fibrose: 0->2 reabsorção: 0->0
+  2183017   51.7%  (n=242)  real->predito  fibrose: 72->13 reabsorção: 0->102
+  2187605   51.7%  (n=294)  real->predito  fibrose: 0->127 reabsorção: 132->63
+  2189808   73.0%  (n=278)  real->predito  fibrose: 127->196 reabsorção: 0->0
+  2192067   43.6%  (n=243)  real->predito  fibrose: 39->32 reabsorção: 0->104
+  2207187   62.2%  (n=307)  real->predito  fibrose: 0->23 reabsorção: 94->5
+  faixa: 43.6% a 100.0% · mediana 68.1%

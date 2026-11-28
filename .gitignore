@@ -16,3 +16,12 @@ __pycache__/
 *.pt
 *.pth
 *.onnx
+
+# Imagens geradas pela GAN (reprodutíveis com scripts/gerar_sinteticos.py)
+data/sintetico/
+
+# Features extraídas para a MIL (cache, reprodutível com scripts/mil_atencao.py)
+results/etapa6/mil/*.npz
+
+# Imagens pré-processadas (recorte/máscara do pulmão; reprodutíveis com scripts/preparar_pulmao.py)
+data/preproc/

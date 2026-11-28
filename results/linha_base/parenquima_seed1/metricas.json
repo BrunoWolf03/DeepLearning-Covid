@@ -1,0 +1,288 @@
+{
+  "melhor_epoca": 1,
+  "validacao": {
+    "acuracia": 0.6713615023474179,
+    "f1_macro": 0.6399019817369609,
+    "por_classe": {
+      "normal+outros": {
+        "n": 134,
+        "sensibilidade": 0.8656716417910447,
+        "especificidade": 0.7808219178082192,
+        "precisao": 0.6444444444444445,
+        "f1": 0.7388535031847133,
+        "auc": 0.9066653036188919
+      },
+      "fibrose": {
+        "n": 171,
+        "sensibilidade": 0.7602339181286549,
+        "especificidade": 0.7215686274509804,
+        "precisao": 0.6467661691542289,
+        "f1": 0.6989247311827957,
+        "auc": 0.8496273363146427
+      },
+      "reabsorção": {
+        "n": 121,
+        "sensibilidade": 0.3305785123966942,
+        "especificidade": 0.9836065573770492,
+        "precisao": 0.8888888888888888,
+        "f1": 0.4819277108433735,
+        "auc": 0.9172740821026961
+      }
+    },
+    "matriz_confusao": [
+      [
+        116,
+        16,
+        2
+      ],
+      [
+        38,
+        130,
+        3
+      ],
+      [
+        26,
+        55,
+        40
+      ]
+    ],
+    "auc_macro": 0.8911889073454103
+  },
+  "teste": {
+    "acuracia": 0.6490179333902647,
+    "f1_macro": 0.48871384177455096,
+    "por_classe": {
+      "normal+outros": {
+        "n": 3571,
+        "sensibilidade": 0.6768412209465136,
+        "especificidade": 0.8589398023360287,
+        "precisao": 0.939005439005439,
+        "f1": 0.7866558177379984,
+        "auc": 0.852112064768527
+      },
+      "fibrose": {
+        "n": 635,
+        "sensibilidade": 0.8503937007874016,
+        "especificidade": 0.6502840207458632,
+        "precisao": 0.27607361963190186,
+        "f1": 0.4168274797375531,
+        "auc": 0.8296287797317505
+      },
+      "reabsorção": {
+        "n": 478,
+        "sensibilidade": 0.17364016736401675,
+        "especificidade": 0.9831193533048027,
+        "precisao": 0.538961038961039,
+        "f1": 0.2626582278481013,
+        "auc": 0.7814762532902787
+      }
+    },
+    "matriz_confusao": [
+      [
+        2417,
+        1119,
+        35
+      ],
+      [
+        59,
+        540,
+        36
+      ],
+      [
+        98,
+        297,
+        83
+      ]
+    ],
+    "auc_macro": 0.8210723659301854
+  },
+  "teste_por_paciente": [
+    {
+      "paciente": "2171020",
+      "n": 291,
+      "pct_corretos": 0.6907216494845361,
+      "real_normal+outros": 291,
+      "pred_normal+outros": 201,
+      "real_fibrose": 0,
+      "pred_fibrose": 86,
+      "real_reabsorção": 0,
+      "pred_reabsorção": 4
+    },
+    {
+      "paciente": "2171023",
+      "n": 262,
+      "pct_corretos": 0.8854961832061069,
+      "real_normal+outros": 153,
+      "pred_normal+outros": 143,
+      "real_fibrose": 109,
+      "pred_fibrose": 119,
+      "real_reabsorção": 0,
+      "pred_reabsorção": 0
+    },
+    {
+      "paciente": "2171029",
+      "n": 474,
+      "pct_corretos": 0.810126582278481,
+      "real_normal+outros": 355,
+      "pred_normal+outros": 282,
+      "real_fibrose": 119,
+      "pred_fibrose": 186,
+      "real_reabsorção": 0,
+      "pred_reabsorção": 6
+    },
+    {
+      "paciente": "2173219",
+      "n": 273,
+      "pct_corretos": 0.6959706959706959,
+      "real_normal+outros": 192,
+      "pred_normal+outros": 109,
+      "real_fibrose": 81,
+      "pred_fibrose": 164,
+      "real_reabsorção": 0,
+      "pred_reabsorção": 0
+    },
+    {
+      "paciente": "2173228",
+      "n": 216,
+      "pct_corretos": 0.4351851851851852,
+      "real_normal+outros": 216,
+      "pred_normal+outros": 94,
+      "real_fibrose": 0,
+      "pred_fibrose": 121,
+      "real_reabsorção": 0,
+      "pred_reabsorção": 1
+    },
+    {
+      "paciente": "2173240",
+      "n": 279,
+      "pct_corretos": 0.5698924731182796,
+      "real_normal+outros": 179,
+      "pred_normal+outros": 130,
+      "real_fibrose": 0,
+      "pred_fibrose": 107,
+      "real_reabsorção": 100,
+      "pred_reabsorção": 42
+    },
+    {
+      "paciente": "2180686",
+      "n": 276,
+      "pct_corretos": 0.4528985507246377,
+      "real_normal+outros": 184,
+      "pred_normal+outros": 146,
+      "real_fibrose": 0,
+      "pred_fibrose": 130,
+      "real_reabsorção": 92,
+      "pred_reabsorção": 0
+    },
+    {
+      "paciente": "2180692",
+      "n": 293,
+      "pct_corretos": 0.7440273037542662,
+      "real_normal+outros": 288,
+      "pred_normal+outros": 223,
+      "real_fibrose": 0,
+      "pred_fibrose": 70,
+      "real_reabsorção": 5,
+      "pred_reabsorção": 0
+    },
+    {
+      "paciente": "2180738",
+      "n": 33,
+      "pct_corretos": 1.0,
+      "real_normal+outros": 33,
+      "pred_normal+outros": 33,
+      "real_fibrose": 0,
+      "pred_fibrose": 0,
+      "real_reabsorção": 0,
+      "pred_reabsorção": 0
+    },
+    {
+      "paciente": "2182977",
+      "n": 325,
+      "pct_corretos": 0.7476923076923077,
+      "real_normal+outros": 287,
+      "pred_normal+outros": 249,
+      "real_fibrose": 38,
+      "pred_fibrose": 76,
+      "real_reabsorção": 0,
+      "pred_reabsorção": 0
+    },
+    {
+      "paciente": "2182995",
+      "n": 315,
+      "pct_corretos": 0.5714285714285714,
+      "real_normal+outros": 210,
+      "pred_normal+outros": 182,
+      "real_fibrose": 50,
+      "pred_fibrose": 104,
+      "real_reabsorção": 55,
+      "pred_reabsorção": 29
+    },
+    {
+      "paciente": "2183008",
+      "n": 283,
+      "pct_corretos": 0.49823321554770317,
+      "real_normal+outros": 283,
+      "pred_normal+outros": 141,
+      "real_fibrose": 0,
+      "pred_fibrose": 142,
+      "real_reabsorção": 0,
+      "pred_reabsorção": 0
+    },
+    {
+      "paciente": "2183017",
+      "n": 242,
+      "pct_corretos": 0.7851239669421488,
+      "real_normal+outros": 170,
+      "pred_normal+outros": 157,
+      "real_fibrose": 72,
+      "pred_fibrose": 64,
+      "real_reabsorção": 0,
+      "pred_reabsorção": 21
+    },
+    {
+      "paciente": "2187605",
+      "n": 294,
+      "pct_corretos": 0.3979591836734694,
+      "real_normal+outros": 162,
+      "pred_normal+outros": 117,
+      "real_fibrose": 0,
+      "pred_fibrose": 177,
+      "real_reabsorção": 132,
+      "pred_reabsorção": 0
+    },
+    {
+      "paciente": "2189808",
+      "n": 278,
+      "pct_corretos": 0.841726618705036,
+      "real_normal+outros": 151,
+      "pred_normal+outros": 107,
+      "real_fibrose": 127,
+      "pred_fibrose": 171,
+      "real_reabsorção": 0,
+      "pred_reabsorção": 0
+    },
+    {
+      "paciente": "2192067",
+      "n": 243,
+      "pct_corretos": 0.5390946502057613,
+      "real_normal+outros": 204,
+      "pred_normal+outros": 96,
+      "real_fibrose": 39,
+      "pred_fibrose": 147,
+      "real_reabsorção": 0,
+      "pred_reabsorção": 0
+    },
+    {
+      "paciente": "2207187",
+      "n": 307,
+      "pct_corretos": 0.5472312703583062,
+      "real_normal+outros": 213,
+      "pred_normal+outros": 164,
+      "real_fibrose": 0,
+      "pred_fibrose": 92,
+      "real_reabsorção": 94,
+      "pred_reabsorção": 51
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+fase,padrao,paciente,tem,p_mil,top5_regras
+parenquima,fibrose,2171020,0,0.2438,0.6166
+parenquima,fibrose,2171023,1,0.4081,0.7221
+parenquima,fibrose,2171029,1,0.2597,0.8037
+parenquima,fibrose,2173219,1,0.8718,0.8936
+parenquima,fibrose,2173228,0,0.009,0.6219
+parenquima,fibrose,2173240,0,0.9709,0.6867
+parenquima,fibrose,2180686,0,0.041,0.7715
+parenquima,fibrose,2180692,0,0.0561,0.5716
+parenquima,fibrose,2180738,0,0.0292,0.1117
+parenquima,fibrose,2182977,1,0.3006,0.5354
+parenquima,fibrose,2182995,1,0.8202,0.5208
+parenquima,fibrose,2183008,0,0.1141,0.6808
+parenquima,fibrose,2183017,1,0.1678,0.4254
+parenquima,fibrose,2187605,0,0.9975,0.7162
+parenquima,fibrose,2189808,1,0.9951,0.8664
+parenquima,fibrose,2192067,1,0.1086,0.7326
+parenquima,fibrose,2207187,0,0.0262,0.6372
+parenquima,reabsorção,2171020,0,0.7338,0.4315
+parenquima,reabsorção,2171023,0,0.2682,0.3471
+parenquima,reabsorção,2171029,0,0.8998,0.5091
+parenquima,reabsorção,2173219,0,0.8653,0.3115
+parenquima,reabsorção,2173228,0,0.1212,0.3953
+parenquima,reabsorção,2173240,1,0.0665,0.5389
+parenquima,reabsorção,2180686,1,0.1794,0.4202
+parenquima,reabsorção,2180692,1,0.0648,0.4051
+parenquima,reabsorção,2180738,0,0.0301,0.0663
+parenquima,reabsorção,2182977,0,0.9232,0.4065
+parenquima,reabsorção,2182995,1,0.3303,0.572
+parenquima,reabsorção,2183008,0,0.3999,0.3521
+parenquima,reabsorção,2183017,0,0.9787,0.5534
+parenquima,reabsorção,2187605,1,0.0009,0.3296
+parenquima,reabsorção,2189808,0,0.0102,0.279
+parenquima,reabsorção,2192067,0,0.2051,0.3804
+parenquima,reabsorção,2207187,1,0.9338,0.5625
+expiracao,vias aéreas,2171020,1,0.0243,0.5737
+expiracao,vias aéreas,2171023,0,0.2466,0.1782
+expiracao,vias aéreas,2171029,0,0.9201,0.0397
+expiracao,vias aéreas,2173219,0,0.003,0.0266
+expiracao,vias aéreas,2173228,0,0.0536,0.0276
+expiracao,vias aéreas,2173240,0,0.9954,0.0657
+expiracao,vias aéreas,2180686,0,0.0007,0.2108
+expiracao,vias aéreas,2180692,0,0.7878,0.5866
+expiracao,vias aéreas,2180738,0,0.0005,0.1396
+expiracao,vias aéreas,2182977,1,0.0021,0.6623
+expiracao,vias aéreas,2182995,0,0.9138,0.6328
+expiracao,vias aéreas,2183008,0,0.0047,0.08
+expiracao,vias aéreas,2183017,0,0.1723,0.6656
+expiracao,vias aéreas,2187605,1,0.0002,0.0883
+expiracao,vias aéreas,2189808,0,0.048,0.1386
+expiracao,vias aéreas,2207187,1,0.4457,0.2813

@@ -1,0 +1,79 @@
+DIAGNÓSTICO POR EXAME (6a) E EXTENSÃO (7) · modelos {'parenquima': 'linha_base', 'expiracao': 'linha_base'}
+ens = média das probabilidades das seeds; seeds = média ± dp das seeds separadas
+AUC por exame [IC 95% bootstrap de pacientes]; LOO = limiar do score escolhido deixando o exame de fora
+
+== fibrose: 8 de 17 exames com o padrão
+  score             AUC ens [IC95]       AUC seeds  LOO sens  espec   bal.  MAE ext  Pearson  Spearman
+  frac_pred    0.625 [0.32-0.89]    0.630±0.069      0.38   0.89   0.63    0.245     0.32      0.32
+  frac_lim     0.625 [0.32-0.90]    0.630±0.069      0.38   0.89   0.63    0.245     0.32      0.32
+  media        0.583 [0.28-0.87]    0.597±0.064      0.25   0.67   0.46    0.194     0.43      0.26
+  max          0.597 [0.27-0.90]    0.597±0.042      0.25   0.78   0.51
+  top5         0.639 [0.31-0.96]    0.630±0.029      0.50   0.78   0.64
+
+== reabsorção: 6 de 17 exames com o padrão
+  score             AUC ens [IC95]       AUC seeds  LOO sens  espec   bal.  MAE ext  Pearson  Spearman
+  frac_pred    0.712 [0.40-0.96]    0.694±0.034      0.50   0.55   0.52    0.087     0.36      0.28
+  frac_lim     0.712 [0.42-0.96]    0.694±0.034      0.50   0.55   0.52    0.087     0.36      0.28
+  media        0.758 [0.46-0.97]    0.747±0.009      0.83   0.45   0.64    0.150     0.38      0.40
+  max          0.773 [0.46-1.00]    0.747±0.023      0.50   0.64   0.57
+  top5         0.758 [0.47-0.98]    0.768±0.046      0.50   0.55   0.52
+
+== vias aéreas: 4 de 16 exames com o padrão · limiar de slice (val) 0.129
+  score             AUC ens [IC95]       AUC seeds  LOO sens  espec   bal.  MAE ext  Pearson  Spearman
+  frac_pred    0.708 [0.43-1.00]    0.694±0.167      0.25   0.92   0.58    0.056     0.19      0.36
+  frac_lim     0.729 [0.44-0.97]    0.774±0.186      0.75   0.50   0.62    0.331     0.29      0.31
+  media        0.833 [0.58-1.00]    0.799±0.120      0.75   0.58   0.67    0.119     0.30      0.46
+  max          0.896 [0.68-1.00]    0.826±0.064      0.75   0.75   0.75
+  top5         0.854 [0.62-1.00]    0.826±0.079      0.75   0.67   0.71
+
+POR EXAME (ens): padrão · real (n slices / fração) · scores · decisão LOO de frac_lim e top5
+  fibrose     2171020  tem 0    0/291  (0.00)  frac_pred 0.21 · frac_lim 0.21 · media 0.24 · top5 0.62  ->  LOO frac_lim 0 · top5 0
+  fibrose     2171023  tem 1  109/262  (0.42)  frac_pred 0.45 · frac_lim 0.45 · media 0.31 · top5 0.72  ->  LOO frac_lim 0 · top5 0
+  fibrose     2171029  tem 1  119/474  (0.25)  frac_pred 0.34 · frac_lim 0.34 · media 0.32 · top5 0.80  ->  LOO frac_lim 0 · top5 1
+  fibrose     2173219  tem 1   81/273  (0.30)  frac_pred 0.60 · frac_lim 0.60 · media 0.47 · top5 0.89  ->  LOO frac_lim 1 · top5 1
+  fibrose     2173228  tem 0    0/216  (0.00)  frac_pred 0.40 · frac_lim 0.40 · media 0.30 · top5 0.62  ->  LOO frac_lim 0 · top5 0
+  fibrose     2173240  tem 0    0/279  (0.00)  frac_pred 0.33 · frac_lim 0.33 · media 0.27 · top5 0.69  ->  LOO frac_lim 0 · top5 0
+  fibrose     2180686  tem 0    0/276  (0.00)  frac_pred 0.43 · frac_lim 0.43 · media 0.35 · top5 0.77  ->  LOO frac_lim 0 · top5 1
+  fibrose     2180692  tem 0    0/293  (0.00)  frac_pred 0.17 · frac_lim 0.17 · media 0.24 · top5 0.57  ->  LOO frac_lim 0 · top5 0
+  fibrose     2180738  tem 0    0/33   (0.00)  frac_pred 0.00 · frac_lim 0.00 · media 0.06 · top5 0.11  ->  LOO frac_lim 0 · top5 0
+  fibrose     2182977  tem 1   38/325  (0.12)  frac_pred 0.17 · frac_lim 0.17 · media 0.23 · top5 0.54  ->  LOO frac_lim 0 · top5 0
+  fibrose     2182995  tem 1   50/315  (0.16)  frac_pred 0.22 · frac_lim 0.22 · media 0.23 · top5 0.52  ->  LOO frac_lim 0 · top5 0
+  fibrose     2183008  tem 0    0/283  (0.00)  frac_pred 0.48 · frac_lim 0.48 · media 0.33 · top5 0.68  ->  LOO frac_lim 0 · top5 0
+  fibrose     2183017  tem 1   72/242  (0.30)  frac_pred 0.08 · frac_lim 0.08 · media 0.21 · top5 0.43  ->  LOO frac_lim 0 · top5 0
+  fibrose     2187605  tem 0    0/294  (0.00)  frac_pred 0.60 · frac_lim 0.60 · media 0.40 · top5 0.72  ->  LOO frac_lim 1 · top5 1
+  fibrose     2189808  tem 1  127/278  (0.46)  frac_pred 0.61 · frac_lim 0.61 · media 0.48 · top5 0.87  ->  LOO frac_lim 1 · top5 1
+  fibrose     2192067  tem 1   39/243  (0.16)  frac_pred 0.60 · frac_lim 0.60 · media 0.38 · top5 0.73  ->  LOO frac_lim 1 · top5 1
+  fibrose     2207187  tem 0    0/307  (0.00)  frac_pred 0.19 · frac_lim 0.19 · media 0.23 · top5 0.64  ->  LOO frac_lim 0 · top5 0
+  reabsorção  2171020  tem 0    0/291  (0.00)  frac_pred 0.07 · frac_lim 0.07 · media 0.19 · top5 0.43  ->  LOO frac_lim 1 · top5 1
+  reabsorção  2171023  tem 0    0/262  (0.00)  frac_pred 0.01 · frac_lim 0.01 · media 0.14 · top5 0.35  ->  LOO frac_lim 0 · top5 0
+  reabsorção  2171029  tem 0    0/474  (0.00)  frac_pred 0.09 · frac_lim 0.09 · media 0.21 · top5 0.51  ->  LOO frac_lim 1 · top5 1
+  reabsorção  2173219  tem 0    0/273  (0.00)  frac_pred 0.00 · frac_lim 0.00 · media 0.09 · top5 0.31  ->  LOO frac_lim 0 · top5 0
+  reabsorção  2173228  tem 0    0/216  (0.00)  frac_pred 0.06 · frac_lim 0.06 · media 0.22 · top5 0.40  ->  LOO frac_lim 1 · top5 1
+  reabsorção  2173240  tem 1  100/279  (0.36)  frac_pred 0.25 · frac_lim 0.25 · media 0.24 · top5 0.54  ->  LOO frac_lim 1 · top5 1
+  reabsorção  2180686  tem 1   92/276  (0.33)  frac_pred 0.04 · frac_lim 0.04 · media 0.17 · top5 0.42  ->  LOO frac_lim 0 · top5 0
+  reabsorção  2180692  tem 1    5/293  (0.02)  frac_pred 0.06 · frac_lim 0.06 · media 0.19 · top5 0.41  ->  LOO frac_lim 0 · top5 0
+  reabsorção  2180738  tem 0    0/33   (0.00)  frac_pred 0.00 · frac_lim 0.00 · media 0.04 · top5 0.07  ->  LOO frac_lim 0 · top5 0
+  reabsorção  2182977  tem 0    0/325  (0.00)  frac_pred 0.05 · frac_lim 0.05 · media 0.19 · top5 0.41  ->  LOO frac_lim 1 · top5 1
+  reabsorção  2182995  tem 1   55/315  (0.17)  frac_pred 0.16 · frac_lim 0.16 · media 0.23 · top5 0.57  ->  LOO frac_lim 1 · top5 1
+  reabsorção  2183008  tem 0    0/283  (0.00)  frac_pred 0.00 · frac_lim 0.00 · media 0.15 · top5 0.35  ->  LOO frac_lim 0 · top5 0
+  reabsorção  2183017  tem 0    0/242  (0.00)  frac_pred 0.27 · frac_lim 0.27 · media 0.24 · top5 0.55  ->  LOO frac_lim 1 · top5 1
+  reabsorção  2187605  tem 1  132/294  (0.45)  frac_pred 0.00 · frac_lim 0.00 · media 0.17 · top5 0.33  ->  LOO frac_lim 0 · top5 0
+  reabsorção  2189808  tem 0    0/278  (0.00)  frac_pred 0.00 · frac_lim 0.00 · media 0.11 · top5 0.28  ->  LOO frac_lim 0 · top5 0
+  reabsorção  2192067  tem 0    0/243  (0.00)  frac_pred 0.00 · frac_lim 0.00 · media 0.16 · top5 0.38  ->  LOO frac_lim 0 · top5 0
+  reabsorção  2207187  tem 1   94/307  (0.31)  frac_pred 0.32 · frac_lim 0.32 · media 0.28 · top5 0.56  ->  LOO frac_lim 1 · top5 1
+  vias aéreas 2171020  tem 1    6/44   (0.14)  frac_pred 0.14 · frac_lim 0.59 · media 0.25 · top5 0.55  ->  LOO frac_lim 1 · top5 1
+  vias aéreas 2171023  tem 0    0/40   (0.00)  frac_pred 0.00 · frac_lim 0.28 · media 0.09 · top5 0.21  ->  LOO frac_lim 0 · top5 0
+  vias aéreas 2171029  tem 0    0/36   (0.00)  frac_pred 0.00 · frac_lim 0.08 · media 0.07 · top5 0.15  ->  LOO frac_lim 0 · top5 0
+  vias aéreas 2173219  tem 0    0/50   (0.00)  frac_pred 0.00 · frac_lim 0.08 · media 0.06 · top5 0.15  ->  LOO frac_lim 0 · top5 0
+  vias aéreas 2173228  tem 0    0/71   (0.00)  frac_pred 0.00 · frac_lim 0.00 · media 0.03 · top5 0.07  ->  LOO frac_lim 0 · top5 0
+  vias aéreas 2173240  tem 0    0/42   (0.00)  frac_pred 0.00 · frac_lim 0.40 · media 0.11 · top5 0.20  ->  LOO frac_lim 1 · top5 0
+  vias aéreas 2180686  tem 0    0/46   (0.00)  frac_pred 0.00 · frac_lim 0.46 · media 0.12 · top5 0.23  ->  LOO frac_lim 1 · top5 0
+  vias aéreas 2180692  tem 0    0/44   (0.00)  frac_pred 0.00 · frac_lim 0.52 · media 0.15 · top5 0.40  ->  LOO frac_lim 1 · top5 1
+  vias aéreas 2180738  tem 0    0/48   (0.00)  frac_pred 0.00 · frac_lim 0.19 · media 0.08 · top5 0.23  ->  LOO frac_lim 0 · top5 0
+  vias aéreas 2182977  tem 1   11/48   (0.23)  frac_pred 0.04 · frac_lim 0.60 · media 0.18 · top5 0.51  ->  LOO frac_lim 1 · top5 1
+  vias aéreas 2182995  tem 0    0/48   (0.00)  frac_pred 0.06 · frac_lim 0.65 · media 0.23 · top5 0.53  ->  LOO frac_lim 1 · top5 1
+  vias aéreas 2183008  tem 0    0/52   (0.00)  frac_pred 0.00 · frac_lim 0.23 · media 0.08 · top5 0.17  ->  LOO frac_lim 0 · top5 0
+  vias aéreas 2183017  tem 0    0/40   (0.00)  frac_pred 0.00 · frac_lim 0.75 · media 0.24 · top5 0.42  ->  LOO frac_lim 1 · top5 1
+  vias aéreas 2187605  tem 1   16/50   (0.32)  frac_pred 0.00 · frac_lim 0.42 · media 0.13 · top5 0.31  ->  LOO frac_lim 0 · top5 0
+  vias aéreas 2189808  tem 0    0/48   (0.00)  frac_pred 0.00 · frac_lim 0.56 · media 0.13 · top5 0.29  ->  LOO frac_lim 1 · top5 1
+  vias aéreas 2207187  tem 1   16/48   (0.33)  frac_pred 0.00 · frac_lim 0.50 · media 0.16 · top5 0.39  ->  LOO frac_lim 1 · top5 1

@@ -1,0 +1,117 @@
+{
+  "parenquima": {
+    "final": "linha_base",
+    "metricas": {
+      "etapa4/cabeca10": {
+        "auc_fibrose": 0.8151628768063661,
+        "auprc_fibrose": 0.42418872361056775,
+        "auc_reabsorção": 0.7849177405459824,
+        "auprc_reabsorção": 0.29037355276341,
+        "f1_macro": 0.5007464523056887
+      },
+      "etapa4/lr1e-5": {
+        "auc_fibrose": 0.8151628768063661,
+        "auprc_fibrose": 0.42418872361056775,
+        "auc_reabsorção": 0.7849177405459824,
+        "auprc_reabsorção": 0.29037355276341,
+        "f1_macro": 0.5007464523056887
+      },
+      "etapa4/ult3": {
+        "auc_fibrose": 0.8151628768063661,
+        "auprc_fibrose": 0.42418872361056775,
+        "auc_reabsorção": 0.7849177405459824,
+        "auprc_reabsorção": 0.29037355276341,
+        "f1_macro": 0.5007464523056887
+      },
+      "etapa4/lr1e-5_bn": {
+        "auc_fibrose": 0.8151628768063661,
+        "auprc_fibrose": 0.42418872361056775,
+        "auc_reabsorção": 0.7849177405459824,
+        "auprc_reabsorção": 0.29037355276341,
+        "f1_macro": 0.5007464523056887
+      },
+      "linha_base": {
+        "auc_fibrose": 0.8247283765992575,
+        "auprc_fibrose": 0.4258582017982413,
+        "auc_reabsorção": 0.7801718306384384,
+        "auprc_reabsorção": 0.28677358335125847,
+        "f1_macro": 0.5044874178317399
+      }
+    }
+  },
+  "expiracao": {
+    "final": "etapa5/pesos",
+    "metricas": {
+      "linha_base": {
+        "auc_vias aéreas": 0.8389316066369891,
+        "auprc_vias aéreas": 0.1988842449668297,
+        "f1_macro": 0.5140229885057471,
+        "f1_macro_lim": 0.5167859428637924,
+        "f1_rara_lim": 0.24925816023738873
+      },
+      "etapa4/cabeca10": {
+        "auc_vias aéreas": 0.7850783372839221,
+        "auprc_vias aéreas": 0.13885269816737728,
+        "f1_macro": 0.5405865887793598,
+        "f1_macro_lim": 0.50914619492488,
+        "f1_rara_lim": 0.23738872403560832
+      },
+      "etapa4/lr1e-5": {
+        "auc_vias aéreas": 0.779427068277736,
+        "auprc_vias aéreas": 0.1509924380116753,
+        "f1_macro": 0.5006613756613757,
+        "f1_macro_lim": 0.5216253443526171,
+        "f1_rara_lim": 0.23333333333333334
+      },
+      "etapa4/ult3": {
+        "auc_vias aéreas": 0.8172226397641209,
+        "auprc_vias aéreas": 0.1566154725634691,
+        "f1_macro": 0.48323066392881586,
+        "f1_macro_lim": 0.5369792777071506,
+        "f1_rara_lim": 0.26959247648902823
+      },
+      "etapa4/lr1e-5_bn": {
+        "auc_vias aéreas": 0.8226860149158813,
+        "auprc_vias aéreas": 0.17354534479917058,
+        "f1_macro": 0.5370086465934875,
+        "f1_macro_lim": 0.4840456289754508,
+        "f1_rara_lim": 0.23529411764705882
+      },
+      "etapa5/sampler": {
+        "auc_vias aéreas": 0.8175695207261375,
+        "auprc_vias aéreas": 0.15763064231794904,
+        "f1_macro": 0.5228584927077389,
+        "f1_macro_lim": 0.5104493989725174,
+        "f1_rara_lim": 0.2601626016260163
+      },
+      "etapa5/focal": {
+        "auc_vias aéreas": 0.7484245822975083,
+        "auprc_vias aéreas": 0.13848764015531992,
+        "f1_macro": 0.4960345744379957,
+        "f1_macro_lim": 0.4964023109243697,
+        "f1_rara_lim": 0.20625
+      },
+      "gan600": {
+        "auc_vias aéreas": 0.8145921258021622,
+        "auprc_vias aéreas": 0.15491200586330578,
+        "f1_macro": 0.5228701236592198,
+        "f1_macro_lim": 0.5262369006033661,
+        "f1_rara_lim": 0.2626865671641791
+      },
+      "replicar600": {
+        "auc_vias aéreas": 0.791987049777418,
+        "auprc_vias aéreas": 0.13778970416353944,
+        "f1_macro": 0.4984265734265734,
+        "f1_macro_lim": 0.509064039408867,
+        "f1_rara_lim": 0.24571428571428572
+      },
+      "etapa5/pesos": {
+        "auc_vias aéreas": 0.7744984679424177,
+        "auprc_vias aéreas": 0.1507154676842164,
+        "f1_macro": 0.5033889095432837,
+        "f1_macro_lim": 0.5317645414603042,
+        "f1_rara_lim": 0.23655913978494625
+      }
+    }
+  }
+}

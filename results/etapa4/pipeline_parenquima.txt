@@ -1,0 +1,25 @@
+28/11 09:17:16 === início ===
+28/11 09:17:16 já existe: linha_base parenquima seed 42
+28/11 09:17:16 rodando: scripts.treinar_linha_base --fase parenquima --seed 42 --nome etapa4/cabeca10 --epocas-cabeca 10 --epocas 0
+28/11 09:33:47   -> código 0 · 16.5 min
+28/11 09:33:47 rodando: scripts.treinar_linha_base --fase parenquima --seed 42 --nome etapa4/lr1e-5 --lr 1e-5 --epocas 20
+28/11 09:39:34 === início ===
+28/11 09:39:34 já existe: linha_base parenquima seed 42
+28/11 09:39:34 já existe: etapa4/cabeca10 parenquima seed 42
+28/11 09:39:34 rodando: scripts.treinar_linha_base --fase parenquima --seed 42 --nome etapa4/lr1e-5 --lr 1e-5 --epocas 20
+28/11 10:08:57   -> código 0 · 29.4 min
+28/11 10:08:57 rodando: scripts.treinar_linha_base --fase parenquima --seed 42 --nome etapa4/ult3 --descongelar 3 --epocas 20
+28/11 10:23:53   -> código 0 · 14.9 min
+28/11 10:23:53 rodando: scripts.treinar_linha_base --fase parenquima --seed 42 --nome etapa4/lr1e-5_bn --lr 1e-5 --epocas 20 --bn-congelado
+28/11 10:48:16   -> código 0 · 24.4 min
+28/11 10:48:16   linha_base         AUC val 0.886  [0.886]
+28/11 10:48:16   etapa4/cabeca10    AUC val 0.886  [0.886]
+28/11 10:48:16   etapa4/lr1e-5      AUC val 0.886  [0.886]
+28/11 10:48:16   etapa4/ult3        AUC val 0.886  [0.886]
+28/11 10:48:16   etapa4/lr1e-5_bn   AUC val 0.886  [0.886]
+28/11 10:48:16 receita escolhida (parenquima): linha_base
+28/11 10:48:16 rodando: scripts.treinar_linha_base --fase parenquima --seed 1 --nome linha_base
+28/11 11:16:02   -> código 0 · 27.8 min
+28/11 11:16:02 rodando: scripts.treinar_linha_base --fase parenquima --seed 2 --nome linha_base
+28/11 11:42:11   -> código 0 · 26.2 min
+28/11 11:42:11 === fila concluída ===

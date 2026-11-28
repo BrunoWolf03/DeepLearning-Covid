@@ -1,0 +1,41 @@
+{
+  "fase": "parenquima",
+  "seeds": [
+    42
+  ],
+  "criterio": "maior AUC macro média na validação",
+  "auc_val": {
+    "linha_base": {
+      "media": 0.8857449512167436,
+      "valores": [
+        0.8857449512167436
+      ]
+    },
+    "etapa4/cabeca10": {
+      "media": 0.8857449512167436,
+      "valores": [
+        0.8857449512167436
+      ]
+    },
+    "etapa4/lr1e-5": {
+      "media": 0.8857449512167436,
+      "valores": [
+        0.8857449512167436
+      ]
+    },
+    "etapa4/ult3": {
+      "media": 0.8857449512167436,
+      "valores": [
+        0.8857449512167436
+      ]
+    },
+    "etapa4/lr1e-5_bn": {
+      "media": 0.8857449512167436,
+      "valores": [
+        0.8857449512167436
+      ]
+    }
+  },
+  "escolhida": "linha_base",
+  "args": []
+}
