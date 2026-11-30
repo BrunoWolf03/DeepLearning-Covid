@@ -273,6 +273,14 @@ MUDANÇA DE PROPORÇÃO ENTRE TREINO E TESTE (ver results/estatisticas_dataset.t
     pela AUC de validação, etapa5/pesos (0,804) + limiar da validação.
     No teste, nenhuma opção se distingue da linha de base (todas dentro do dp).
 [ ] (Opcional) Testar outras redes: EfficientNet-B0, ResNet-18, VGG-11 (não feito)
+[x] Entrada 2,5D (29/11/2026, scripts/experimento_contexto.py, decisão D14):
+    canais = slices z-1, z, z+1 da mesma fase e paciente/bloco (SliceDataset
+    contexto=1; vizinho a |dz| <= 3, senão replica o central). Receita da linha
+    de base, 3 seeds, nas duas fases + 2,5D com recorte na expiração + controle
+    --dist-vizinho 11 no parênquima. results/contexto25d/
+[x] % de slices sem vizinho por conjunto e classe (results/contexto25d/vizinhos.txt):
+    parênquima treino normal+outros 45% sem algum vizinho x fibrose 4% x teste ~0%
+    (atalho possível; discutido em D14). Expiração equilibrada (~2-4%).
 
 ======================================================================
 ETAPA 6 - DIAGNÓSTICO POR EXAME (NÍVEL PACIENTE)
@@ -312,6 +320,10 @@ ETAPA 8 - AVALIAÇÃO FINAL E ANÁLISES
 [x] Análise de erros: por paciente, por posição z, com/sem pulmão (avaliacao_final.txt)
 [-] Verificar se o modelo aprende a fase em vez do padrão: não se aplica,
     as fases têm modelos separados (D4).
+[x] Experimento de vazamento (29/11/2026, scripts/experimento_vazamento.py, D13):
+    split aleatório por slice x agrupado por bloco (~80/10/10 do pool data/train),
+    receita da linha de base, 3 seeds x 2 fases x 2 splits; avaliação no teste
+    interno e nos 17 pacientes; diagnóstico de vizinhança. results/vazamento/
 
 ======================================================================
 ETAPA 9 - ESCRITA E ENTREGA
@@ -387,6 +399,52 @@ D12 (28/11/2026) Recorte/máscara do pulmão (scripts/preparar_pulmao.py, rodar_
    pela validação, a escolhida seria a máscara (0,901), que é pior no teste (0,811).
    D11 fica valendo como modelo final por regra; o recorte vai como achado a
    confirmar com mais exames, não como nova escolha.
+D13 (29/11/2026) Vazamento por split aleatório (results/vazamento/). Com o MESMO pool
+   (data/train) e as mesmas contagens por classe, o split aleatório por slice põe 95-99%
+   dos slices do teste interno a |dz| = 1 de um slice de treino (correlação de pixels
+   mediana 0,998; com os 17 pacientes, 0,87). O teste interno aleatório dá AUC ~1,00 e
+   F1 ~0,99, e cai para AUC ~0,79-0,80 nos 17 pacientes. O split agrupado não infla
+   (AUC 0,65 no teste interno do parênquima, 0,80 nos 17 pacientes). Conclusão: os
+   75,6%-100% por paciente do trabalho anterior são compatíveis com split por slice
+   (aqui: 88%-100% por bloco no teste interno aleatório, 40%-100% nos 17 pacientes).
+   Mantém-se D6 (validação agrupada) e o teste por paciente.
+   Ressalva: o teste interno agrupado tem só 2 blocos por fase (IC degenerado, % por
+   bloco pouco informativo); a parte robusta é o contraste aleatório x data/test.
+D14 (29/11/2026) Entrada 2,5D (results/contexto25d/), escolha pela AUC de VALIDAÇÃO:
+   - Parênquima: fica a linha_base (val 0,883 x 2,5D 0,878). O teste concorda
+     (reabsorção 0,780 x 0,735; fibrose igual 0,825). Há atalho: no treino, 45% dos
+     normal+outros não têm algum vizinho (canal = central replicado) contra 4% da
+     fibrose; no teste quase todos têm. O 2,5D passa a chamar mais normais de doença:
+     FP em normais com pulmão 46% (linha_base) -> 70% (2,5D) -> 85% (controle
+     --dist-vizinho 11, que tira os "sem vizinho" mas deixa os normais com vizinhos
+     mais distantes, |dz| médio 3,6 x 1,4 na fibrose). O controle tem a MAIOR AUC de
+     validação (0,890) e a pior no teste (reabsorção 0,673): a validação vem do mesmo
+     treino e tem o mesmo atalho. Por isso o d11 é só controle, não candidato.
+   - Expiração (vizinhos equilibrados entre classes, sem esse atalho): pela validação
+     escolhe-se o 2,5D (0,834 x 0,786) e o 2,5D + recorte (0,826 x recorte 0,789). O
+     teste concorda nos dois pares, com ganho pequeno: AUC 0,847 x 0,839 e 0,902 x 0,887
+     (IC sobrepostos). O 2,5D + recorte tem os melhores números da expiração no teste
+     (AUPRC 0,41; AUC por exame top5 0,958).
+     Ressalva: o ganho de validação é na MÉDIA das seeds (dp 0,08); o ensemble na
+     validação é 0,765 x 0,775. Validação com 32 vias aéreas em 4 grupos (ver D10).
+   - Modelo final: pela regra do projeto, a AUC de validação do 2,5D na expiração (0,834)
+     supera a do modelo final da D11 (etapa5/pesos, 0,804). A troca do modelo final da
+     expiração fica PENDENTE de confirmação com a orientação; results/final/ não foi
+     refeito. (Resolvido na D15.)
+D15 (30/11/2026) Modelo final da expiração trocado: etapa5/pesos (D11) -> contexto25d/recorte
+   (2,5D + recorte do pulmão, ensemble 3 seeds). Escolha pela AUC de validação (0,826 x 0,804).
+   Parênquima continua linha_base. results/final/ refeito; o final antigo foi para
+   results/final_d11/.
+   - Métricas principais: AUC e AUPRC de slices no teste, comparadas com bootstrap PAREADO de
+     pacientes (scripts/comparar_final.py, results/final/comparacao_pareada_expiracao.txt):
+     AUC 0,774 -> 0,902, Δ +0,13 [-0,03; +0,25], novo melhor em 95% das reamostragens;
+     AUPRC 0,151 -> 0,407, Δ +0,26 [+0,02; +0,51], 98%. Só slices com pulmão 0,700 -> 0,871.
+     Por exame (top5) 0,708 -> 0,958, com só 4 exames positivos: complementar.
+   - Limiar: o limiar da validação (F1 máx., p >= 0,037) NÃO se transfere: sens 0,98 e espec
+     0,57 no teste (307 FP em 706 normais), F1 macro 0,480 (x 0,532 do D11). Com argmax
+     seria sens 0,57 / espec 0,94 / F1 0,710, mas essa escolha seria feita olhando o teste.
+     Por isso F1, sensibilidade e matriz de confusão ficam como secundários e o limiar entra
+     como limitação (validação da expiração: 32 vias aéreas, ver D10).
 
 ======================================================================
 REGISTRO DE RESULTADOS
@@ -451,3 +509,43 @@ REGISTRO DE RESULTADOS
    Parênquima AUC fibrose/reabsorção (ensemble): linha_base 0,825/0,780 ·
    recorte 0,788/0,700 · máscara 0,775/0,670. Só slices com pulmão:
    results/pulmao/auc_com_pulmao.txt. Avaliação completa: results/pulmao/avaliacao/.
+
+29/11/2026 · experimento de vazamento (D13) · results/vazamento/comparacao.txt e .png
+   Splits ~80/10/10 do pool data/train: results/vazamento/split_<tipo>_<fase>.csv, splits.txt.
+   12 treinos (3 seeds x 2 fases x 2 splits). Ensemble, teste interno -> 17 pacientes:
+                              aleatório               agrupado
+     parênquima AUC macro     1,000 -> 0,791          0,651 -> 0,799
+     parênquima F1 macro      0,989 -> 0,546          0,236 -> 0,479
+     expiração AUC            0,995 -> 0,796          0,996 -> 0,847
+     expiração AUPRC v.a.     0,986 -> 0,206          0,990 -> 0,187
+   AUC de validação do split: aleatório 0,999-1,000; agrupado 0,67 (parênq.) / 0,76 (exp.).
+   Vizinhança (vizinhanca.txt): aleatório 95-99% a |dz| = 1 de um slice de treino; agrupado 0%.
+   % corretos por unidade (ensemble): aleatório 88%-100% por bloco (teste interno) x 40%-100%
+   por paciente (data/test). Treinos: ~23 min (exp.) e 40-85 min (parênq.) com 3 filas.
+
+29/11/2026 · entrada 2,5D (D14) · results/contexto25d/comparacao.txt e .png
+   Reprodutibilidade: linha_base expiração seed 42 refeita com o código novo
+   (contexto25d/repro_linha_base) = métricas idênticas às de results/linha_base.
+   AUC de slices no teste, ensemble [IC 95%]; val = AUC macro de validação, média das seeds:
+     parênquima  linha_base   val 0,883 · fibrose 0,825 · reabsorção 0,780 · F1 0,504
+                 2,5D         val 0,878 · fibrose 0,825 · reabsorção 0,735 · F1 0,460
+                 2,5D d11     val 0,890 · fibrose 0,816 · reabsorção 0,673 · F1 0,409
+     expiração   linha_base   val 0,786 · AUC 0,839 [0,76-0,93] · AUPRC 0,199 · exame top5 0,854
+                 2,5D         val 0,834 · AUC 0,847 [0,70-0,97] · AUPRC 0,251 · exame top5 0,854
+                 recorte      val 0,789 · AUC 0,887 [0,83-0,94] · AUPRC 0,347 · exame top5 0,771
+                 2,5D+recorte val 0,826 · AUC 0,902 [0,85-0,96] · AUPRC 0,407 · exame top5 0,958
+   Só slices com pulmão (auc_com_pulmao.txt): vias aéreas 0,797 / 0,796 / 0,859 / 0,885;
+   reabsorção 0,704 (linha_base) / 0,645 (2,5D) / 0,593 (d11).
+   FP em normais com pulmão (parênquima): 46% / 70% / 85% (atalho dos vizinhos, D14).
+   Grad-CAM e análise de erros: results/contexto25d/avaliacao/ e avaliacao_recorte_d11/.
+   13 treinos, ~10-63 min cada (filas paralelas). Vizinhos: results/contexto25d/vizinhos.txt.
+
+30/11/2026 · troca do modelo final da expiração (D15) · results/final/
+   Final antigo (D11) arquivado em results/final_d11/. Comparação pareada contra o D11
+   (results/final/comparacao_pareada_expiracao.txt), Δ [IC 95%] · novo melhor em:
+     AUC 0,774 -> 0,902   +0,13 [-0,03; +0,25] · 95%
+     AUPRC 0,151 -> 0,407  +0,26 [+0,02; +0,51] · 98%
+     só com pulmão 0,700 -> 0,871 · exame top5 0,708 -> 0,958
+   Contra o recorte sem 2,5D: AUC +0,015 [-0,02; +0,06] (82%): o ganho vem quase todo do recorte.
+   Limiar da validação 0,037: matriz 399 307 | 1 48 (sens 0,98, espec 0,57).
+   Grad-CAM: acertos de vias aéreas no pulmão posterior/bases (antes: coração).

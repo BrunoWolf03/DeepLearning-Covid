@@ -1,0 +1,20 @@
+29/11 15:44:08 === início ===
+29/11 15:44:08 rodando: scripts.treinar_linha_base --fase expiracao --seed 42 --nome vazamento/aleatorio --split results/vazamento/split_aleatorio_expiracao.csv
+29/11 15:53:27   -> código 3221225477 · 9.3 min
+29/11 15:53:27 rodando: scripts.treinar_linha_base --fase expiracao --seed 42 --nome vazamento/agrupado --split results/vazamento/split_agrupado_expiracao.csv
+29/11 16:00:40   -> código 3221225477 · 7.2 min
+29/11 16:00:40 rodando: scripts.treinar_linha_base --fase expiracao --seed 1 --nome vazamento/aleatorio --split results/vazamento/split_aleatorio_expiracao.csv
+29/11 16:02:41 === início ===
+29/11 16:02:41 rodando: scripts.treinar_linha_base --fase expiracao --seed 42 --nome vazamento/aleatorio --split results/vazamento/split_aleatorio_expiracao.csv
+29/11 16:37:31   -> código 0 · 34.8 min
+29/11 16:37:31 rodando: scripts.treinar_linha_base --fase expiracao --seed 42 --nome vazamento/agrupado --split results/vazamento/split_agrupado_expiracao.csv
+29/11 16:58:54   -> código 0 · 21.4 min
+29/11 16:58:54 rodando: scripts.treinar_linha_base --fase expiracao --seed 1 --nome vazamento/aleatorio --split results/vazamento/split_aleatorio_expiracao.csv
+29/11 17:34:16   -> código 0 · 35.4 min
+29/11 17:34:16 rodando: scripts.treinar_linha_base --fase expiracao --seed 1 --nome vazamento/agrupado --split results/vazamento/split_agrupado_expiracao.csv
+29/11 17:58:45   -> código 0 · 24.5 min
+29/11 17:58:45 rodando: scripts.treinar_linha_base --fase expiracao --seed 2 --nome vazamento/aleatorio --split results/vazamento/split_aleatorio_expiracao.csv
+29/11 18:29:09   -> código 0 · 30.4 min
+29/11 18:29:09 rodando: scripts.treinar_linha_base --fase expiracao --seed 2 --nome vazamento/agrupado --split results/vazamento/split_agrupado_expiracao.csv
+29/11 18:52:08   -> código 0 · 23.0 min
+29/11 18:52:08 === fila concluída ===

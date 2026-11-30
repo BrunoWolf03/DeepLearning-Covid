@@ -1,0 +1,24 @@
+SPLITS DO POOL data/train (treino + validação atuais), por fase
+
+parenquima · agrupado (StratifiedGroupKFold seed 42, erro relativo máx. 24%)
+  treino         2083 slices (79%) · 34 grupos · fibrose 777 · normal+outros 658 · reabsorção 648
+  validacao       276 slices (11%) ·  3 grupos · fibrose 101 · normal+outros 108 · reabsorção 67
+  teste_interno   264 slices (10%) ·  2 grupos · fibrose 91 · normal+outros 105 · reabsorção 68
+  grupos divididos entre conjuntos: 0 de 39
+parenquima · aleatorio (sorteio por classe, seed 42)
+  treino         2083 slices (79%) · 39 grupos · fibrose 777 · normal+outros 658 · reabsorção 648
+  validacao       276 slices (11%) · 34 grupos · fibrose 101 · normal+outros 108 · reabsorção 67
+  teste_interno   264 slices (10%) · 34 grupos · fibrose 91 · normal+outros 105 · reabsorção 68
+  grupos divididos entre conjuntos: 36 de 39
+
+expiracao · agrupado (StratifiedGroupKFold seed 42, erro relativo máx. 32%)
+  treino          934 slices (84%) · 17 grupos · normal+outros 759 · vias aéreas 175
+  validacao        99 slices (9%) ·  2 grupos · normal+outros 85 · vias aéreas 14
+  teste_interno    80 slices (7%) ·  2 grupos · normal+outros 62 · vias aéreas 18
+  grupos divididos entre conjuntos: 0 de 21
+expiracao · aleatorio (sorteio por classe, seed 42)
+  treino          934 slices (84%) · 21 grupos · normal+outros 759 · vias aéreas 175
+  validacao        99 slices (9%) · 20 grupos · normal+outros 85 · vias aéreas 14
+  teste_interno    80 slices (7%) · 20 grupos · normal+outros 62 · vias aéreas 18
+  grupos divididos entre conjuntos: 20 de 21
+

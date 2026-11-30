@@ -1,0 +1,8 @@
+29/11 15:44:08 === início ===
+29/11 15:44:08 rodando: scripts.treinar_linha_base --fase parenquima --seed 42 --nome vazamento/agrupado --split results/vazamento/split_agrupado_parenquima.csv
+29/11 16:49:51   -> código 0 · 65.7 min
+29/11 16:49:51 rodando: scripts.treinar_linha_base --fase parenquima --seed 1 --nome vazamento/agrupado --split results/vazamento/split_agrupado_parenquima.csv
+29/11 17:30:58   -> código 0 · 41.1 min
+29/11 17:30:58 rodando: scripts.treinar_linha_base --fase parenquima --seed 2 --nome vazamento/agrupado --split results/vazamento/split_agrupado_parenquima.csv
+29/11 18:10:12   -> código 0 · 39.2 min
+29/11 18:10:12 === fila concluída ===

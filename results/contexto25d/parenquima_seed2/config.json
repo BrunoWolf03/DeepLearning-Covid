@@ -1,0 +1,125 @@
+{
+  "fase": "parenquima",
+  "seed": 2,
+  "nome": "contexto25d",
+  "epocas_cabeca": 3,
+  "epocas": 30,
+  "paciencia": 6,
+  "lr_cabeca": 0.001,
+  "lr": 0.0001,
+  "batch": 32,
+  "workers": 4,
+  "limite": 0,
+  "extra": "nenhum",
+  "n_extra": 0,
+  "descongelar": 0,
+  "bn_congelado": false,
+  "dropout": 0.2,
+  "perda": "ce",
+  "sampler": false,
+  "preproc": "nenhum",
+  "pasta_sinteticos": "data/sintetico/expiracao_128/vias aéreas",
+  "contexto": 1,
+  "dist_vizinho": 3,
+  "split": "",
+  "classes": [
+    "normal+outros",
+    "fibrose",
+    "reabsorção"
+  ],
+  "img_size": 224,
+  "device": "cpu",
+  "n": {
+    "treino": 2197,
+    "validacao": 426,
+    "teste": 4684
+  },
+  "contagem": {
+    "treino": {
+      "fibrose": 798,
+      "normal+outros": 737,
+      "reabsorção": 662
+    },
+    "validacao": {
+      "fibrose": 171,
+      "normal+outros": 134,
+      "reabsorção": 121
+    },
+    "teste": {
+      "normal+outros": 3571,
+      "fibrose": 635,
+      "reabsorção": 478
+    }
+  },
+  "vizinhos": {
+    "treino": {
+      "normal+outros": {
+        "n": 737,
+        "sem_anterior": 0.44776119402985076,
+        "sem_posterior": 0.44776119402985076,
+        "sem_nenhum": 0.19810040705563092,
+        "vizinho_outra_classe": 0.013568521031207599
+      },
+      "fibrose": {
+        "n": 798,
+        "sem_anterior": 0.03884711779448621,
+        "sem_posterior": 0.03634085213032581,
+        "sem_nenhum": 0.002506265664160401,
+        "vizinho_outra_classe": 0.013784461152882205
+      },
+      "reabsorção": {
+        "n": 662,
+        "sem_anterior": 0.1797583081570997,
+        "sem_posterior": 0.18277945619335348,
+        "sem_nenhum": 0.04229607250755287,
+        "vizinho_outra_classe": 0.01661631419939577
+      }
+    },
+    "validacao": {
+      "normal+outros": {
+        "n": 134,
+        "sem_anterior": 0.4253731343283582,
+        "sem_posterior": 0.417910447761194,
+        "sem_nenhum": 0.17164179104477612,
+        "vizinho_outra_classe": 0.022388059701492536
+      },
+      "fibrose": {
+        "n": 171,
+        "sem_anterior": 0.029239766081871343,
+        "sem_posterior": 0.029239766081871343,
+        "sem_nenhum": 0.0,
+        "vizinho_outra_classe": 0.023391812865497075
+      },
+      "reabsorção": {
+        "n": 121,
+        "sem_anterior": 0.3305785123966942,
+        "sem_posterior": 0.33884297520661155,
+        "sem_nenhum": 0.12396694214876033,
+        "vizinho_outra_classe": 0.024793388429752067
+      }
+    },
+    "teste": {
+      "normal+outros": {
+        "n": 3571,
+        "sem_anterior": 0.006160739288714646,
+        "sem_posterior": 0.006160739288714646,
+        "sem_nenhum": 0.0,
+        "vizinho_outra_classe": 0.012041444973396808
+      },
+      "fibrose": {
+        "n": 635,
+        "sem_anterior": 0.0015748031496062992,
+        "sem_posterior": 0.0015748031496062992,
+        "sem_nenhum": 0.0,
+        "vizinho_outra_classe": 0.031496062992125984
+      },
+      "reabsorção": {
+        "n": 478,
+        "sem_anterior": 0.0,
+        "sem_posterior": 0.0,
+        "sem_nenhum": 0.0,
+        "vizinho_outra_classe": 0.0502092050209205
+      }
+    }
+  }
+}

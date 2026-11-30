@@ -1,0 +1,16 @@
+29/11 18:52:31 === início ===
+29/11 18:52:31 rodando: scripts.treinar_linha_base --fase expiracao --seed 42 --nome contexto25d/repro_linha_base
+29/11 19:13:15   -> código 0 · 20.7 min
+29/11 19:13:15 rodando: scripts.treinar_linha_base --fase expiracao --seed 42 --nome contexto25d --contexto 1
+29/11 19:34:37   -> código 0 · 21.4 min
+29/11 19:34:37 rodando: scripts.treinar_linha_base --fase expiracao --seed 1 --nome contexto25d --contexto 1
+29/11 20:37:35   -> código 0 · 63.0 min
+29/11 20:37:35 rodando: scripts.treinar_linha_base --fase expiracao --seed 2 --nome contexto25d --contexto 1
+29/11 21:09:24   -> código 0 · 31.8 min
+29/11 21:09:24 rodando: scripts.treinar_linha_base --fase expiracao --seed 42 --nome contexto25d/recorte --contexto 1 --preproc recorte
+29/11 21:36:50   -> código 0 · 27.4 min
+29/11 21:36:50 rodando: scripts.treinar_linha_base --fase expiracao --seed 1 --nome contexto25d/recorte --contexto 1 --preproc recorte
+29/11 21:49:20   -> código 0 · 12.5 min
+29/11 21:49:20 rodando: scripts.treinar_linha_base --fase expiracao --seed 2 --nome contexto25d/recorte --contexto 1 --preproc recorte
+29/11 21:58:44   -> código 0 · 9.4 min
+29/11 21:58:44 === fila concluída ===

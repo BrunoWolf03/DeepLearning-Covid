@@ -1,0 +1,92 @@
+AVALIAÇÃO FINAL (etapa 8) · teste = 17 pacientes, exames completos
+
+== parenquima: slices do TESTE · ensemble das seeds [IC 95% bootstrap de pacientes] · seeds média±dp
+  linha_base (3 seeds)
+    auc_fibrose           0.825 [0.720-0.900]   seeds 0.823±0.007
+    auprc_fibrose         0.426 [0.172-0.657]   seeds 0.420±0.009
+    auc_reabsorção        0.780 [0.658-0.930]   seeds 0.778±0.010
+    auprc_reabsorção      0.287 [0.057-0.549]   seeds 0.279±0.041
+    f1_macro              0.504 [0.399-0.601]   seeds 0.496±0.006
+  contexto25d (3 seeds)
+    auc_fibrose           0.825 [0.711-0.901]   seeds 0.823±0.017
+    auprc_fibrose         0.439 [0.138-0.684]   seeds 0.431±0.031
+    auc_reabsorção        0.735 [0.568-0.915]   seeds 0.733±0.008
+    auprc_reabsorção      0.294 [0.052-0.530]   seeds 0.288±0.060
+    f1_macro              0.460 [0.346-0.554]   seeds 0.454±0.006
+
+== parenquima: modelo final = contexto25d (ensemble das seeds)
+  atalho de anatomia (slices REAIS normal+outros; FP = predito como doença):
+    sem pulmão (<1%)     n  1134 · FP 0.4% · p(doença) média 0.183
+    com pulmão (>=1%)    n  2437 · FP 69.5% · p(doença) média 0.684
+    AUC fibrose: todos os slices 0.825 · só slices COM pulmão 0.769 (a diferença é o ganho do atalho anatômico)
+    AUC reabsorção: todos os slices 0.735 · só slices COM pulmão 0.641 (a diferença é o ganho do atalho anatômico)
+  erro por posição no exame (ordem_z relativa; terços):
+    terço superior  n  1561 · erro 36.8% · doentes  319 (erro nelas 28.8%)
+    terço médio     n  1558 · erro 71.6% · doentes  581 (erro nelas 42.9%)
+    terço inferior  n  1565 · erro 25.9% · doentes  213 (erro nelas 26.3%)
+  por paciente: % slices corretos · por padrão real -> predito (sens)
+    2171020   44.7%  (n= 291)  fibrose 0->117 · reabsorção 0->44
+    2171023   83.2%  (n= 262)  fibrose 109->139 (94%) · reabsorção 0->0
+    2171029   64.8%  (n= 474)  fibrose 119->222 (94%) · reabsorção 0->56
+    2173219   64.5%  (n= 273)  fibrose 81->178 (100%) · reabsorção 0->0
+    2173228   28.2%  (n= 216)  fibrose 0->153 · reabsorção 0->2
+    2173240   57.0%  (n= 279)  fibrose 0->111 · reabsorção 100->60 (51%)
+    2180686   36.6%  (n= 276)  fibrose 0->158 · reabsorção 92->17 (4%)
+    2180692   54.9%  (n= 293)  fibrose 0->105 · reabsorção 5->22 (0%)
+    2180738   93.9%  (n=  33)  fibrose 0->2 · reabsorção 0->0
+    2182977   60.0%  (n= 325)  fibrose 38->154 (100%) · reabsorção 0->14
+    2182995   52.4%  (n= 315)  fibrose 50->145 (54%) · reabsorção 55->44 (22%)
+    2183008   42.0%  (n= 283)  fibrose 0->156 · reabsorção 0->8
+    2183017   66.9%  (n= 242)  fibrose 72->81 (69%) · reabsorção 0->47
+    2187605   31.6%  (n= 294)  fibrose 0->201 · reabsorção 132->0 (0%)
+    2189808   79.9%  (n= 278)  fibrose 127->183 (100%) · reabsorção 0->0
+    2192067   46.5%  (n= 243)  fibrose 39->169 (100%) · reabsorção 0->0
+    2207187   57.0%  (n= 307)  fibrose 0->92 · reabsorção 94->108 (78%)
+  matriz de confusão (linha = real): 1872 1466 233 | 10 576 49 | 14 324 140
+  Grad-CAM: results\contexto25d\avaliacao\gradcam_parenquima.png
+
+== expiracao: slices do TESTE · ensemble das seeds [IC 95% bootstrap de pacientes] · seeds média±dp
+  linha_base (3 seeds)
+    auc_vias aéreas       0.839 [0.761-0.951]   seeds 0.823±0.024
+    auprc_vias aéreas     0.199 [0.062-0.386]   seeds 0.194±0.072
+    f1_macro              0.514 [0.470-0.609]   seeds 0.531±0.049
+    f1_macro_lim          0.517 [0.411-0.615]   seeds 0.493±0.065
+    f1_rara_lim           0.249 [0.068-0.414]   seeds 0.237±0.028
+  contexto25d (3 seeds)
+    auc_vias aéreas       0.847 [0.697-0.973]   seeds 0.828±0.033
+    auprc_vias aéreas     0.251 [0.094-0.471]   seeds 0.228±0.115
+    f1_macro              0.578 [0.492-0.655]   seeds 0.559±0.099
+    f1_macro_lim          0.575 [0.474-0.663]   seeds 0.495±0.018
+    f1_rara_lim           0.290 [0.078-0.452]   seeds 0.234±0.003
+
+== expiracao: modelo final = contexto25d (ensemble das seeds)
+  decisão: limiar da validação p(vias aéreas) >= 0.084
+  atalho de anatomia (slices REAIS normal+outros; FP = predito como doença):
+    sem pulmão (<1%)     n   227 · FP 8.4% · p(doença) média 0.034
+    com pulmão (>=1%)    n   479 · FP 30.1% · p(doença) média 0.113
+    AUC vias aéreas: todos os slices 0.847 · só slices COM pulmão 0.797 (a diferença é o ganho do atalho anatômico)
+  erro por posição no exame (ordem_z relativa; terços):
+    terço superior  n   252 · erro 14.3% · doentes    8 (erro nelas 0.0%)
+    terço médio     n   247 · erro 33.2% · doentes   40 (erro nelas 30.0%)
+    terço inferior  n   256 · erro 22.7% · doentes    1 (erro nelas 100.0%)
+  por paciente: % slices corretos · por padrão real -> predito (sens)
+    2171020   38.6%  (n=  44)  vias aéreas 6->33 (100%)
+    2171023   97.5%  (n=  40)  vias aéreas 0->1
+    2171029   88.9%  (n=  36)  vias aéreas 0->4
+    2173219  100.0%  (n=  50)  vias aéreas 0->0
+    2173228  100.0%  (n=  71)  vias aéreas 0->0
+    2173240   95.2%  (n=  42)  vias aéreas 0->2
+    2180686   97.8%  (n=  46)  vias aéreas 0->1
+    2180692   56.8%  (n=  44)  vias aéreas 0->19
+    2180738   77.1%  (n=  48)  vias aéreas 0->11
+    2182977   58.3%  (n=  48)  vias aéreas 11->31 (100%)
+    2182995   54.2%  (n=  48)  vias aéreas 0->22
+    2183008   88.5%  (n=  52)  vias aéreas 0->6
+    2183017   52.5%  (n=  40)  vias aéreas 0->19
+    2187605   68.0%  (n=  50)  vias aéreas 16->6 (19%)
+    2189808   72.9%  (n=  48)  vias aéreas 0->13
+    2207187   68.8%  (n=  48)  vias aéreas 16->31 (100%)
+  matriz de confusão (linha = real): 543 163 | 13 36
+  Grad-CAM: results\contexto25d\avaliacao\gradcam_expiracao.png
+
+Fase x padrão: cada fase tem um modelo próprio (D4), então o modelo não pode usar a fase como atalho; a checagem do plano só se aplica a um modelo único.

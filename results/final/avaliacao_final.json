@@ -40,7 +40,7 @@
     }
   },
   "expiracao": {
-    "final": "etapa5/pesos",
+    "final": "contexto25d/recorte",
     "metricas": {
       "linha_base": {
         "auc_vias aéreas": 0.8389316066369891,
@@ -111,6 +111,27 @@
         "f1_macro": 0.5033889095432837,
         "f1_macro_lim": 0.5317645414603042,
         "f1_rara_lim": 0.23655913978494625
+      },
+      "pulmao_recorte": {
+        "auc_vias aéreas": 0.88713360698387,
+        "auprc_vias aéreas": 0.34712321095953136,
+        "f1_macro": 0.5533137730768767,
+        "f1_macro_lim": 0.5200921677293765,
+        "f1_rara_lim": 0.26011560693641617
+      },
+      "contexto25d": {
+        "auc_vias aéreas": 0.8469676822570388,
+        "auprc_vias aéreas": 0.25122421734523753,
+        "f1_macro": 0.5776223776223777,
+        "f1_macro_lim": 0.5754307039517407,
+        "f1_rara_lim": 0.2903225806451613
+      },
+      "contexto25d/recorte": {
+        "auc_vias aéreas": 0.9019483147366595,
+        "auprc_vias aéreas": 0.40703138643988007,
+        "f1_macro": 0.7103117505995205,
+        "f1_macro_lim": 0.47957137485900486,
+        "f1_rara_lim": 0.2376237623762376
       }
     }
   }

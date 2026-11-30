@@ -30,7 +30,7 @@ from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 from src import config
 from src.agregacao import carregar, ensemble, limiar_f1
 from src.avaliacao import plot_matriz_confusao
-from src.dados import transform_avaliacao
+from src.dados import SliceDataset, carregar_caixas, carregar_indice, filtrar, transform_avaliacao
 from src.modelos import criar_mobilenetv2
 
 SAIDA = config.RESULTS_DIR / "final"
@@ -162,7 +162,17 @@ def gradcam_figura(fase, nome, seed, pred, yhat, caminhos, saida_png, por_tipo=3
     pasta = config.RESULTS_DIR / nome / f"{fase}_seed{seed}"
     if not (pasta / "modelo.pt").exists():
         return f"  Grad-CAM: sem {pasta / 'modelo.pt'}"
-    preproc = json.loads((pasta / "config.json").read_text(encoding="utf-8")).get("preproc", "nenhum")
+    cfg = json.loads((pasta / "config.json").read_text(encoding="utf-8"))
+    preproc, contexto = cfg.get("preproc", "nenhum"), cfg.get("contexto", 0)
+    entrada = None
+    if contexto:
+        # 2,5D: a entrada da rede vem do SliceDataset (canais z-k, z, z+k), igual ao treino
+        from scripts.treinar_linha_base import CAIXAS_RECORTE
+        caixas = carregar_caixas(CAIXAS_RECORTE) if preproc != "nenhum" else None
+        ds = SliceDataset(filtrar(carregar_indice(), conjunto="teste"), fase, transform_avaliacao(tres_canais=True),
+                          contexto=contexto, dist_max=cfg.get("dist_vizinho", 3), caixas=caixas)
+        pos = {r.uid: i for i, r in enumerate(ds.registros)}
+        entrada = lambda uid: ds[pos[uid]][0]
     if preproc != "nenhum":
         caminhos = {u: f"data/preproc/{preproc}/{u}.png" for u in caminhos}
     modelo = criar_mobilenetv2(len(pred.classes), pretreinado=False)
@@ -185,13 +195,13 @@ def gradcam_figura(fase, nome, seed, pred, yhat, caminhos, saida_png, por_tipo=3
             ax.axis("off")
         for ax, j in zip(linha, idx):
             img = Image.open(config.ROOT / caminhos[pred.uid[j]]).convert("L")
-            x = tf(img)[None].requires_grad_(False)
+            x = (entrada(pred.uid[j]) if entrada else tf(img))[None].requires_grad_(False)
             cam, p = gc(x, classe)
             ax.imshow(np.asarray(img.resize((224, 224))), cmap="gray")
             ax.imshow(cam, cmap="jet", alpha=0.35)
             ax.set_title(f"{rotulo}\n{pred.paciente[j]} z{pred.ordem_z[j]} · p {pred.probs[j, classe]:.2f}", fontsize=7)
     fig.suptitle(f"Grad-CAM · {fase} · {nome} seed {seed} (mapa da classe indicada)", fontsize=9, x=0.01, ha="left")
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.25 / (2.4 * len(casos))))
     fig.savefig(saida_png, dpi=110, facecolor="white")
     plt.close(fig)
     return f"  Grad-CAM: {saida_png.relative_to(config.ROOT)}"

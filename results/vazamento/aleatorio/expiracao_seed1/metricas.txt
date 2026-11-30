@@ -1,0 +1,42 @@
+VALIDAÇÃO: acurácia 0.990 · F1 macro 0.980 · AUC macro 1.000
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros       85   0.988   1.000   1.000   0.994   1.000
+  vias aéreas         14   1.000   0.988   0.933   0.966   1.000
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros        84      1
+    vias aéreas           0     14
+
+TESTE_INTERNO (do pool data/train, split results/vazamento/split_aleatorio_expiracao.csv): acurácia 0.963 · F1 macro 0.945 · AUC macro 0.993
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros       62   0.984   0.889   0.968   0.976   0.993
+  vias aéreas         18   0.889   0.984   0.941   0.914   0.993
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros        61      1
+    vias aéreas           2     16
+
+TESTE (17 pacientes, slices): acurácia 0.905 · F1 macro 0.628 · AUC macro 0.777
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros      706   0.945   0.327   0.953   0.949   0.777
+  vias aéreas         49   0.327   0.945   0.291   0.308   0.777
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros       667     39
+    vias aéreas          33     16
+
+TESTE POR PACIENTE (% de slices corretos)
+  2171020   68.2%  (n= 44)  real->predito  vias aéreas: 6->10
+  2171023  100.0%  (n= 40)  real->predito  vias aéreas: 0->0
+  2171029  100.0%  (n= 36)  real->predito  vias aéreas: 0->0
+  2173219  100.0%  (n= 50)  real->predito  vias aéreas: 0->0
+  2173228  100.0%  (n= 71)  real->predito  vias aéreas: 0->0
+  2173240  100.0%  (n= 42)  real->predito  vias aéreas: 0->0
+  2180686  100.0%  (n= 46)  real->predito  vias aéreas: 0->0
+  2180692   86.4%  (n= 44)  real->predito  vias aéreas: 0->6
+  2180738   93.8%  (n= 48)  real->predito  vias aéreas: 0->3
+  2182977   64.6%  (n= 48)  real->predito  vias aéreas: 11->18
+  2182995  100.0%  (n= 48)  real->predito  vias aéreas: 0->0
+  2183008  100.0%  (n= 52)  real->predito  vias aéreas: 0->0
+  2183017  100.0%  (n= 40)  real->predito  vias aéreas: 0->0
+  2187605   68.0%  (n= 50)  real->predito  vias aéreas: 16->0
+  2189808   91.7%  (n= 48)  real->predito  vias aéreas: 0->4
+  2207187   75.0%  (n= 48)  real->predito  vias aéreas: 16->14
+  faixa: 64.6% a 100.0% · mediana 100.0%

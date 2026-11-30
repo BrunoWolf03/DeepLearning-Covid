@@ -1,0 +1,8 @@
+29/11 20:18:09 === início ===
+29/11 20:18:09 rodando: scripts.treinar_linha_base --fase parenquima --seed 42 --nome contexto25d --contexto 1
+29/11 20:49:52   -> código 0 · 31.7 min
+29/11 20:49:52 rodando: scripts.treinar_linha_base --fase parenquima --seed 1 --nome contexto25d --contexto 1
+29/11 21:16:36   -> código 0 · 26.7 min
+29/11 21:16:36 rodando: scripts.treinar_linha_base --fase parenquima --seed 2 --nome contexto25d --contexto 1
+29/11 21:43:20   -> código 0 · 26.7 min
+29/11 21:43:20 === fila concluída ===

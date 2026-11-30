@@ -1,0 +1,69 @@
+fase parenquima · seed 1 · device cpu · threads 3
+  treino      2083 slices {'fibrose': 777, 'normal+outros': 658, 'reabsorção': 648}
+  validacao    276 slices {'fibrose': 101, 'normal+outros': 108, 'reabsorção': 67}
+  teste       4684 slices {'normal+outros': 3571, 'fibrose': 635, 'reabsorção': 478}
+  teste_interno   264 slices {'fibrose': 91, 'normal+outros': 105, 'reabsorção': 68}
+época   1 [cabeça] loss 0.9019/0.9495 · acc treino 0.562 · val acc 0.540 F1 0.477 AUC 0.681 · 268s *
+época   2 [cabeça] loss 0.6803/1.0381 · acc treino 0.741 · val acc 0.475 F1 0.393 AUC 0.625 · 60s
+época   3 [cabeça] loss 0.6157/1.0684 · acc treino 0.774 · val acc 0.460 F1 0.400 AUC 0.613 · 70s
+época   4 [fine-tuning] loss 0.4184/2.0316 · acc treino 0.843 · val acc 0.359 F1 0.330 AUC 0.597 · 215s
+época   5 [fine-tuning] loss 0.1780/2.3265 · acc treino 0.938 · val acc 0.431 F1 0.332 AUC 0.647 · 259s
+época   6 [fine-tuning] loss 0.1190/2.3624 · acc treino 0.960 · val acc 0.616 F1 0.565 AUC 0.674 · 313s
+época   7 [fine-tuning] loss 0.1205/2.4670 · acc treino 0.962 · val acc 0.424 F1 0.392 AUC 0.611 · 312s
+época   8 [fine-tuning] loss 0.1249/2.2390 · acc treino 0.960 · val acc 0.399 F1 0.359 AUC 0.613 · 318s
+época   9 [fine-tuning] loss 0.0634/2.7502 · acc treino 0.976 · val acc 0.435 F1 0.372 AUC 0.610 · 289s
+early stopping: 6 épocas sem melhora na AUC da validação
+melhor época: 1 (AUC macro validação 0.681)
+tempo de treino: 35.1 min
+
+VALIDAÇÃO: acurácia 0.540 · F1 macro 0.477 · AUC macro 0.681
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros      108   0.741   0.845   0.755   0.748   0.884
+  fibrose            101   0.594   0.554   0.435   0.502   0.623
+  reabsorção          67   0.134   0.890   0.281   0.182   0.536
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros        80     28      0
+    fibrose              18     60     23
+    reabsorção            8     50      9
+
+TESTE_INTERNO (do pool data/train, split results/vazamento/split_agrupado_parenquima.csv): acurácia 0.511 · F1 macro 0.473 · AUC macro 0.649
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros      105   0.667   0.465   0.452   0.538   0.682
+  fibrose             91   0.571   0.861   0.684   0.623   0.671
+  reabsorção          68   0.191   0.898   0.394   0.257   0.592
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros        70     19     16
+    fibrose              35     52      4
+    reabsorção           50      5     13
+
+TESTE (17 pacientes, slices): acurácia 0.671 · F1 macro 0.465 · AUC macro 0.806
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros     3571   0.724   0.794   0.919   0.810   0.830
+  fibrose            635   0.794   0.705   0.297   0.432   0.820
+  reabsorção         478   0.105   0.971   0.294   0.154   0.767
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros      2587    915     69
+    fibrose              80    504     51
+    reabsorção          149    279     50
+
+TESTE POR PACIENTE (% de slices corretos)
+  2171020   86.3%  (n=291)  real->predito  fibrose: 0->40 reabsorção: 0->0
+  2171023   88.9%  (n=262)  real->predito  fibrose: 109->96 reabsorção: 0->0
+  2171029   84.4%  (n=474)  real->predito  fibrose: 119->165 reabsorção: 0->10
+  2173219   70.0%  (n=273)  real->predito  fibrose: 81->145 reabsorção: 0->0
+  2173228   41.7%  (n=216)  real->predito  fibrose: 0->126 reabsorção: 0->0
+  2173240   56.3%  (n=279)  real->predito  fibrose: 0->92 reabsorção: 100->36
+  2180686   50.4%  (n=276)  real->predito  fibrose: 0->100 reabsorção: 92->2
+  2180692   77.1%  (n=293)  real->predito  fibrose: 0->61 reabsorção: 5->1
+  2180738  100.0%  (n= 33)  real->predito  fibrose: 0->0 reabsorção: 0->0
+  2182977   73.2%  (n=325)  real->predito  fibrose: 38->56 reabsorção: 0->18
+  2182995   61.0%  (n=315)  real->predito  fibrose: 50->118 reabsorção: 55->10
+  2183008   50.5%  (n=283)  real->predito  fibrose: 0->139 reabsorção: 0->1
+  2183017   71.5%  (n=242)  real->predito  fibrose: 72->25 reabsorção: 0->55
+  2187605   44.9%  (n=294)  real->predito  fibrose: 0->159 reabsorção: 132->0
+  2189808   86.7%  (n=278)  real->predito  fibrose: 127->164 reabsorção: 0->0
+  2192067   56.8%  (n=243)  real->predito  fibrose: 39->140 reabsorção: 0->0
+  2207187   53.4%  (n=307)  real->predito  fibrose: 0->72 reabsorção: 94->37
+  faixa: 41.7% a 100.0% · mediana 70.0%
+
+resultados em results\vazamento\agrupado\parenquima_seed1

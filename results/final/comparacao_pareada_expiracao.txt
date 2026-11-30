@@ -1,0 +1,126 @@
+COMPARAÇÃO PAREADA · fase expiracao · teste = 16 pacientes, 755 slices (49 de vias aéreas)
+novo = contexto25d/recorte (ensemble, limiar da validação 0.037)
+Δ = novo - base · IC 95% e P(melhora) por bootstrap PAREADO de pacientes (2000 reamostragens)
+exame: AUC por exame do score top5; só 4 exames positivos, IC muito largo
+
+== base = etapa5/pesos (limiar da validação 0.057)
+  métrica                   base    novo        Δ   IC 95% de Δ        P(melhora)
+  auc                      0.774   0.902   +0.127   [-0.025, +0.252]   0.95
+  auprc                    0.151   0.407   +0.256   [+0.016, +0.505]   0.98
+  f1_macro_argmax          0.503   0.710   +0.207   [+0.063, +0.301]   1.00
+  f1_macro_lim             0.532   0.480   -0.052   [-0.136, +0.026]   0.09
+  f1_rara_lim              0.237   0.238   +0.001   [-0.097, +0.111]   0.48
+  sens_lim                 0.673   0.980   +0.306   [+0.000, +0.750]   0.90
+  espec_lim                0.721   0.565   -0.156   [-0.271, -0.045]   0.00
+  auc_com_pulmao           0.700   0.871   +0.171   [-0.027, +0.335]   0.95
+  fp_normal_com_pulmao     0.370   0.532   +0.163   [+0.012, +0.332]   0.01
+  auc_exame_top5           0.708   0.958   +0.250   [-0.056, +0.548]   0.93
+  por paciente: % slices corretos  base -> novo
+    2171020   47.7% ->  38.6%  (-9.1%)  vias aéreas reais 6
+    2171023   65.0% ->  77.5%  (+12.5%)  vias aéreas reais 0
+    2171029   97.2% ->  50.0%  (-47.2%)  vias aéreas reais 0
+    2173219  100.0% ->  52.0%  (-48.0%)  vias aéreas reais 0
+    2173228  100.0% ->  98.6%  (-1.4%)  vias aéreas reais 0
+    2173240   92.9% ->  54.8%  (-38.1%)  vias aéreas reais 0
+    2180686   65.2% ->  89.1%  (+23.9%)  vias aéreas reais 0
+    2180692   43.2% ->  56.8%  (+13.6%)  vias aéreas reais 0
+    2180738   85.4% ->  43.8%  (-41.7%)  vias aéreas reais 0
+    2182977   68.8% ->  43.8%  (-25.0%)  vias aéreas reais 11
+    2182995   39.6% ->  18.8%  (-20.8%)  vias aéreas reais 0
+    2183008   84.6% ->  86.5%  (+1.9%)  vias aéreas reais 0
+    2183017   35.0% ->  35.0%  (+0.0%)  vias aéreas reais 0
+    2187605   68.0% ->  60.0%  (-8.0%)  vias aéreas reais 16
+    2189808   72.9% ->  62.5%  (-10.4%)  vias aéreas reais 0
+    2207187   64.6% ->  54.2%  (-10.4%)  vias aéreas reais 16
+
+== base = linha_base (limiar da validação 0.129)
+  métrica                   base    novo        Δ   IC 95% de Δ        P(melhora)
+  auc                      0.839   0.902   +0.063   [-0.000, +0.124]   0.97
+  auprc                    0.199   0.407   +0.208   [+0.021, +0.414]   0.98
+  f1_macro_argmax          0.514   0.710   +0.196   [+0.027, +0.305]   0.98
+  f1_macro_lim             0.517   0.480   -0.037   [-0.108, +0.024]   0.11
+  f1_rara_lim              0.249   0.238   -0.012   [-0.069, +0.033]   0.29
+  sens_lim                 0.857   0.980   +0.122   [+0.043, +0.188]   0.98
+  espec_lim                0.652   0.565   -0.086   [-0.196, +0.016]   0.05
+  auc_com_pulmao           0.782   0.871   +0.089   [+0.001, +0.169]   0.98
+  fp_normal_com_pulmao     0.472   0.532   +0.061   [-0.080, +0.219]   0.20
+  auc_exame_top5           0.854   0.958   +0.104   [-0.125, +0.300]   0.74
+  por paciente: % slices corretos  base -> novo
+    2171020   54.5% ->  38.6%  (-15.9%)  vias aéreas reais 6
+    2171023   72.5% ->  77.5%  (+5.0%)  vias aéreas reais 0
+    2171029   91.7% ->  50.0%  (-41.7%)  vias aéreas reais 0
+    2173219   92.0% ->  52.0%  (-40.0%)  vias aéreas reais 0
+    2173228  100.0% ->  98.6%  (-1.4%)  vias aéreas reais 0
+    2173240   59.5% ->  54.8%  (-4.8%)  vias aéreas reais 0
+    2180686   54.3% ->  89.1%  (+34.8%)  vias aéreas reais 0
+    2180692   47.7% ->  56.8%  (+9.1%)  vias aéreas reais 0
+    2180738   81.2% ->  43.8%  (-37.5%)  vias aéreas reais 0
+    2182977   58.3% ->  43.8%  (-14.6%)  vias aéreas reais 11
+    2182995   35.4% ->  18.8%  (-16.7%)  vias aéreas reais 0
+    2183008   76.9% ->  86.5%  (+9.6%)  vias aéreas reais 0
+    2183017   25.0% ->  35.0%  (+10.0%)  vias aéreas reais 0
+    2187605   78.0% ->  60.0%  (-18.0%)  vias aéreas reais 16
+    2189808   43.8% ->  62.5%  (+18.8%)  vias aéreas reais 0
+    2207187   70.8% ->  54.2%  (-16.7%)  vias aéreas reais 16
+
+== base = pulmao_recorte (limiar da validação 0.135)
+  métrica                   base    novo        Δ   IC 95% de Δ        P(melhora)
+  auc                      0.887   0.902   +0.015   [-0.018, +0.055]   0.82
+  auprc                    0.347   0.407   +0.060   [-0.073, +0.203]   0.81
+  f1_macro_argmax          0.553   0.710   +0.157   [+0.066, +0.209]   1.00
+  f1_macro_lim             0.520   0.480   -0.041   [-0.096, +0.006]   0.05
+  f1_rara_lim              0.260   0.238   -0.022   [-0.065, +0.012]   0.11
+  sens_lim                 0.918   0.980   +0.061   [+0.029, +0.083]   0.98
+  espec_lim                0.643   0.565   -0.078   [-0.165, -0.001]   0.02
+  auc_com_pulmao           0.840   0.871   +0.031   [-0.012, +0.084]   0.91
+  fp_normal_com_pulmao     0.501   0.532   +0.031   [-0.071, +0.153]   0.30
+  auc_exame_top5           0.771   0.958   +0.188   [+0.000, +0.429]   0.94
+  por paciente: % slices corretos  base -> novo
+    2171020   56.8% ->  38.6%  (-18.2%)  vias aéreas reais 6
+    2171023   77.5% ->  77.5%  (+0.0%)  vias aéreas reais 0
+    2171029   47.2% ->  50.0%  (+2.8%)  vias aéreas reais 0
+    2173219   64.0% ->  52.0%  (-12.0%)  vias aéreas reais 0
+    2173228  100.0% ->  98.6%  (-1.4%)  vias aéreas reais 0
+    2173240   47.6% ->  54.8%  (+7.1%)  vias aéreas reais 0
+    2180686   65.2% ->  89.1%  (+23.9%)  vias aéreas reais 0
+    2180692   50.0% ->  56.8%  (+6.8%)  vias aéreas reais 0
+    2180738   93.8% ->  43.8%  (-50.0%)  vias aéreas reais 0
+    2182977   56.2% ->  43.8%  (-12.5%)  vias aéreas reais 11
+    2182995   33.3% ->  18.8%  (-14.6%)  vias aéreas reais 0
+    2183008   84.6% ->  86.5%  (+1.9%)  vias aéreas reais 0
+    2183017   42.5% ->  35.0%  (-7.5%)  vias aéreas reais 0
+    2187605   70.0% ->  60.0%  (-10.0%)  vias aéreas reais 16
+    2189808   77.1% ->  62.5%  (-14.6%)  vias aéreas reais 0
+    2207187   62.5% ->  54.2%  (-8.3%)  vias aéreas reais 16
+
+== base = contexto25d (limiar da validação 0.084)
+  métrica                   base    novo        Δ   IC 95% de Δ        P(melhora)
+  auc                      0.847   0.902   +0.055   [-0.050, +0.185]   0.69
+  auprc                    0.251   0.407   +0.156   [-0.034, +0.296]   0.95
+  f1_macro_argmax          0.578   0.710   +0.133   [-0.039, +0.250]   0.94
+  f1_macro_lim             0.575   0.480   -0.096   [-0.169, -0.014]   0.01
+  f1_rara_lim              0.290   0.238   -0.053   [-0.163, +0.095]   0.24
+  sens_lim                 0.735   0.980   +0.245   [-0.062, +0.812]   0.65
+  espec_lim                0.769   0.565   -0.204   [-0.294, -0.122]   0.00
+  auc_com_pulmao           0.797   0.871   +0.074   [-0.063, +0.248]   0.71
+  fp_normal_com_pulmao     0.301   0.532   +0.232   [+0.124, +0.361]   0.00
+  auc_exame_top5           0.854   0.958   +0.104   [-0.143, +0.429]   0.77
+  por paciente: % slices corretos  base -> novo
+    2171020   38.6% ->  38.6%  (+0.0%)  vias aéreas reais 6
+    2171023   97.5% ->  77.5%  (-20.0%)  vias aéreas reais 0
+    2171029   88.9% ->  50.0%  (-38.9%)  vias aéreas reais 0
+    2173219  100.0% ->  52.0%  (-48.0%)  vias aéreas reais 0
+    2173228  100.0% ->  98.6%  (-1.4%)  vias aéreas reais 0
+    2173240   95.2% ->  54.8%  (-40.5%)  vias aéreas reais 0
+    2180686   97.8% ->  89.1%  (-8.7%)  vias aéreas reais 0
+    2180692   56.8% ->  56.8%  (+0.0%)  vias aéreas reais 0
+    2180738   77.1% ->  43.8%  (-33.3%)  vias aéreas reais 0
+    2182977   58.3% ->  43.8%  (-14.6%)  vias aéreas reais 11
+    2182995   54.2% ->  18.8%  (-35.4%)  vias aéreas reais 0
+    2183008   88.5% ->  86.5%  (-1.9%)  vias aéreas reais 0
+    2183017   52.5% ->  35.0%  (-17.5%)  vias aéreas reais 0
+    2187605   68.0% ->  60.0%  (-8.0%)  vias aéreas reais 16
+    2189808   72.9% ->  62.5%  (-10.4%)  vias aéreas reais 0
+    2207187   68.8% ->  54.2%  (-14.6%)  vias aéreas reais 16
+
+P(melhora): fração das reamostragens em que o novo é melhor (para fp_*, em que o FP do novo é MENOR).

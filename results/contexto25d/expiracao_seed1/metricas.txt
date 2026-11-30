@@ -1,0 +1,34 @@
+VALIDAÇÃO: acurácia 0.809 · F1 macro 0.529 · AUC macro 0.878
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros      125   0.992   0.094   0.810   0.892   0.878
+  vias aéreas         32   0.094   0.992   0.750   0.167   0.878
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros       124      1
+    vias aéreas          29      3
+
+TESTE (17 pacientes, slices): acurácia 0.881 · F1 macro 0.671 · AUC macro 0.856
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros      706   0.898   0.633   0.972   0.934   0.856
+  vias aéreas         49   0.633   0.898   0.301   0.408   0.856
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros       634     72
+    vias aéreas          18     31
+
+TESTE POR PACIENTE (% de slices corretos)
+  2171020   59.1%  (n= 44)  real->predito  vias aéreas: 6->24
+  2171023   97.5%  (n= 40)  real->predito  vias aéreas: 0->1
+  2171029   91.7%  (n= 36)  real->predito  vias aéreas: 0->3
+  2173219  100.0%  (n= 50)  real->predito  vias aéreas: 0->0
+  2173228  100.0%  (n= 71)  real->predito  vias aéreas: 0->0
+  2173240  100.0%  (n= 42)  real->predito  vias aéreas: 0->0
+  2180686  100.0%  (n= 46)  real->predito  vias aéreas: 0->0
+  2180692   68.2%  (n= 44)  real->predito  vias aéreas: 0->14
+  2180738   97.9%  (n= 48)  real->predito  vias aéreas: 0->1
+  2182977   75.0%  (n= 48)  real->predito  vias aéreas: 11->21
+  2182995   79.2%  (n= 48)  real->predito  vias aéreas: 0->10
+  2183008  100.0%  (n= 52)  real->predito  vias aéreas: 0->0
+  2183017   85.0%  (n= 40)  real->predito  vias aéreas: 0->6
+  2187605   66.0%  (n= 50)  real->predito  vias aéreas: 16->1
+  2189808   95.8%  (n= 48)  real->predito  vias aéreas: 0->2
+  2207187   87.5%  (n= 48)  real->predito  vias aéreas: 16->20
+  faixa: 59.1% a 100.0% · mediana 95.8%

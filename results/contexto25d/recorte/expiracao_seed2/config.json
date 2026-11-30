@@ -1,0 +1,100 @@
+{
+  "fase": "expiracao",
+  "seed": 2,
+  "nome": "contexto25d/recorte",
+  "epocas_cabeca": 3,
+  "epocas": 30,
+  "paciencia": 6,
+  "lr_cabeca": 0.001,
+  "lr": 0.0001,
+  "batch": 32,
+  "workers": 4,
+  "limite": 0,
+  "extra": "nenhum",
+  "n_extra": 0,
+  "descongelar": 0,
+  "bn_congelado": false,
+  "dropout": 0.2,
+  "perda": "ce",
+  "sampler": false,
+  "preproc": "recorte",
+  "pasta_sinteticos": "data/sintetico/expiracao_128/vias aéreas",
+  "contexto": 1,
+  "dist_vizinho": 3,
+  "split": "",
+  "classes": [
+    "normal+outros",
+    "vias aéreas"
+  ],
+  "img_size": 224,
+  "device": "cpu",
+  "n": {
+    "treino": 956,
+    "validacao": 157,
+    "teste": 755
+  },
+  "contagem": {
+    "treino": {
+      "normal+outros": 781,
+      "vias aéreas": 175
+    },
+    "validacao": {
+      "normal+outros": 125,
+      "vias aéreas": 32
+    },
+    "teste": {
+      "normal+outros": 706,
+      "vias aéreas": 49
+    }
+  },
+  "vizinhos": {
+    "treino": {
+      "normal+outros": {
+        "n": 781,
+        "sem_anterior": 0.026888604353393086,
+        "sem_posterior": 0.026888604353393086,
+        "sem_nenhum": 0.0012804097311139564,
+        "vizinho_outra_classe": 0.012804097311139564
+      },
+      "vias aéreas": {
+        "n": 175,
+        "sem_anterior": 0.017142857142857144,
+        "sem_posterior": 0.017142857142857144,
+        "sem_nenhum": 0.005714285714285714,
+        "vizinho_outra_classe": 0.05714285714285714
+      }
+    },
+    "validacao": {
+      "normal+outros": {
+        "n": 125,
+        "sem_anterior": 0.04,
+        "sem_posterior": 0.04,
+        "sem_nenhum": 0.0,
+        "vizinho_outra_classe": 0.016
+      },
+      "vias aéreas": {
+        "n": 32,
+        "sem_anterior": 0.0,
+        "sem_posterior": 0.0,
+        "sem_nenhum": 0.0,
+        "vizinho_outra_classe": 0.0625
+      }
+    },
+    "teste": {
+      "normal+outros": {
+        "n": 706,
+        "sem_anterior": 0.025495750708215296,
+        "sem_posterior": 0.025495750708215296,
+        "sem_nenhum": 0.0,
+        "vizinho_outra_classe": 0.0169971671388102
+      },
+      "vias aéreas": {
+        "n": 49,
+        "sem_anterior": 0.0,
+        "sem_posterior": 0.0,
+        "sem_nenhum": 0.0,
+        "vizinho_outra_classe": 0.24489795918367346
+      }
+    }
+  }
+}

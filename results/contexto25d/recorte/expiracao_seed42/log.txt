@@ -1,0 +1,69 @@
+fase expiracao · seed 42 · device cpu · threads 3
+  treino       956 slices {'normal+outros': 781, 'vias aéreas': 175}
+      normal+outros   sem vizinho: anterior 2.7% · posterior 2.7% · nenhum 0.1% · vizinho de outra classe 1.3%
+      vias aéreas     sem vizinho: anterior 1.7% · posterior 1.7% · nenhum 0.6% · vizinho de outra classe 5.7%
+  validacao    157 slices {'normal+outros': 125, 'vias aéreas': 32}
+      normal+outros   sem vizinho: anterior 4.0% · posterior 4.0% · nenhum 0.0% · vizinho de outra classe 1.6%
+      vias aéreas     sem vizinho: anterior 0.0% · posterior 0.0% · nenhum 0.0% · vizinho de outra classe 6.2%
+  teste        755 slices {'normal+outros': 706, 'vias aéreas': 49}
+      normal+outros   sem vizinho: anterior 2.5% · posterior 2.5% · nenhum 0.0% · vizinho de outra classe 1.7%
+      vias aéreas     sem vizinho: anterior 0.0% · posterior 0.0% · nenhum 0.0% · vizinho de outra classe 24.5%
+época   1 [cabeça] loss 0.4748/0.4447 · acc treino 0.804 · val acc 0.796 F1 0.472 AUC 0.742 · 144s *
+época   2 [cabeça] loss 0.3849/0.4764 · acc treino 0.828 · val acc 0.841 F1 0.739 AUC 0.760 · 28s *
+época   3 [cabeça] loss 0.3700/0.4656 · acc treino 0.839 · val acc 0.790 F1 0.494 AUC 0.766 · 27s *
+época   4 [fine-tuning] loss 0.3825/0.8398 · acc treino 0.857 · val acc 0.796 F1 0.443 AUC 0.732 · 67s
+época   5 [fine-tuning] loss 0.1632/0.7499 · acc treino 0.935 · val acc 0.803 F1 0.625 AUC 0.611 · 83s
+época   6 [fine-tuning] loss 0.0921/0.9154 · acc treino 0.969 · val acc 0.809 F1 0.570 AUC 0.702 · 85s
+época   7 [fine-tuning] loss 0.0716/1.0829 · acc treino 0.973 · val acc 0.796 F1 0.521 AUC 0.588 · 52s
+época   8 [fine-tuning] loss 0.0489/1.2380 · acc treino 0.981 · val acc 0.790 F1 0.441 AUC 0.636 · 81s
+época   9 [fine-tuning] loss 0.0370/0.9357 · acc treino 0.990 · val acc 0.834 F1 0.643 AUC 0.807 · 68s *
+época  10 [fine-tuning] loss 0.0200/1.0288 · acc treino 0.994 · val acc 0.803 F1 0.546 AUC 0.747 · 110s
+época  11 [fine-tuning] loss 0.0151/0.9210 · acc treino 0.999 · val acc 0.854 F1 0.690 AUC 0.806 · 91s
+época  12 [fine-tuning] loss 0.0128/1.2398 · acc treino 0.996 · val acc 0.815 F1 0.534 AUC 0.820 · 85s *
+época  13 [fine-tuning] loss 0.0227/0.9396 · acc treino 0.993 · val acc 0.847 F1 0.656 AUC 0.858 · 88s *
+época  14 [fine-tuning] loss 0.0549/0.9567 · acc treino 0.982 · val acc 0.847 F1 0.683 AUC 0.771 · 85s
+época  15 [fine-tuning] loss 0.0325/1.0495 · acc treino 0.986 · val acc 0.847 F1 0.670 AUC 0.779 · 88s
+época  16 [fine-tuning] loss 0.0268/1.3043 · acc treino 0.992 · val acc 0.841 F1 0.634 AUC 0.739 · 86s
+época  17 [fine-tuning] loss 0.0156/1.2230 · acc treino 0.995 · val acc 0.834 F1 0.680 AUC 0.741 · 88s
+época  18 [fine-tuning] loss 0.0098/1.3412 · acc treino 0.998 · val acc 0.834 F1 0.611 AUC 0.807 · 86s
+época  19 [fine-tuning] loss 0.0109/1.6608 · acc treino 0.996 · val acc 0.822 F1 0.581 AUC 0.661 · 90s
+early stopping: 6 épocas sem melhora na AUC da validação
+melhor época: 13 (AUC macro validação 0.858)
+tempo de treino: 25.6 min
+
+VALIDAÇÃO: acurácia 0.847 · F1 macro 0.656 · AUC macro 0.858
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros      125   1.000   0.250   0.839   0.912   0.858
+  vias aéreas         32   0.250   1.000   1.000   0.400   0.858
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros       125      0
+    vias aéreas          24      8
+
+TESTE (17 pacientes, slices): acurácia 0.875 · F1 macro 0.644 · AUC macro 0.857
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros      706   0.899   0.531   0.965   0.931   0.857
+  vias aéreas         49   0.531   0.899   0.268   0.356   0.857
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros       635     71
+    vias aéreas          23     26
+
+TESTE POR PACIENTE (% de slices corretos)
+  2171020   81.8%  (n= 44)  real->predito  vias aéreas: 6->12
+  2171023   95.0%  (n= 40)  real->predito  vias aéreas: 0->2
+  2171029   86.1%  (n= 36)  real->predito  vias aéreas: 0->5
+  2173219   90.0%  (n= 50)  real->predito  vias aéreas: 0->5
+  2173228  100.0%  (n= 71)  real->predito  vias aéreas: 0->0
+  2173240   95.2%  (n= 42)  real->predito  vias aéreas: 0->2
+  2180686   97.8%  (n= 46)  real->predito  vias aéreas: 0->1
+  2180692   88.6%  (n= 44)  real->predito  vias aéreas: 0->5
+  2180738   93.8%  (n= 48)  real->predito  vias aéreas: 0->3
+  2182977   68.8%  (n= 48)  real->predito  vias aéreas: 11->8
+  2182995   83.3%  (n= 48)  real->predito  vias aéreas: 0->8
+  2183008  100.0%  (n= 52)  real->predito  vias aéreas: 0->0
+  2183017   95.0%  (n= 40)  real->predito  vias aéreas: 0->2
+  2187605   54.0%  (n= 50)  real->predito  vias aéreas: 16->19
+  2189808   97.9%  (n= 48)  real->predito  vias aéreas: 0->1
+  2207187   70.8%  (n= 48)  real->predito  vias aéreas: 16->24
+  faixa: 54.0% a 100.0% · mediana 93.8%
+
+resultados em results\contexto25d\recorte\expiracao_seed42

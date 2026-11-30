@@ -1,6 +1,7 @@
 """Recorte e máscara do pulmão (experimento contra o atalho anatômico, 28/11/2026).
 
     python -m scripts.preparar_pulmao
+    python -m scripts.preparar_pulmao --caixas   # só a caixa do recorte de cada slice (2,5D)
 
 Para cada slice do índice (treino, validação e teste), a 512 px:
   corpo   = maior componente com intensidade > 60, com buracos preenchidos
@@ -15,8 +16,12 @@ Variantes salvas em data/preproc/<variante>/<uid>.png (fora do git):
            o mediastino e a parede). Sem pulmão: imagem preta.
 Também salva results/pulmao/amostras_mascara.png (controle visual) e
 results/pulmao/area_pulmao.csv.
+--caixas: não regrava imagens; salva results/pulmao/caixas_recorte.csv (uid, y0, y1,
+x0, x1 a 512 px), usado pelo 2,5D + recorte para cortar os 3 canais com a caixa do
+slice central (src/dados.py: SliceDataset).
 """
 
+import argparse
 import csv
 from multiprocessing import Pool
 
@@ -77,17 +82,29 @@ def caixa(m, margem=12):
     return y0, y1, x0, x1
 
 
-def processar(args):
-    caminho, uid = args
-    a = np.asarray(Image.open(config.ROOT / caminho).convert("L").resize((TAM, TAM)), dtype=np.uint8)
+def caixa_recorte(a):
+    """(corpo, pulmão, tem pulmão, fração, caixa) de uma imagem 512x512."""
     corpo, pulmao = mascaras(a)
     frac = float(pulmao.mean())
     tem = frac >= MIN_FRAC_PULMAO
     ref = pulmao if tem else corpo
-    if ref.any():
-        y0, y1, x0, x1 = caixa(ref)
-    else:
-        y0, y1, x0, x1 = 0, TAM, 0, TAM
+    cx = caixa(ref) if ref.any() else (0, TAM, 0, TAM)
+    return corpo, pulmao, tem, frac, cx
+
+
+def abrir_512(caminho):
+    return np.asarray(Image.open(config.ROOT / caminho).convert("L").resize((TAM, TAM)), dtype=np.uint8)
+
+
+def so_caixa(args):
+    caminho, uid = args
+    return (uid, *(int(v) for v in caixa_recorte(abrir_512(caminho))[4]))
+
+
+def processar(args):
+    caminho, uid = args
+    a = abrir_512(caminho)
+    corpo, pulmao, tem, frac, (y0, y1, x0, x1) = caixa_recorte(a)
     rec = a[y0:y1, x0:x1]
     msk = (a * pulmao)[y0:y1, x0:x1] if tem else np.zeros((64, 64), np.uint8)
     Image.fromarray(rec).save(DESTINO / "recorte" / f"{uid}.png")
@@ -96,6 +113,18 @@ def processar(args):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--caixas", action="store_true", help="só salva results/pulmao/caixas_recorte.csv")
+    if ap.parse_args().caixas:
+        registros = carregar_indice()
+        with Pool(6) as pool:
+            res = pool.map(so_caixa, [(r.caminho, r.uid) for r in registros], chunksize=32)
+        with open(config.RESULTS_DIR / "pulmao" / "caixas_recorte.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["uid", "y0", "y1", "x0", "x1"])
+            w.writerows(res)
+        print(f"{len(res)} caixas em results/pulmao/caixas_recorte.csv")
+        return
     for v in ("recorte", "mascara"):
         (DESTINO / v).mkdir(parents=True, exist_ok=True)
     saida = config.RESULTS_DIR / "pulmao"

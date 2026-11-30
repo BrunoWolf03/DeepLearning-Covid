@@ -1,0 +1,66 @@
+fase expiracao · seed 2 · device cpu · threads 3
+  treino       934 slices {'normal+outros': 759, 'vias aéreas': 175}
+  validacao     99 slices {'normal+outros': 85, 'vias aéreas': 14}
+  teste        755 slices {'normal+outros': 706, 'vias aéreas': 49}
+  teste_interno    80 slices {'normal+outros': 62, 'vias aéreas': 18}
+época   1 [cabeça] loss 0.4572/0.3307 · acc treino 0.818 · val acc 0.899 F1 0.694 AUC 0.836 · 230s *
+época   2 [cabeça] loss 0.3614/0.2801 · acc treino 0.840 · val acc 0.869 F1 0.531 AUC 0.886 · 36s *
+época   3 [cabeça] loss 0.3236/0.2494 · acc treino 0.865 · val acc 0.919 F1 0.778 AUC 0.902 · 31s *
+época   4 [fine-tuning] loss 0.2717/0.1772 · acc treino 0.896 · val acc 0.899 F1 0.722 AUC 0.967 · 96s *
+época   5 [fine-tuning] loss 0.1241/0.0993 · acc treino 0.953 · val acc 0.939 F1 0.858 AUC 0.996 · 155s *
+época   6 [fine-tuning] loss 0.0764/0.0437 · acc treino 0.970 · val acc 0.970 F1 0.939 AUC 0.998 · 111s *
+época   7 [fine-tuning] loss 0.0477/0.0151 · acc treino 0.988 · val acc 1.000 F1 1.000 AUC 1.000 · 96s *
+época   8 [fine-tuning] loss 0.0399/0.0328 · acc treino 0.986 · val acc 0.980 F1 0.956 AUC 0.998 · 108s
+época   9 [fine-tuning] loss 0.0326/0.0413 · acc treino 0.989 · val acc 0.980 F1 0.961 AUC 1.000 · 104s
+época  10 [fine-tuning] loss 0.0327/0.0285 · acc treino 0.989 · val acc 0.980 F1 0.961 AUC 0.998 · 141s
+época  11 [fine-tuning] loss 0.0286/0.0257 · acc treino 0.991 · val acc 0.990 F1 0.980 AUC 0.999 · 150s
+época  12 [fine-tuning] loss 0.0186/0.0174 · acc treino 0.997 · val acc 1.000 F1 1.000 AUC 1.000 · 148s
+época  13 [fine-tuning] loss 0.0206/0.0059 · acc treino 0.993 · val acc 1.000 F1 1.000 AUC 1.000 · 139s
+early stopping: 6 épocas sem melhora na AUC da validação
+melhor época: 7 (AUC macro validação 1.000)
+tempo de treino: 25.8 min
+
+VALIDAÇÃO: acurácia 1.000 · F1 macro 1.000 · AUC macro 1.000
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros       85   1.000   1.000   1.000   1.000   1.000
+  vias aéreas         14   1.000   1.000   1.000   1.000   1.000
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros        85      0
+    vias aéreas           0     14
+
+TESTE_INTERNO (do pool data/train, split results/vazamento/split_aleatorio_expiracao.csv): acurácia 0.988 · F1 macro 0.982 · AUC macro 0.994
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros       62   1.000   0.944   0.984   0.992   0.994
+  vias aéreas         18   0.944   1.000   1.000   0.971   0.994
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros        62      0
+    vias aéreas           1     17
+
+TESTE (17 pacientes, slices): acurácia 0.917 · F1 macro 0.589 · AUC macro 0.760
+  classe               n    sens   espec    prec      f1     auc
+  normal+outros      706   0.967   0.184   0.945   0.956   0.760
+  vias aéreas         49   0.184   0.967   0.281   0.222   0.760
+  matriz de confusão (linha = real, coluna = predito):
+    normal+outros       683     23
+    vias aéreas          40      9
+
+TESTE POR PACIENTE (% de slices corretos)
+  2171020   81.8%  (n= 44)  real->predito  vias aéreas: 6->10
+  2171023  100.0%  (n= 40)  real->predito  vias aéreas: 0->0
+  2171029  100.0%  (n= 36)  real->predito  vias aéreas: 0->0
+  2173219   98.0%  (n= 50)  real->predito  vias aéreas: 0->1
+  2173228  100.0%  (n= 71)  real->predito  vias aéreas: 0->0
+  2173240  100.0%  (n= 42)  real->predito  vias aéreas: 0->0
+  2180686  100.0%  (n= 46)  real->predito  vias aéreas: 0->0
+  2180692   95.5%  (n= 44)  real->predito  vias aéreas: 0->2
+  2180738   93.8%  (n= 48)  real->predito  vias aéreas: 0->3
+  2182977   70.8%  (n= 48)  real->predito  vias aéreas: 11->11
+  2182995  100.0%  (n= 48)  real->predito  vias aéreas: 0->0
+  2183008  100.0%  (n= 52)  real->predito  vias aéreas: 0->0
+  2183017   97.5%  (n= 40)  real->predito  vias aéreas: 0->1
+  2187605   68.0%  (n= 50)  real->predito  vias aéreas: 16->0
+  2189808   93.8%  (n= 48)  real->predito  vias aéreas: 0->3
+  2207187   68.8%  (n= 48)  real->predito  vias aéreas: 16->1
+  faixa: 68.0% a 100.0% · mediana 98.0%
+
+resultados em results\vazamento\aleatorio\expiracao_seed2

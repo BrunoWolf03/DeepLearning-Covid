@@ -1,0 +1,84 @@
+COMPARAÇÃO · split ALEATÓRIO por slice x AGRUPADO por bloco de exame · receita da linha de base
+teste interno = 10% do pool data/train (mesmo split do treino) · data/test = 17 pacientes (exames completos)
+seeds = média ± dp das 3 seeds · ens = ensemble (média das probabilidades) [IC 95% bootstrap de pacientes em data/test, de blocos no teste interno]
+% corretos por unidade = por paciente (data/test) ou por bloco de exame com >= 5 slices (teste interno). Trabalho anterior: 75,6%-100% por paciente.
+
+=== parenquima
+  aleatorio (3 seeds) · AUC macro validação 0.999 ± 0.000
+    métrica                   teste interno: seeds     ens      data/test: seeds     ens  queda (ens)
+    acuracia                         0.986 ± 0.006   0.989         0.693 ± 0.043   0.709       +0.280
+    f1_macro                         0.986 ± 0.005   0.989         0.531 ± 0.024   0.546       +0.443
+    auc_normal+outros                0.999 ± 0.001   1.000         0.802 ± 0.010   0.816       +0.184
+    auc_fibrose                      1.000 ± 0.000   1.000         0.799 ± 0.045   0.812       +0.187
+    auc_reabsorção                   1.000 ± 0.000   1.000         0.726 ± 0.031   0.746       +0.254
+    auprc_reabsorção                 0.999 ± 0.000   1.000         0.234 ± 0.025   0.247       +0.753
+    pct_min                          0.882 ± 0.031   0.900         0.387 ± 0.045   0.403       +0.497
+    pct_mediana                      1.000 ± 0.000   1.000         0.713 ± 0.088   0.749       +0.251
+    pct_max                          1.000 ± 0.000   1.000         0.991 ± 0.016   1.000       +0.000
+    ens auc_macro           teste_interno 1.000 [0.999-1.000] · teste 0.791 [0.664-0.878]
+    ens f1_macro            teste_interno 0.989 [0.975-1.000] · teste 0.546 [0.412-0.649]
+
+  agrupado (3 seeds) · AUC macro validação 0.672 ± 0.038
+    métrica                   teste interno: seeds     ens      data/test: seeds     ens  queda (ens)
+    acuracia                         0.449 ± 0.057   0.413         0.636 ± 0.097   0.715       -0.303
+    f1_macro                         0.370 ± 0.146   0.236         0.453 ± 0.020   0.479       -0.243
+    auc_normal+outros                0.712 ± 0.026   0.731         0.806 ± 0.027   0.819       -0.088
+    auc_fibrose                      0.693 ± 0.094   0.662         0.801 ± 0.023   0.809       -0.147
+    auc_reabsorção                   0.559 ± 0.029   0.561         0.755 ± 0.017   0.769       -0.208
+    auprc_reabsorção                 0.284 ± 0.025   0.280         0.212 ± 0.033   0.235       +0.045
+    pct_min                          0.358 ± 0.172   0.182         0.362 ± 0.089   0.389       -0.207
+    pct_mediana                      0.515 ± 0.066   0.578         0.629 ± 0.118   0.684       -0.106
+    pct_max                          0.671 ± 0.274   0.974         1.000 ± 0.000   1.000       -0.026
+    ens auc_macro           teste_interno 0.651 [0.651-0.673] · teste 0.799 [0.723-0.867]
+    ens f1_macro            teste_interno 0.236 [0.135-0.236] · teste 0.479 [0.367-0.594]
+
+=== expiracao
+  aleatorio (3 seeds) · AUC macro validação 1.000 ± 0.000
+    métrica                   teste interno: seeds     ens      data/test: seeds     ens  queda (ens)
+    acuracia                         0.971 ± 0.014   0.975         0.909 ± 0.007   0.914       +0.061
+    f1_macro                         0.957 ± 0.021   0.964         0.606 ± 0.020   0.612       +0.352
+    auc_normal+outros                0.994 ± 0.002   0.995         0.782 ± 0.026   0.796       +0.198
+    auc_vias aéreas                  0.994 ± 0.002   0.995         0.782 ± 0.026   0.796       +0.198
+    auprc_vias aéreas                0.984 ± 0.005   0.986         0.200 ± 0.016   0.206       +0.780
+    pct_min                          0.889 ± 0.000   0.889         0.664 ± 0.017   0.680       +0.209
+    pct_mediana                      1.000 ± 0.000   1.000         0.986 ± 0.012   1.000       +0.000
+    pct_max                          1.000 ± 0.000   1.000         1.000 ± 0.000   1.000       +0.000
+    ens auc_macro           teste_interno 0.995 [0.985-1.000] · teste 0.796 [0.621-0.968]
+    ens f1_macro            teste_interno 0.964 [0.932-1.000] · teste 0.612 [0.493-0.672]
+
+  agrupado (3 seeds) · AUC macro validação 0.763 ± 0.127
+    métrica                   teste interno: seeds     ens      data/test: seeds     ens  queda (ens)
+    acuracia                         0.808 ± 0.038   0.775         0.915 ± 0.018   0.926       -0.151
+    f1_macro                         0.562 ± 0.136   0.437         0.526 ± 0.049   0.481       -0.044
+    auc_normal+outros                0.997 ± 0.002   0.996         0.835 ± 0.018   0.847       +0.149
+    auc_vias aéreas                  0.997 ± 0.002   0.996         0.835 ± 0.018   0.847       +0.149
+    auprc_vias aéreas                0.992 ± 0.005   0.990         0.185 ± 0.030   0.187       +0.803
+    pct_min                          0.148 ± 0.170   0.000         0.672 ± 0.009   0.667       -0.667
+    pct_mediana                      0.574 ± 0.085   0.500         0.988 ± 0.020   1.000       -0.500
+    pct_max                          1.000 ± 0.000   1.000         1.000 ± 0.000   1.000       +0.000
+    ens auc_macro           teste_interno 0.996 [0.996-0.996] · teste 0.847 [0.778-0.916]
+    ens f1_macro            teste_interno 0.437 [0.437-0.437] · teste 0.481 [0.464-0.493]
+
+=== vizinhança (de vizinhanca.txt)
+  parenquima · aleatorio · teste interno 264 slices
+    sem treino no grupo: 0 (0%)
+    dz_ordem (com treino no grupo): 1 -> 95% · 2 -> 5% · 3 -> 0% · >=4 -> 0% · mediana dz_contador 1
+    sim_feat p10/p50/p90  teste interno 0.967 / 0.988 / 0.994   | data/test 0.917 / 0.939 / 0.953
+    corr_pix p10/p50/p90  teste interno 0.983 / 0.998 / 0.999   | data/test 0.793 / 0.871 / 0.924
+  
+  parenquima · agrupado · teste interno 264 slices
+    sem treino no grupo: 264 (100%)
+    sim_feat p10/p50/p90  teste interno 0.925 / 0.945 / 0.958   | data/test 0.916 / 0.938 / 0.952
+    corr_pix p10/p50/p90  teste interno 0.752 / 0.878 / 0.915   | data/test 0.791 / 0.868 / 0.919
+  
+  expiracao · aleatorio · teste interno 80 slices
+    sem treino no grupo: 0 (0%)
+    dz_ordem (com treino no grupo): 1 -> 99% · 2 -> 1% · 3 -> 0% · >=4 -> 0% · mediana dz_contador 1
+    sim_feat p10/p50/p90  teste interno 0.952 / 0.983 / 0.990   | data/test 0.900 / 0.927 / 0.944
+    corr_pix p10/p50/p90  teste interno 0.970 / 0.997 / 0.998   | data/test 0.738 / 0.874 / 0.924
+  
+  expiracao · agrupado · teste interno 80 slices
+    sem treino no grupo: 80 (100%)
+    sim_feat p10/p50/p90  teste interno 0.846 / 0.920 / 0.939   | data/test 0.898 / 0.927 / 0.944
+    corr_pix p10/p50/p90  teste interno 0.682 / 0.810 / 0.891   | data/test 0.736 / 0.874 / 0.922
+  

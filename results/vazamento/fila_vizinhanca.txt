@@ -1,0 +1,32 @@
+features parenquima: 7307 slices
+features expiracao: 1868 slices
+DIAGNÓSTICO DE VIZINHANÇA · teste interno x treino do mesmo split
+dz_ordem / dz_contador: distância em z até o slice de TREINO mais próximo do mesmo grupo e fase
+  (ordem_z = posição entre os slices rotulados do grupo; contador = posição no tomógrafo).
+  'sem treino no grupo' = o bloco inteiro está fora do treino (esperado no split agrupado).
+sim_feat: cosseno com o slice de treino mais parecido (GAP da MobileNetV2 ImageNet, congelada)
+corr_pix: correlação de Pearson dos pixels (64x64) com o slice de treino mais parecido
+Referência: os slices de data/test (17 pacientes) contra o mesmo treino.
+
+parenquima · aleatorio · teste interno 264 slices
+  sem treino no grupo: 0 (0%)
+  dz_ordem (com treino no grupo): 1 -> 95% · 2 -> 5% · 3 -> 0% · >=4 -> 0% · mediana dz_contador 1
+  sim_feat p10/p50/p90  teste interno 0.967 / 0.988 / 0.994   | data/test 0.917 / 0.939 / 0.953
+  corr_pix p10/p50/p90  teste interno 0.983 / 0.998 / 0.999   | data/test 0.793 / 0.871 / 0.924
+
+parenquima · agrupado · teste interno 264 slices
+  sem treino no grupo: 264 (100%)
+  sim_feat p10/p50/p90  teste interno 0.925 / 0.945 / 0.958   | data/test 0.916 / 0.938 / 0.952
+  corr_pix p10/p50/p90  teste interno 0.752 / 0.878 / 0.915   | data/test 0.791 / 0.868 / 0.919
+
+expiracao · aleatorio · teste interno 80 slices
+  sem treino no grupo: 0 (0%)
+  dz_ordem (com treino no grupo): 1 -> 99% · 2 -> 1% · 3 -> 0% · >=4 -> 0% · mediana dz_contador 1
+  sim_feat p10/p50/p90  teste interno 0.952 / 0.983 / 0.990   | data/test 0.900 / 0.927 / 0.944
+  corr_pix p10/p50/p90  teste interno 0.970 / 0.997 / 0.998   | data/test 0.738 / 0.874 / 0.924
+
+expiracao · agrupado · teste interno 80 slices
+  sem treino no grupo: 80 (100%)
+  sim_feat p10/p50/p90  teste interno 0.846 / 0.920 / 0.939   | data/test 0.898 / 0.927 / 0.944
+  corr_pix p10/p50/p90  teste interno 0.682 / 0.810 / 0.891   | data/test 0.736 / 0.874 / 0.922
+

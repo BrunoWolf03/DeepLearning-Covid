@@ -231,10 +231,15 @@ def filtrar(registros, fase=None, conjunto=None, paciente=None):
 
 # ------------------------------------------------------------------ transforms
 
-def transform_treino(img_size: int = config.IMG_SIZE):
-    """Augmentation online, como em Cobo Chantong (2023): crop, rotação e translação."""
+def transform_treino(img_size: int = config.IMG_SIZE, tres_canais: bool = False):
+    """Augmentation online, como em Cobo Chantong (2023): crop, rotação e translação.
+
+    tres_canais=True: a imagem já chega com 3 canais (2,5D: [z-k, z, z+k] num PIL RGB),
+    então não passa pelo Grayscale. As transformações geométricas atuam no PIL RGB
+    inteiro, ou seja, os 3 canais recebem o MESMO crop, rotação e translação.
+    """
     return transforms.Compose([
-        transforms.Grayscale(num_output_channels=3),
+        *([] if tres_canais else [transforms.Grayscale(num_output_channels=3)]),
         transforms.RandomResizedCrop(img_size, scale=(0.8, 1.0), ratio=(0.95, 1.05)),
         transforms.RandomAffine(degrees=10, translate=(0.05, 0.05)),
         transforms.ToTensor(),
@@ -242,13 +247,72 @@ def transform_treino(img_size: int = config.IMG_SIZE):
     ])
 
 
-def transform_avaliacao(img_size: int = config.IMG_SIZE):
+def transform_avaliacao(img_size: int = config.IMG_SIZE, tres_canais: bool = False):
     return transforms.Compose([
-        transforms.Grayscale(num_output_channels=3),
+        *([] if tres_canais else [transforms.Grayscale(num_output_channels=3)]),
         transforms.Resize((img_size, img_size)),
         transforms.ToTensor(),
         transforms.Normalize(config.MEDIA_IMAGENET, config.DP_IMAGENET),
     ])
+
+
+# ------------------------------------------------------------------ 2,5D (cortes vizinhos)
+
+TAM_RECORTE = 512  # o recorte do pulmão (scripts/preparar_pulmao.py) é feito na imagem a 512 px
+
+
+def z_vizinhanca(r: Slice) -> int:
+    """Posição no eixo z usada para achar vizinhos.
+
+    Siemens: o contador (contínuo dentro da série). Philips: o "contador" do índice
+    embute o timestamp de cada slice (saltos de ~1e5), então vale só o número final
+    do UID (o número da imagem, contínuo como o contador da Siemens).
+    """
+    return r.contador % 100_000 if r.fabricante == "philips" else r.contador
+
+
+def mapa_vizinhos(registros, k: int, dist_max: int = 3):
+    """Para cada registro, (índice do vizinho anterior, índice do posterior), ou None.
+
+    Vizinho = slice EXISTENTE da mesma (origem, grupo, fase): mesmo paciente no teste,
+    mesmo bloco de exame no treino. O alvo é z-k (anterior) e z+k (posterior). Vale o
+    slice na direção certa mais perto do alvo, desde que a distância ao slice central
+    seja <= k + dist_max - 1 (k=1, dist_max=3: |dz| <= 3). Sem candidato -> None (o
+    Dataset replica o slice central nesse canal). O vizinho pode ter outra classe:
+    é só contexto, o rótulo é sempre o do slice central.
+    Retorna também |dz| de cada lado (0 se não há vizinho).
+    """
+    por_serie = defaultdict(list)
+    for i, r in enumerate(registros):
+        por_serie[(r.origem, r.grupo, r.fase)].append(i)
+    vizinhos = [(None, None)] * len(registros)
+    distancias = [(0, 0)] * len(registros)
+    limite = k + dist_max - 1
+    for idx in por_serie.values():
+        idx = sorted(idx, key=lambda i: z_vizinhanca(registros[i]))
+        zs = np.array([z_vizinhanca(registros[i]) for i in idx])
+        for pos, i in enumerate(idx):
+            par, dist = [], []
+            for sinal in (-1, 1):
+                dz = (zs - zs[pos]) * sinal
+                cand = np.flatnonzero((dz >= 1) & (dz <= limite))
+                if len(cand):
+                    melhor = cand[np.lexsort((dz[cand], np.abs(dz[cand] - k)))[0]]
+                    par.append(idx[melhor])
+                    dist.append(int(dz[melhor]))
+                else:
+                    par.append(None)
+                    dist.append(0)
+            vizinhos[i], distancias[i] = tuple(par), tuple(dist)
+    return vizinhos, distancias
+
+
+def carregar_caixas(caminho: Path):
+    """{uid: (y0, y1, x0, x1)} da caixa do recorte do pulmão (preparar_pulmao --caixas)."""
+    if not caminho.exists():
+        raise FileNotFoundError(f"{caminho} não existe. Rode: python -m scripts.preparar_pulmao --caixas")
+    with open(caminho, newline="", encoding="utf-8") as f:
+        return {l["uid"]: tuple(int(l[c]) for c in ("y0", "y1", "x0", "x1")) for l in csv.DictReader(f)}
 
 
 def desnormalizar(tensor: torch.Tensor):
@@ -261,21 +325,52 @@ def desnormalizar(tensor: torch.Tensor):
 # ------------------------------------------------------------------ Dataset
 
 class SliceDataset(Dataset):
-    """Slices de uma fase. Retorna (imagem, rótulo); rótulo = índice em CLASSES_POR_FASE."""
+    """Slices de uma fase. Retorna (imagem, rótulo); rótulo = índice em CLASSES_POR_FASE.
 
-    def __init__(self, registros, fase: str, transform=None):
+    contexto=0 (padrão): imagem em escala de cinza (o transform replica nos 3 canais).
+    contexto=k > 0 (2,5D): PIL RGB com os canais [z-k, z, z+k] (mapa_vizinhos, só
+      dentro destes registros, então nunca mistura treino, validação e teste); sem
+      vizinho, o canal recebe o slice central. Use transforms com tres_canais=True.
+    caixas: {uid: (y0, y1, x0, x1)} do recorte do pulmão. Se dada, cada imagem (central
+      e vizinhos) é redimensionada para 512 e recortada com a caixa do slice CENTRAL,
+      para os 3 canais ficarem alinhados (com contexto=0 é igual a data/preproc/recorte).
+    """
+
+    def __init__(self, registros, fase: str, transform=None, contexto: int = 0, dist_max: int = 3,
+                 caixas=None):
         self.registros = [r for r in registros if r.fase == fase]
         self.classes = config.CLASSES_POR_FASE[fase]
         self.classe_para_idx = {c: i for i, c in enumerate(self.classes)}
         self.transform = transform
+        self.contexto = contexto
+        self.caixas = caixas
+        if contexto:
+            self.vizinhos, self.dist_vizinhos = mapa_vizinhos(self.registros, contexto, dist_max)
 
     def __len__(self):
         return len(self.registros)
 
-    def __getitem__(self, i):
-        r = self.registros[i]
+    def _abrir(self, r, caixa=None):
         with Image.open(r.path) as im:
             imagem = im.convert("L")
+        if caixa is not None:
+            y0, y1, x0, x1 = caixa
+            imagem = imagem.resize((TAM_RECORTE, TAM_RECORTE)).crop((x0, y0, x1, y1))
+        return imagem
+
+    def __getitem__(self, i):
+        r = self.registros[i]
+        caixa = self.caixas[r.uid] if self.caixas is not None else None
+        imagem = self._abrir(r, caixa)
+        if self.contexto:
+            canais = []
+            for j in (self.vizinhos[i][0], None, self.vizinhos[i][1]):
+                if j is None:
+                    canais.append(imagem)
+                    continue
+                viz = self._abrir(self.registros[j], caixa)
+                canais.append(viz if viz.size == imagem.size else viz.resize(imagem.size))
+            imagem = Image.merge("RGB", canais)
         if self.transform:
             imagem = self.transform(imagem)
         return imagem, self.classe_para_idx[r.classe]
@@ -289,19 +384,29 @@ class SliceDataset(Dataset):
 
 def criar_loaders(fase: str, registros=None, batch_size: int = config.BATCH_SIZE,
                   num_workers: int = config.NUM_WORKERS, seed: int = config.SEED,
-                  sampler_balanceado: bool = False):
+                  sampler_balanceado: bool = False, contexto: int = 0, dist_max: int = 3,
+                  caixas=None, conjuntos_extra=()):
     """DataLoaders de treino, validação e teste de uma fase.
 
     sampler_balanceado: o treino é sorteado com reposição (WeightedRandomSampler),
     com peso 1/frequência da classe, então cada batch tem as classes ~iguais.
     A época continua com o mesmo nº de amostras do treino.
+    contexto, dist_max, caixas: entrada 2,5D e recorte alinhado (ver SliceDataset).
+    conjuntos_extra: outros valores de `conjunto` avaliados como a validação
+    (ex.: "teste_interno" do experimento de vazamento).
     """
     registros = registros if registros is not None else carregar_indice()
+    tres = contexto > 0
+    extra = dict(contexto=contexto, dist_max=dist_max, caixas=caixas)
     datasets = {
-        "treino": SliceDataset(filtrar(registros, conjunto="treino"), fase, transform_treino()),
-        "validacao": SliceDataset(filtrar(registros, conjunto="validacao"), fase, transform_avaliacao()),
-        "teste": SliceDataset(filtrar(registros, conjunto="teste"), fase, transform_avaliacao()),
+        "treino": SliceDataset(filtrar(registros, conjunto="treino"), fase, transform_treino(tres_canais=tres), **extra),
+        "validacao": SliceDataset(filtrar(registros, conjunto="validacao"), fase,
+                                  transform_avaliacao(tres_canais=tres), **extra),
+        "teste": SliceDataset(filtrar(registros, conjunto="teste"), fase, transform_avaliacao(tres_canais=tres), **extra),
     }
+    for nome in conjuntos_extra:
+        datasets[nome] = SliceDataset(filtrar(registros, conjunto=nome), fase, transform_avaliacao(tres_canais=tres),
+                                      **extra)
     gerador = torch.Generator().manual_seed(seed)
     sampler = None
     if sampler_balanceado:

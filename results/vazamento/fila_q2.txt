@@ -1,0 +1,14 @@
+29/11 15:44:08 === início ===
+29/11 15:44:08 rodando: scripts.treinar_linha_base --fase parenquima --seed 42 --nome vazamento/aleatorio --split results/vazamento/split_aleatorio_parenquima.csv
+29/11 15:53:26   -> código 3221225477 · 9.3 min
+29/11 15:53:26 rodando: scripts.treinar_linha_base --fase parenquima --seed 1 --nome vazamento/aleatorio --split results/vazamento/split_aleatorio_parenquima.csv
+29/11 16:00:40   -> código 3221225477 · 7.2 min
+29/11 16:00:40 rodando: scripts.treinar_linha_base --fase parenquima --seed 2 --nome vazamento/aleatorio --split results/vazamento/split_aleatorio_parenquima.csv
+29/11 16:02:42 === início ===
+29/11 16:02:42 rodando: scripts.treinar_linha_base --fase parenquima --seed 42 --nome vazamento/aleatorio --split results/vazamento/split_aleatorio_parenquima.csv
+29/11 17:30:22   -> código 0 · 87.7 min
+29/11 17:30:23 rodando: scripts.treinar_linha_base --fase parenquima --seed 1 --nome vazamento/aleatorio --split results/vazamento/split_aleatorio_parenquima.csv
+29/11 18:53:11   -> código 0 · 82.8 min
+29/11 18:53:11 rodando: scripts.treinar_linha_base --fase parenquima --seed 2 --nome vazamento/aleatorio --split results/vazamento/split_aleatorio_parenquima.csv
+29/11 20:17:46   -> código 0 · 84.6 min
+29/11 20:17:46 === fila concluída ===
