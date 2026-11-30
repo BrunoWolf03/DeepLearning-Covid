@@ -1,0 +1,26 @@
+{
+  "parenquima": {
+    "final": "linha_base",
+    "metricas": {
+      "linha_base": {
+        "auc_fibrose": 0.8247283765992575,
+        "auprc_fibrose": 0.4258582017982413,
+        "auc_reabsorção": 0.7801718306384384,
+        "auprc_reabsorção": 0.28677358335125847,
+        "f1_macro": 0.5044874178317399
+      }
+    }
+  },
+  "expiracao": {
+    "final": "linha_base",
+    "metricas": {
+      "linha_base": {
+        "auc_vias aéreas": 0.8389316066369891,
+        "auprc_vias aéreas": 0.1988842449668297,
+        "f1_macro": 0.5140229885057471,
+        "f1_macro_lim": 0.5167859428637924,
+        "f1_rara_lim": 0.24925816023738873
+      }
+    }
+  }
+}

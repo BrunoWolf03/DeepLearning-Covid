@@ -1,10 +1,10 @@
 """Etapa 6b: MIL por atenção (Ilse et al., 2018) no nível de exame.
 
-    python -m scripts.mil_atencao --parenquima linha_base --expiracao linha_base [--seed-modelo 42]
+    python -m scripts.mil_atencao --parenquima linha_base --expiracao linha_base [--seed-modelo 42] [--saida etapa6/mil]
 
 1. Extrai as features (1280-d, global average pooling) de cada slice do TESTE com o
    backbone do classificador de slices (congelado), seed --seed-modelo.
-   Cache: results/etapa6/mil/features_<fase>_<nome>_seed<N>.npz
+   Cache: results/<--saida>/features_<fase>_<nome>_seed<N>.npz
 2. Bolsa = slices de um exame numa fase. Rótulos (multilabel):
      parênquima -> [fibrose, reabsorção];  expiração -> [vias aéreas]
    (exames sem a fase, como 2192067 sem expiração, ficam fora daquela fase)
@@ -13,7 +13,7 @@
 4. AUC por exame com IC por bootstrap e comparação com o top5 da agregação por regras (6a).
 5. Mapas de atenção (do modelo LOO que NÃO viu o exame) ao longo do eixo z.
 
-Saída: results/etapa6/mil/mil.txt, atencao_<fase>.png, mil_exames.csv
+Saída: results/<--saida>/mil.txt (padrão etapa6/mil), atencao_<fase>.png, mil_exames.csv
 """
 
 import argparse
@@ -34,7 +34,7 @@ from src.agregacao import carregar, ensemble, rotulos_exame
 from src.dados import SliceDataset, carregar_indice, filtrar, transform_avaliacao
 from src.modelos import criar_mobilenetv2
 
-SAIDA = config.RESULTS_DIR / "etapa6" / "mil"
+SAIDA = config.RESULTS_DIR / "etapa6" / "mil"  # redefinida por --saida em main()
 REPETICOES = 5
 
 
@@ -118,7 +118,10 @@ def main():
     p.add_argument("--parenquima", default="linha_base")
     p.add_argument("--expiracao", default="linha_base")
     p.add_argument("--seed-modelo", type=int, default=42)
+    p.add_argument("--saida", default="etapa6/mil", help="pasta em results/ (saídas e cache de features)")
     a = p.parse_args()
+    global SAIDA
+    SAIDA = config.RESULTS_DIR / a.saida
     SAIDA.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(2)
     rng = np.random.default_rng(0)
