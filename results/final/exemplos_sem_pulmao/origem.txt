@@ -1,0 +1,12 @@
+pescoco_1_treino_parenquima.png	data/train/parenquima/normal+outros/1.3.12.2.1107.5.1.4.97117.30000020072212023614100002781.png
+pescoco_2_treino_expiracao.png	data/train/expiracao/normal+outros/1.3.12.2.1107.5.1.4.97117.30000022040810285607500013864.png
+pescoco_3_teste_pac2183008_parenquima.png	data/test/2183008/parenquima/normal+outros/1.3.12.2.1107.5.1.4.97117.30000022051400262685900008552.png
+pescoco_4_teste_pac2183008_parenquima.png	data/test/2183008/parenquima/normal+outros/1.3.12.2.1107.5.1.4.97117.30000022051400262685900008572.png
+pescoco_5_teste_pac2207187_parenquima.png	data/test/2207187/parenquima/normal+outros/1.3.12.2.1107.5.1.4.97117.30000022072911182468200037112.png
+pescoco_6_teste_pac2207187_parenquima.png	data/test/2207187/parenquima/normal+outros/1.3.12.2.1107.5.1.4.97117.30000022072911182468200037106.png
+abdome_1_teste_pac2171029_parenquima.png	data/test/2171029/parenquima/normal+outros/1.3.12.2.1107.5.1.4.97117.30000022040111124231600028138.png
+abdome_2_teste_pac2180692_parenquima.png	data/test/2180692/parenquima/normal+outros/1.3.12.2.1107.5.1.4.97117.30000022050703583381100003001.png
+abdome_3_treino_parenquima.png	data/train/parenquima/normal+outros/1.3.12.2.1107.5.1.4.97117.30000022040811055978500047667.png
+abdome_4_teste_pac2171023_parenquima.png	data/test/2171023/parenquima/normal+outros/1.3.12.2.1107.5.1.4.97117.30000022040111124231600027502.png
+abdome_5_treino_parenquima.png	data/train/parenquima/normal+outros/1.2.840.113704.1.111.1496.1595437975.9793.png
+abdome_6_teste_pac2182977_parenquima.png	data/test/2182977/parenquima/normal+outros/1.3.12.2.1107.5.1.4.97117.30000022051400262685900003039.png
